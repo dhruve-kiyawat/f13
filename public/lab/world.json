@@ -1,0 +1,16 @@
+{
+  "slug": "world",
+  "key": "f82a3c0523a43808e7b89eb00695062d",
+  "request": {
+    "text": "world map with Brazil, India and Japan highlighted",
+    "labels": false,
+    "language": "en",
+    "photo": false
+  },
+  "kind": "map",
+  "hasPhoto": false,
+  "latencyMs": 20814,
+  "bytes": 1015308,
+  "textCount": 3,
+  "createdAt": "2026-11-29T06:43:40.972Z"
+}

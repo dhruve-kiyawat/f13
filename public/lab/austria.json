@@ -1,0 +1,16 @@
+{
+  "slug": "austria",
+  "key": "74b93b38165cd46d5085771a964540c8",
+  "request": {
+    "text": "map of Austria with Vienna, Salzburg and Innsbruck marked",
+    "labels": false,
+    "language": "en",
+    "photo": false
+  },
+  "kind": "map",
+  "hasPhoto": false,
+  "latencyMs": 3822,
+  "bytes": 110280,
+  "textCount": 3,
+  "createdAt": "2026-11-29T06:42:07.467Z"
+}

@@ -1,0 +1,17 @@
+{
+  "slug": "washing-machine",
+  "key": "3363d9e9f83fcc27aff11f2521aa1f36",
+  "request": {
+    "text": "a front-loading washing machine",
+    "labels": true,
+    "language": "de",
+    "photo": true
+  },
+  "kind": "drawing",
+  "word": "die Waschmaschine",
+  "hasPhoto": true,
+  "latencyMs": 44584,
+  "bytes": 12697,
+  "textCount": 11,
+  "createdAt": "2026-11-29T06:45:38.180Z"
+}

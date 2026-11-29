@@ -1,0 +1,16 @@
+{
+  "slug": "germany",
+  "key": "90d7147c45b2bf12901eac1a55c05e2f",
+  "request": {
+    "text": "map of Germany with Berlin, Hamburg and Munich marked",
+    "labels": false,
+    "language": "en",
+    "photo": false
+  },
+  "kind": "map",
+  "hasPhoto": false,
+  "latencyMs": 4024,
+  "bytes": 54789,
+  "textCount": 3,
+  "createdAt": "2026-11-29T06:43:07.102Z"
+}

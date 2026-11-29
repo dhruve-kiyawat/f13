@@ -1,0 +1,16 @@
+{
+  "slug": "flower",
+  "key": "8f996fae30940ac1ab1005083c83ff6c",
+  "request": {
+    "text": "parts of a flower",
+    "labels": false,
+    "language": "en",
+    "photo": false
+  },
+  "kind": "diagram",
+  "hasPhoto": false,
+  "latencyMs": 1613,
+  "bytes": 14306,
+  "textCount": 12,
+  "createdAt": "2026-11-29T06:46:42.653Z"
+}

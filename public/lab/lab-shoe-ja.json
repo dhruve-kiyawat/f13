@@ -1,0 +1,16 @@
+{
+  "slug": "lab-shoe-ja",
+  "key": "742e0c2ff47cfa2cc9055b7e733a3a22",
+  "request": {
+    "text": "a running shoe",
+    "labels": true,
+    "language": "ja",
+    "photo": false
+  },
+  "kind": "drawing",
+  "hasPhoto": false,
+  "latencyMs": 3195,
+  "bytes": 57114,
+  "textCount": 13,
+  "createdAt": "2026-11-29T06:42:27.649Z"
+}

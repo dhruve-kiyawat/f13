@@ -1,0 +1,16 @@
+{
+  "slug": "plant-cell",
+  "key": "672279bf722a9301d3bddb9c5b64be09",
+  "request": {
+    "text": "a labelled plant cell",
+    "labels": false,
+    "language": "en",
+    "photo": false
+  },
+  "kind": "diagram",
+  "hasPhoto": false,
+  "latencyMs": 1466,
+  "bytes": 32157,
+  "textCount": 15,
+  "createdAt": "2026-11-29T06:46:36.374Z"
+}

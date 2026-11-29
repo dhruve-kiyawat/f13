@@ -1,0 +1,17 @@
+{
+  "slug": "radiator",
+  "key": "ee13584a523b927e00fa5b5a12b61af5",
+  "request": {
+    "text": "a panel radiator with a thermostat valve",
+    "labels": true,
+    "language": "de",
+    "photo": true
+  },
+  "kind": "drawing",
+  "word": "der Heizkörper",
+  "hasPhoto": true,
+  "latencyMs": 35734,
+  "bytes": 12609,
+  "textCount": 21,
+  "createdAt": "2026-11-29T06:44:51.293Z"
+}

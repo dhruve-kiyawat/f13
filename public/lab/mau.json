@@ -1,0 +1,16 @@
+{
+  "slug": "mau",
+  "key": "00943dd8c7403b4d5e04f80a266a126e",
+  "request": {
+    "text": "line chart of monthly active users: Jan 1200, Feb 1850, Mar 2400, Apr 3900, May 5200, Jun 7100",
+    "labels": false,
+    "language": "en",
+    "photo": false
+  },
+  "kind": "chart",
+  "hasPhoto": false,
+  "latencyMs": 14136,
+  "bytes": 6068,
+  "textCount": 12,
+  "createdAt": "2026-11-29T06:46:58.803Z"
+}

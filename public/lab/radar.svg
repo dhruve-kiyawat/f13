@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-labelledby="dv81c434-t dv81c434-d" font-family="Saans, 'Helvetica Neue', Helvetica, Arial, sans-serif" style="font-variant-numeric:tabular-nums">
+<title id="dv81c434-t">Developer skill ratings</title>
+<desc id="dv81c434-d">Radar chart: Developer skill ratings. 5 measures on one scale from 0 to 10: Frontend, Backend, Design, Data, Pitching. Highest on Frontend at 8; lowest on Design at 4.</desc>
+<rect width="640" height="400" fill="#ffffff" data-role="background"/>
+<!--Title--><g data-part="title" data-role="title"><title>Title</title>
+<text x="320" y="31.4" font-size="15" font-weight="500" fill="#000000" text-anchor="middle" data-role="title">Developer skill ratings</text>
+</g>
+<!--Subtitle--><g data-part="subtitle" data-role="caption"><title>Subtitle</title>
+<text x="320" y="47.36" font-size="11" fill="#5c5c5c" text-anchor="middle" data-role="caption">Ratings out of 10</text>
+</g>
+<!--Developer--><g data-part="series-developer" data-role="series"><title>Developer</title>
+<path d="M318.55 114.47L406.9 209.62L354.95 288.42L254.85 326L244.93 214.4Z" fill="#fff4ce"/>
+</g>
+<!--Gridlines--><g data-part="gridlines" data-role="grid"><title>Gridlines</title>
+<path fill="none" stroke="#9a9a9a" stroke-width="0.75" stroke-dasharray="0.1 3.5" stroke-linecap="round" d="M318.55 207.36L348 228.75L336.75 263.37L300.35 263.37L289.1 228.75Z" stroke-linejoin="round"/>
+<path fill="none" stroke="#9a9a9a" stroke-width="0.75" stroke-dasharray="0.1 3.5" stroke-linecap="round" d="M318.55 176.4L377.45 219.19L354.95 288.42L282.15 288.42L259.66 219.19Z" stroke-linejoin="round"/>
+<path fill="none" stroke="#9a9a9a" stroke-width="0.75" stroke-dasharray="0.1 3.5" stroke-linecap="round" d="M318.55 145.43L406.9 209.62L373.15 313.47L263.95 313.47L230.21 209.62Z" stroke-linejoin="round"/>
+<path fill="none" stroke="#9a9a9a" stroke-width="0.75" stroke-dasharray="0.1 3.5" stroke-linecap="round" d="M318.55 114.47L436.35 200.05L391.35 338.52L245.75 338.52L200.76 200.05Z" stroke-linejoin="round"/>
+<path fill="none" stroke="#000000" stroke-width="1" d="M318.55 83.5L465.8 190.48L409.55 363.58L227.55 363.58L171.31 190.48Z" stroke-linejoin="round"/>
+</g>
+<!--Frontend axis--><g data-part="axis-frontend" data-role="grid"><title>Frontend axis</title>
+<line stroke="#9a9a9a" stroke-width="0.75" stroke-dasharray="0.1 3.5" stroke-linecap="round" x1="318.55" y1="238.32" x2="318.55" y2="83.5"/>
+</g>
+<!--Backend axis--><g data-part="axis-backend" data-role="grid"><title>Backend axis</title>
+<line stroke="#9a9a9a" stroke-width="0.75" stroke-dasharray="0.1 3.5" stroke-linecap="round" x1="318.55" y1="238.32" x2="465.8" y2="190.48"/>
+</g>
+<!--Design axis--><g data-part="axis-design" data-role="grid"><title>Design axis</title>
+<line stroke="#9a9a9a" stroke-width="0.75" stroke-dasharray="0.1 3.5" stroke-linecap="round" x1="318.55" y1="238.32" x2="409.55" y2="363.58"/>
+</g>
+<!--Data axis--><g data-part="axis-data" data-role="grid"><title>Data axis</title>
+<line stroke="#9a9a9a" stroke-width="0.75" stroke-dasharray="0.1 3.5" stroke-linecap="round" x1="318.55" y1="238.32" x2="227.55" y2="363.58"/>
+</g>
+<!--Pitching axis--><g data-part="axis-pitching" data-role="grid"><title>Pitching axis</title>
+<line stroke="#9a9a9a" stroke-width="0.75" stroke-dasharray="0.1 3.5" stroke-linecap="round" x1="318.55" y1="238.32" x2="171.31" y2="190.48"/>
+</g>
+<!--Developer--><g data-part="series-developer" data-role="series"><title>Developer</title>
+<path d="M318.55 114.47L406.9 209.62L354.95 288.42L254.85 326L244.93 214.4Z" fill="none" stroke="#000000" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"/>
+<!--Developer · Frontend: 8--><circle cx="318.55" cy="114.47" r="3" fill="#ffcf22" stroke="#000000" stroke-width="1" data-part="frontend" data-role="point"><title>Developer · Frontend: 8</title></circle>
+<!--Developer · Backend: 6--><circle cx="406.9" cy="209.62" r="3" fill="#ffcf22" stroke="#000000" stroke-width="1" data-part="backend" data-role="point"><title>Developer · Backend: 6</title></circle>
+<!--Developer · Design: 4--><circle cx="354.95" cy="288.42" r="3" fill="#ffcf22" stroke="#000000" stroke-width="1" data-part="design" data-role="point"><title>Developer · Design: 4</title></circle>
+<!--Developer · Data: 7--><circle cx="254.85" cy="326" r="3" fill="#ffcf22" stroke="#000000" stroke-width="1" data-part="data" data-role="point"><title>Developer · Data: 7</title></circle>
+<!--Developer · Pitching: 5--><circle cx="244.93" cy="214.4" r="3" fill="#ffcf22" stroke="#000000" stroke-width="1" data-part="pitching" data-role="point"><title>Developer · Pitching: 5</title></circle>
+</g>
+<!--Scale--><g data-part="scale" data-role="tick"><title>Scale</title>
+<text x="326.55" y="87.47" font-size="11" fill="#000000" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" data-role="tick">10</text>
+<text x="326.55" y="118.43" font-size="11" fill="#000000" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" data-role="tick">8</text>
+<text x="326.55" y="149.4" font-size="11" fill="#000000" stroke="#fff4ce" stroke-width="3" stroke-linejoin="round" paint-order="stroke" data-role="tick">6</text>
+<text x="326.55" y="180.36" font-size="11" fill="#000000" stroke="#fff4ce" stroke-width="3" stroke-linejoin="round" paint-order="stroke" data-role="tick">4</text>
+<text x="326.55" y="211.32" font-size="11" fill="#000000" stroke="#fff4ce" stroke-width="3" stroke-linejoin="round" paint-order="stroke" data-role="tick">2</text>
+</g>
+<!--Frontend axis--><g data-part="axis-frontend" data-role="tick"><title>Frontend axis</title>
+<text x="318.55" y="72.36" font-size="11" fill="#000000" text-anchor="middle" data-role="tick">Frontend <tspan fill="#5c5c5c" data-role="value">8</tspan></text>
+</g>
+<!--Backend axis--><g data-part="axis-backend" data-role="tick"><title>Backend axis</title>
+<text x="473.4" y="189.17" font-size="11" fill="#000000" data-role="tick">Backend <tspan fill="#5c5c5c" data-role="value">6</tspan></text>
+</g>
+<!--Design axis--><g data-part="axis-design" data-role="tick"><title>Design axis</title>
+<text x="414.26" y="377.36" font-size="11" fill="#000000" data-role="tick">Design <tspan fill="#5c5c5c" data-role="value">4</tspan></text>
+</g>
+<!--Data axis--><g data-part="axis-data" data-role="tick"><title>Data axis</title>
+<text x="222.85" y="377.36" font-size="11" fill="#000000" text-anchor="end" data-role="tick">Data <tspan fill="#5c5c5c" data-role="value">7</tspan></text>
+</g>
+<!--Pitching axis--><g data-part="axis-pitching" data-role="tick"><title>Pitching axis</title>
+<text x="163.7" y="189.17" font-size="11" fill="#000000" text-anchor="end" data-role="tick">Pitching <tspan fill="#5c5c5c" data-role="value">5</tspan></text>
+</g>
+<!--Frontend
+8--><path d="M318.55 238.32L222.85 106.6A162.82 162.82 0 0 1 414.26 106.6Z" fill="transparent" data-part="axis-frontend"><title>Frontend
+8</title></path>
+<!--Backend
+6--><path d="M318.55 238.32L414.26 106.6A162.82 162.82 0 0 1 473.4 288.64Z" fill="transparent" data-part="axis-backend"><title>Backend
+6</title></path>
+<!--Design
+4--><path d="M318.55 238.32L473.4 288.64A162.82 162.82 0 0 1 318.55 401.14Z" fill="transparent" data-part="axis-design"><title>Design
+4</title></path>
+<!--Data
+7--><path d="M318.55 238.32L318.55 401.14A162.82 162.82 0 0 1 163.7 288.64Z" fill="transparent" data-part="axis-data"><title>Data
+7</title></path>
+<!--Pitching
+5--><path d="M318.55 238.32L163.7 288.64A162.82 162.82 0 0 1 222.85 106.6Z" fill="transparent" data-part="axis-pitching"><title>Pitching
+5</title></path>
+</svg>

@@ -1,0 +1,17 @@
+{
+  "slug": "office-chair",
+  "key": "e34690f9e25b3e15670abea188f2a583",
+  "request": {
+    "text": "an office chair",
+    "labels": true,
+    "language": "de",
+    "photo": true
+  },
+  "kind": "drawing",
+  "word": "der Bürostuhl",
+  "hasPhoto": true,
+  "latencyMs": 29124,
+  "bytes": 14188,
+  "textCount": 12,
+  "createdAt": "2026-11-29T06:46:24.979Z"
+}

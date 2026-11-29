@@ -1,0 +1,16 @@
+{
+  "slug": "lab-bicycle-en",
+  "key": "72a2575bc34591d482902d9211f4a62b",
+  "request": {
+    "text": "a red bicycle",
+    "labels": true,
+    "language": "en",
+    "photo": false
+  },
+  "kind": "drawing",
+  "hasPhoto": false,
+  "latencyMs": 4965,
+  "bytes": 43241,
+  "textCount": 24,
+  "createdAt": "2026-11-29T06:42:19.135Z"
+}

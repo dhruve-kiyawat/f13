@@ -1,0 +1,17 @@
+{
+  "slug": "bicycle",
+  "key": "2a7f92afa1063d9b5debd7e40d8980dc",
+  "request": {
+    "text": "a city bicycle",
+    "labels": true,
+    "language": "de",
+    "photo": true
+  },
+  "kind": "drawing",
+  "word": "das Fahrrad",
+  "hasPhoto": true,
+  "latencyMs": 53359,
+  "bytes": 32280,
+  "textCount": 27,
+  "createdAt": "2026-11-29T06:42:33.233Z"
+}

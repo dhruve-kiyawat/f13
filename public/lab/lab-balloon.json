@@ -1,0 +1,16 @@
+{
+  "slug": "lab-balloon",
+  "key": "f8e800592bea1c317ec9b9d959f578f8",
+  "request": {
+    "text": "a hot air balloon",
+    "labels": true,
+    "language": "uk",
+    "photo": false
+  },
+  "kind": "drawing",
+  "hasPhoto": false,
+  "latencyMs": 5248,
+  "bytes": 18421,
+  "textCount": 9,
+  "createdAt": "2026-11-29T06:44:15.353Z"
+}

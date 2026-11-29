@@ -1,0 +1,16 @@
+{
+  "slug": "lab-trabant",
+  "key": "ccbfacb7915d99b819dfa58a17662c25",
+  "request": {
+    "text": "a Trabant car",
+    "labels": true,
+    "language": "de",
+    "photo": false
+  },
+  "kind": "drawing",
+  "hasPhoto": false,
+  "latencyMs": 14708,
+  "bytes": 27105,
+  "textCount": 24,
+  "createdAt": "2026-11-29T06:42:47.764Z"
+}

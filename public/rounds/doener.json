@@ -1,0 +1,17 @@
+{
+  "slug": "doener",
+  "key": "73b111798ff6047195ad64d1b911a74c",
+  "request": {
+    "text": "a döner kebab",
+    "labels": true,
+    "language": "de",
+    "photo": true
+  },
+  "kind": "drawing",
+  "word": "der Döner",
+  "hasPhoto": true,
+  "latencyMs": 17621,
+  "bytes": 48810,
+  "textCount": 9,
+  "createdAt": "2026-11-29T06:46:42.966Z"
+}

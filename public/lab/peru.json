@@ -1,0 +1,16 @@
+{
+  "slug": "peru",
+  "key": "d36fa0398b4b3773e29af007f22adc42",
+  "request": {
+    "text": "map of Peru",
+    "labels": false,
+    "language": "en",
+    "photo": false
+  },
+  "kind": "map",
+  "hasPhoto": false,
+  "latencyMs": 3832,
+  "bytes": 100966,
+  "textCount": 0,
+  "createdAt": "2026-11-29T06:42:11.371Z"
+}

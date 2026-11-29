@@ -1,0 +1,16 @@
+{
+  "slug": "lab-robot",
+  "key": "ab2fc9a92c53b83ee80afd6254e08e3b",
+  "request": {
+    "text": "a friendly toy robot",
+    "labels": true,
+    "language": "ar",
+    "photo": false
+  },
+  "kind": "drawing",
+  "hasPhoto": false,
+  "latencyMs": 5618,
+  "bytes": 29070,
+  "textCount": 25,
+  "createdAt": "2026-11-29T06:42:33.314Z"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "pie",
+  "key": "227f6a98c59dac31bbdac6d621761574",
+  "request": {
+    "text": "pie chart of how a hackathon team spends its time: coding 55%, debugging 25%, pitching 12%, snacks 8%",
+    "labels": false,
+    "language": "en",
+    "photo": false
+  },
+  "kind": "chart",
+  "hasPhoto": false,
+  "latencyMs": 14358,
+  "bytes": 3498,
+  "textCount": 6,
+  "createdAt": "2026-11-29T06:47:13.137Z"
+}

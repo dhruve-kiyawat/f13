@@ -1,0 +1,31 @@
+{
+  "name": "strichwort",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Snap anything, watch it draw itself, win its German words back by saying them. Built on F13 Espresso SVG.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "seed": "node --env-file=.env --dns-result-order=ipv4first --network-family-autoselection-attempt-timeout=2000 scripts/seed-f13.mjs",
+    "bench:gemini": "node --env-file=.env --dns-result-order=ipv4first --network-family-autoselection-attempt-timeout=2000 scripts/bench-gemini.mjs"
+  },
+  "dependencies": {
+    "dompurify": "3.5.0",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3"
+  }
+}

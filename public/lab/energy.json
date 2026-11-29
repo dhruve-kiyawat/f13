@@ -1,0 +1,16 @@
+{
+  "slug": "energy",
+  "key": "be5794130593d6e1ae5a0fed1c3765e7",
+  "request": {
+    "text": "stacked bar chart of energy sources by year: 2022 coal 30, gas 15, renewables 45; 2023 coal 26, gas 14, renewables 52; 2024 coal 22, gas 13, renewables 59",
+    "labels": false,
+    "language": "en",
+    "photo": false
+  },
+  "kind": "chart",
+  "hasPhoto": false,
+  "latencyMs": 14782,
+  "bytes": 7375,
+  "textCount": 17,
+  "createdAt": "2026-11-29T06:42:48.378Z"
+}

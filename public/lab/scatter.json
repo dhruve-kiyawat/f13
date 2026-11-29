@@ -1,0 +1,16 @@
+{
+  "slug": "scatter",
+  "key": "5a1cce801dd2c3c32c42e7c0b55bc4f0",
+  "request": {
+    "text": "scatter plot of height in cm against weight in kg: (150, 52), (160, 58), (165, 63), (172, 70), (180, 79), (188, 90)",
+    "labels": false,
+    "language": "en",
+    "photo": false
+  },
+  "kind": "chart",
+  "hasPhoto": false,
+  "latencyMs": 14807,
+  "bytes": 6676,
+  "textCount": 16,
+  "createdAt": "2026-11-29T06:47:14.148Z"
+}

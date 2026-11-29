@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-labelledby="dv67e245-t dv67e245-d" font-family="Saans, 'Helvetica Neue', Helvetica, Arial, sans-serif" style="font-variant-numeric:tabular-nums">
+<title id="dv67e245-t">Browser share</title>
+<desc id="dv67e245-d">Donut chart: Browser share. 4 parts of 100%: Chrome 64%, Safari 19%, Firefox 6%, Other 11%. Largest: Chrome.</desc>
+<rect width="640" height="400" fill="#ffffff" data-role="background"/>
+<!--Title--><g data-part="title" data-role="title"><title>Title</title>
+<text x="320" y="31.4" font-size="15" font-weight="500" fill="#000000" text-anchor="middle" data-role="title">Browser share</text>
+</g>
+<!--Subtitle--><g data-part="subtitle" data-role="caption"><title>Subtitle</title>
+<text x="320" y="47.36" font-size="11" fill="#5c5c5c" text-anchor="middle" data-role="caption">Share</text>
+</g>
+<!--Chrome: 64%--><path d="M314.17 72A150 150 0 1 1 198.59 317.61L244.82 279.37A90 90 0 1 0 314.17 132Z" fill="#ffcf22" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" data-part="chrome" data-role="series"><title>Chrome: 64%</title></path>
+<!--Safari: 19%--><path d="M198.59 317.61A150 150 0 0 1 182.72 149.74L235.3 178.64A90 90 0 0 0 244.82 279.37Z" fill="#ffffff" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" data-part="safari" data-role="series"><title>Safari: 19%</title></path>
+<!--Firefox: 6%--><path d="M182.72 149.74A150 150 0 0 1 218.56 106.42L256.8 152.65A90 90 0 0 0 235.3 178.64Z" fill="#ffffff" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" data-part="firefox" data-role="series"><title>Firefox: 6%</title></path>
+<!--Other: 11%--><path d="M218.56 106.42A150 150 0 0 1 314.17 72L314.17 132A90 90 0 0 0 256.8 152.65Z" fill="#ffffff" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" data-part="other" data-role="series"><title>Other: 11%</title></path>
+<!--Chrome: 64%--><g data-part="chrome" data-role="label"><title>Chrome: 64%</title>
+<path d="M449.89 285.87L457.49 291.83L484.17 291.83" fill="none" stroke="#000000" stroke-width="0.75" stroke-linejoin="round" data-role="leader"/>
+<text x="488.17" y="295.79" font-size="11" fill="#000000" text-anchor="start" data-role="label">Chrome <tspan fill="#5c5c5c" data-role="value">64%</tspan></text>
+</g>
+<!--Other: 11%--><g data-part="other" data-role="label"><title>Other: 11%</title>
+<path d="M263.36 80.87L260.51 70L144.17 70" fill="none" stroke="#000000" stroke-width="0.75" stroke-linejoin="round" data-role="leader"/>
+<text x="140.17" y="73.97" font-size="11" fill="#000000" text-anchor="end" data-role="label">Other <tspan fill="#5c5c5c" data-role="value">11%</tspan></text>
+</g>
+<!--Firefox: 6%--><g data-part="firefox" data-role="label"><title>Firefox: 6%</title>
+<path d="M198.59 126.39L192.12 117.46L144.17 117.46" fill="none" stroke="#000000" stroke-width="0.75" stroke-linejoin="round" data-role="leader"/>
+<text x="140.17" y="121.43" font-size="11" fill="#000000" text-anchor="end" data-role="label">Firefox <tspan fill="#5c5c5c" data-role="value">6%</tspan></text>
+</g>
+<!--Safari: 19%--><g data-part="safari" data-role="label"><title>Safari: 19%</title>
+<path d="M164.84 236.12L156.47 237.43L144.17 237.43" fill="none" stroke="#000000" stroke-width="0.75" stroke-linejoin="round" data-role="leader"/>
+<text x="140.17" y="241.4" font-size="11" fill="#000000" text-anchor="end" data-role="label">Safari <tspan fill="#5c5c5c" data-role="value">19%</tspan></text>
+</g>
+<!--Total: 100%--><g data-part="total" data-role="value"><title>Total: 100%</title>
+<text x="314.17" y="221" font-size="13" font-weight="500" fill="#000000" text-anchor="middle" data-role="value">100%</text>
+<text x="314.17" y="235" font-size="11" fill="#5c5c5c" text-anchor="middle" data-role="label">Total</text>
+</g>
+</svg>

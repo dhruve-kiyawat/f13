@@ -1,0 +1,16 @@
+{
+  "slug": "timeline",
+  "key": "28a5706e85c25f8e965cadec8d0278de",
+  "request": {
+    "text": "timeline of the Berlin Wall: built 1961, Kennedy's speech 1963, fall 1989, reunification 1990",
+    "labels": false,
+    "language": "en",
+    "photo": false
+  },
+  "kind": "chart",
+  "hasPhoto": false,
+  "latencyMs": 14525,
+  "bytes": 4015,
+  "textCount": 10,
+  "createdAt": "2026-11-29T06:43:03.010Z"
+}

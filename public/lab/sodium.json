@@ -1,0 +1,16 @@
+{
+  "slug": "sodium",
+  "key": "68b3e1d9c168603a8aef69e9cdaae3be",
+  "request": {
+    "text": "Bohr model of sodium",
+    "labels": false,
+    "language": "en",
+    "photo": false
+  },
+  "kind": "diagram",
+  "hasPhoto": false,
+  "latencyMs": 1739,
+  "bytes": 4454,
+  "textCount": 7,
+  "createdAt": "2026-11-29T06:46:41.037Z"
+}

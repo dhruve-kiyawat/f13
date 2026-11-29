@@ -1,0 +1,16 @@
+{
+  "slug": "japan",
+  "key": "f5a2a1a67466d27bb7700386c58df802",
+  "request": {
+    "text": "map of Japan with its four main islands labelled",
+    "labels": false,
+    "language": "en",
+    "photo": false
+  },
+  "kind": "map",
+  "hasPhoto": false,
+  "latencyMs": 4767,
+  "bytes": 220012,
+  "textCount": 4,
+  "createdAt": "2026-11-29T06:43:45.585Z"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "skeleton",
+  "key": "a51e44d27964319995490b2bd7c9f9b0",
+  "request": {
+    "text": "the human skeleton, labelled",
+    "labels": false,
+    "language": "en",
+    "photo": false
+  },
+  "kind": "diagram",
+  "hasPhoto": false,
+  "latencyMs": 1523,
+  "bytes": 83604,
+  "textCount": 20,
+  "createdAt": "2026-11-29T06:46:44.666Z"
+}

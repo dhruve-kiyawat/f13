@@ -1,0 +1,16 @@
+{
+  "slug": "lab-guitar-de",
+  "key": "7ae5c738e2245800ebb4e368ddbe2e31",
+  "request": {
+    "text": "an acoustic guitar",
+    "labels": true,
+    "language": "de",
+    "photo": false
+  },
+  "kind": "drawing",
+  "hasPhoto": false,
+  "latencyMs": 2630,
+  "bytes": 17039,
+  "textCount": 9,
+  "createdAt": "2026-11-29T06:42:14.059Z"
+}

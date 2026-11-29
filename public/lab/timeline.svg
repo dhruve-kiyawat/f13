@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" width="640" height="160" role="img" aria-labelledby="dva609a9-t dva609a9-d" font-family="Saans, 'Helvetica Neue', Helvetica, Arial, sans-serif" style="font-variant-numeric:tabular-nums">
+<title id="dva609a9-t">The Berlin Wall</title>
+<desc id="dva609a9-d">Timeline: The Berlin Wall. 4 events from 1961 to 1990: 1961: Berlin Wall built; 1963: Kennedy’s speech; 1989: Berlin Wall falls; 1990: German reunification.</desc>
+<rect width="640" height="160" fill="#ffffff" data-role="background"/>
+<!--Title--><g data-part="title" data-role="title"><title>Title</title>
+<text x="320" y="31.4" font-size="15" font-weight="500" fill="#000000" text-anchor="middle" data-role="title">The Berlin Wall</text>
+</g>
+<!--Subtitle--><g data-part="subtitle" data-role="caption"><title>Subtitle</title>
+<text x="320" y="47.36" font-size="11" fill="#5c5c5c" text-anchor="middle" data-role="caption">1961–1990</text>
+</g>
+<g transform="translate(20 99.5)"><!--Time axis--><g data-part="x-axis" data-role="axis"><title>Time axis</title>
+<path d="M0 0L594 0" fill="none" stroke="#000000" stroke-width="1.5"/>
+<path d="M600 0L593 2.75L593 -2.75Z" fill="#000000"/>
+</g><!--1961: Berlin Wall built--><circle cx="75" cy="0" r="4.5" fill="#ffcf22" stroke="#000000" stroke-width="1" data-part="berlin-wall-built" data-role="point"><title>1961: Berlin Wall built</title></circle><!--1963: Kennedy’s speech--><circle cx="225" cy="0" r="4.5" fill="#ffcf22" stroke="#000000" stroke-width="1" data-part="kennedy-s-speech" data-role="point"><title>1963: Kennedy’s speech</title></circle><!--1989: Berlin Wall falls--><circle cx="375" cy="0" r="4.5" fill="#ffcf22" stroke="#000000" stroke-width="1" data-part="berlin-wall-falls" data-role="point"><title>1989: Berlin Wall falls</title></circle><!--1990: German reunification--><circle cx="525" cy="0" r="4.5" fill="#ffcf22" stroke="#000000" stroke-width="1" data-part="german-reunification" data-role="point"><title>1990: German reunification</title></circle><!--1961: Berlin Wall built--><g data-part="berlin-wall-built" data-role="value"><title>1961: Berlin Wall built</title>
+<text x="75" y="-9.03" font-size="11" fill="#5c5c5c" text-anchor="middle" data-role="value">1961</text>
+</g><!--1961: Berlin Wall built--><g data-part="berlin-wall-built" data-role="label"><title>1961: Berlin Wall built</title>
+<text x="75" y="21.97" font-size="11" font-weight="500" fill="#000000" text-anchor="middle" data-role="label">Berlin Wall built</text>
+</g><!--1963: Kennedy’s speech--><g data-part="kennedy-s-speech" data-role="value"><title>1963: Kennedy’s speech</title>
+<text x="225" y="-9.03" font-size="11" fill="#5c5c5c" text-anchor="middle" data-role="value">1963</text>
+</g><!--1963: Kennedy’s speech--><g data-part="kennedy-s-speech" data-role="label"><title>1963: Kennedy’s speech</title>
+<text x="225" y="21.97" font-size="11" font-weight="500" fill="#000000" text-anchor="middle" data-role="label">Kennedy’s speech</text>
+</g><!--1989: Berlin Wall falls--><g data-part="berlin-wall-falls" data-role="value"><title>1989: Berlin Wall falls</title>
+<text x="375" y="-9.03" font-size="11" fill="#5c5c5c" text-anchor="middle" data-role="value">1989</text>
+</g><!--1989: Berlin Wall falls--><g data-part="berlin-wall-falls" data-role="label"><title>1989: Berlin Wall falls</title>
+<text x="375" y="21.97" font-size="11" font-weight="500" fill="#000000" text-anchor="middle" data-role="label">Berlin Wall falls</text>
+</g><!--1990: German reunification--><g data-part="german-reunification" data-role="value"><title>1990: German reunification</title>
+<text x="525" y="-9.03" font-size="11" fill="#5c5c5c" text-anchor="middle" data-role="value">1990</text>
+</g><!--1990: German reunification--><g data-part="german-reunification" data-role="label"><title>1990: German reunification</title>
+<text x="525" y="21.97" font-size="11" font-weight="500" fill="#000000" text-anchor="middle" data-role="label">German reunification</text>
+</g></g>
+</svg>

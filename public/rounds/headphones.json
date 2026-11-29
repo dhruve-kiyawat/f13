@@ -1,0 +1,17 @@
+{
+  "slug": "headphones",
+  "key": "b7ad3bba6966aca61b7c6097c2c8e99b",
+  "request": {
+    "text": "a pair of over-ear headphones",
+    "labels": true,
+    "language": "de",
+    "photo": true
+  },
+  "kind": "drawing",
+  "word": "der Kopfhörer",
+  "hasPhoto": true,
+  "latencyMs": 39829,
+  "bytes": 10043,
+  "textCount": 10,
+  "createdAt": "2026-11-29T06:41:43.714Z"
+}

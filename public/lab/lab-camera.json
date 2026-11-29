@@ -1,0 +1,16 @@
+{
+  "slug": "lab-camera",
+  "key": "1c89e36157e7915041cb50535c9520c1",
+  "request": {
+    "text": "a vintage film camera",
+    "labels": true,
+    "language": "de",
+    "photo": false
+  },
+  "kind": "drawing",
+  "hasPhoto": false,
+  "latencyMs": 34693,
+  "bytes": 33747,
+  "textCount": 27,
+  "createdAt": "2026-11-29T06:44:25.170Z"
+}

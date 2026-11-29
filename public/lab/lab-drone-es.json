@@ -1,0 +1,16 @@
+{
+  "slug": "lab-drone-es",
+  "key": "a8ed865475451d73fffe4b2b8efc5828",
+  "request": {
+    "text": "a quadcopter drone",
+    "labels": true,
+    "language": "es",
+    "photo": false
+  },
+  "kind": "drawing",
+  "hasPhoto": false,
+  "latencyMs": 4933,
+  "bytes": 24417,
+  "textCount": 11,
+  "createdAt": "2026-11-29T06:43:50.432Z"
+}

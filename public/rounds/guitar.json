@@ -1,0 +1,17 @@
+{
+  "slug": "guitar",
+  "key": "67b8ec5730fb1df3afbd447cc0e315f7",
+  "request": {
+    "text": "an acoustic guitar",
+    "labels": true,
+    "language": "de",
+    "photo": true
+  },
+  "kind": "drawing",
+  "word": "die Gitarre",
+  "hasPhoto": true,
+  "latencyMs": 28107,
+  "bytes": 17209,
+  "textCount": 10,
+  "createdAt": "2026-11-29T06:44:53.564Z"
+}

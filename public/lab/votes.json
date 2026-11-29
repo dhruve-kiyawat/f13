@@ -1,0 +1,16 @@
+{
+  "slug": "votes",
+  "key": "fbb971f5e4ebddca5f6085d3baf64c53",
+  "request": {
+    "text": "bar chart of votes: Yes 412, No 288, Abstain 37",
+    "labels": false,
+    "language": "en",
+    "photo": false
+  },
+  "kind": "chart",
+  "hasPhoto": false,
+  "latencyMs": 14650,
+  "bytes": 4900,
+  "textCount": 14,
+  "createdAt": "2026-11-29T06:46:58.764Z"
+}

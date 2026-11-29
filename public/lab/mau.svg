@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-labelledby="dv3067c0-t dv3067c0-d" font-family="Saans, 'Helvetica Neue', Helvetica, Arial, sans-serif" style="font-variant-numeric:tabular-nums">
+<title id="dv3067c0-t">Monthly active users</title>
+<desc id="dv3067c0-d">Line chart: Monthly active users. 6 categories, Jan to Jun. Highest Jun at 7,100; lowest Jan at 1,200. Monthly active users rose from 1,200 in Jan to 7,100 in Jun.</desc>
+<rect width="640" height="400" fill="#ffffff" data-role="background"/>
+<!--Title--><g data-part="title" data-role="title"><title>Title</title>
+<text x="320" y="31.4" font-size="15" font-weight="500" fill="#000000" text-anchor="middle" data-role="title">Monthly active users</text>
+</g>
+<!--Gridlines--><g data-part="gridlines" data-role="grid"><title>Gridlines</title>
+<line x1="58.23" y1="282.98" x2="620" y2="282.98" stroke="#9a9a9a" stroke-width="0.75" stroke-dasharray="0.1 3.5" stroke-linecap="round"/>
+<line x1="58.23" y1="206.32" x2="620" y2="206.32" stroke="#9a9a9a" stroke-width="0.75" stroke-dasharray="0.1 3.5" stroke-linecap="round"/>
+<line x1="58.23" y1="129.66" x2="620" y2="129.66" stroke="#9a9a9a" stroke-width="0.75" stroke-dasharray="0.1 3.5" stroke-linecap="round"/>
+<line x1="58.23" y1="53" x2="620" y2="53" stroke="#9a9a9a" stroke-width="0.75" stroke-dasharray="0.1 3.5" stroke-linecap="round"/>
+</g>
+<!--X axis--><g data-part="x-axis" data-role="axis"><title>X axis</title>
+<line x1="58.23" y1="359.64" x2="620" y2="359.64" stroke="#000000" stroke-width="1"/>
+</g>
+<!--Y axis--><g data-part="y-axis" data-role="axis"><title>Y axis</title>
+<line x1="58.23" y1="53" x2="58.23" y2="359.64" stroke="#000000" stroke-width="1"/>
+<line x1="54.23" y1="359.64" x2="58.23" y2="359.64" stroke="#000000" stroke-width="1"/>
+<text x="50.23" y="363.61" font-size="11" fill="#000000" text-anchor="end" data-role="tick">0</text>
+<line x1="54.23" y1="282.98" x2="58.23" y2="282.98" stroke="#000000" stroke-width="1"/>
+<text x="50.23" y="286.95" font-size="11" fill="#000000" text-anchor="end" data-role="tick">2,000</text>
+<line x1="54.23" y1="206.32" x2="58.23" y2="206.32" stroke="#000000" stroke-width="1"/>
+<text x="50.23" y="210.29" font-size="11" fill="#000000" text-anchor="end" data-role="tick">4,000</text>
+<line x1="54.23" y1="129.66" x2="58.23" y2="129.66" stroke="#000000" stroke-width="1"/>
+<text x="50.23" y="133.63" font-size="11" fill="#000000" text-anchor="end" data-role="tick">6,000</text>
+<line x1="54.23" y1="53" x2="58.23" y2="53" stroke="#000000" stroke-width="1"/>
+<text x="50.23" y="56.97" font-size="11" fill="#000000" text-anchor="end" data-role="tick">8,000</text>
+</g>
+<!--Monthly active users--><g data-part="series-monthly-active-users" data-role="series"><title>Monthly active users</title>
+<path d="M64.23 313.64L174.18 288.73L284.14 267.65L394.09 210.15L504.05 160.32L614 87.5" fill="none" stroke="#ffcf22" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M64.23 313.64L174.18 288.73L284.14 267.65L394.09 210.15L504.05 160.32L614 87.5" fill="none" stroke="#000000" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="64.23" cy="313.64" r="3" fill="#ffcf22" stroke="#000000" stroke-width="1" data-part="jan" data-role="point"/>
+<circle cx="174.18" cy="288.73" r="3" fill="#ffcf22" stroke="#000000" stroke-width="1" data-part="feb" data-role="point"/>
+<circle cx="284.14" cy="267.65" r="3" fill="#ffcf22" stroke="#000000" stroke-width="1" data-part="mar" data-role="point"/>
+<circle cx="394.09" cy="210.15" r="3" fill="#ffcf22" stroke="#000000" stroke-width="1" data-part="apr" data-role="point"/>
+<circle cx="504.05" cy="160.32" r="3" fill="#ffcf22" stroke="#000000" stroke-width="1" data-part="may" data-role="point"/>
+<circle cx="614" cy="87.5" r="3" fill="#ffcf22" stroke="#000000" stroke-width="1" data-part="jun" data-role="point"/>
+</g>
+<!--Jan
+1,200--><rect x="58.23" y="53" width="60.98" height="306.64" fill="transparent" data-part="jan"><title>Jan
+1,200</title></rect>
+<!--Feb
+1,850--><rect x="119.21" y="53" width="109.95" height="306.64" fill="transparent" data-part="feb"><title>Feb
+1,850</title></rect>
+<!--Mar
+2,400--><rect x="229.16" y="53" width="109.95" height="306.64" fill="transparent" data-part="mar"><title>Mar
+2,400</title></rect>
+<!--Apr
+3,900--><rect x="339.11" y="53" width="109.95" height="306.64" fill="transparent" data-part="apr"><title>Apr
+3,900</title></rect>
+<!--May
+5,200--><rect x="449.07" y="53" width="109.95" height="306.64" fill="transparent" data-part="may"><title>May
+5,200</title></rect>
+<!--Jun
+7,100--><rect x="559.02" y="53" width="60.98" height="306.64" fill="transparent" data-part="jun"><title>Jun
+7,100</title></rect>
+<!--X axis--><g data-part="x-axis" data-role="axis"><title>X axis</title>
+<line x1="64.23" y1="359.64" x2="64.23" y2="363.64" stroke="#000000" stroke-width="1"/>
+<line x1="174.18" y1="359.64" x2="174.18" y2="363.64" stroke="#000000" stroke-width="1"/>
+<line x1="284.14" y1="359.64" x2="284.14" y2="363.64" stroke="#000000" stroke-width="1"/>
+<line x1="394.09" y1="359.64" x2="394.09" y2="363.64" stroke="#000000" stroke-width="1"/>
+<line x1="504.05" y1="359.64" x2="504.05" y2="363.64" stroke="#000000" stroke-width="1"/>
+<line x1="614" y1="359.64" x2="614" y2="363.64" stroke="#000000" stroke-width="1"/>
+</g>
+<!--X axis--><g data-part="x-axis" data-role="tick"><title>X axis</title>
+<text x="64.23" y="376" font-size="11" fill="#000000" text-anchor="middle" data-role="tick">Jan</text>
+<text x="174.18" y="376" font-size="11" fill="#000000" text-anchor="middle" data-role="tick">Feb</text>
+<text x="284.14" y="376" font-size="11" fill="#000000" text-anchor="middle" data-role="tick">Mar</text>
+<text x="394.09" y="376" font-size="11" fill="#000000" text-anchor="middle" data-role="tick">Apr</text>
+<text x="504.05" y="376" font-size="11" fill="#000000" text-anchor="middle" data-role="tick">May</text>
+<text x="620" y="376" font-size="11" fill="#000000" text-anchor="end" data-role="tick">Jun</text>
+</g>
+</svg>

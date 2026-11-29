@@ -1,0 +1,16 @@
+{
+  "slug": "lab-tv-tower",
+  "key": "a523bb3c08b6ab38037b977899c1fcef",
+  "request": {
+    "text": "the Berlin TV Tower",
+    "labels": true,
+    "language": "de",
+    "photo": false
+  },
+  "kind": "drawing",
+  "hasPhoto": false,
+  "latencyMs": 3322,
+  "bytes": 6788,
+  "textCount": 9,
+  "createdAt": "2026-11-29T06:43:50.754Z"
+}

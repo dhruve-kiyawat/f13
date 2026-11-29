@@ -1,0 +1,16 @@
+{
+  "slug": "articles-bar",
+  "key": "02fbeee61ec937ee0dd4eb69f62ba93e",
+  "request": {
+    "text": "bar chart of German noun genders in a learner's first 500 words: der 41%, die 37%, das 22%",
+    "labels": false,
+    "language": "en",
+    "photo": false
+  },
+  "kind": "chart",
+  "hasPhoto": false,
+  "latencyMs": 14497,
+  "bytes": 5208,
+  "textCount": 15,
+  "createdAt": "2026-11-29T06:43:16.567Z"
+}

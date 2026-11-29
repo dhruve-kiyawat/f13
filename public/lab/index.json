@@ -1,0 +1,402 @@
+[
+ {
+  "slug": "lab-balloon",
+  "kind": "drawing",
+  "word": null,
+  "text": "a hot air balloon",
+  "language": "uk",
+  "svg": "/lab/lab-balloon.svg",
+  "photo": null,
+  "latencyMs": 5248
+ },
+ {
+  "slug": "lab-bicycle-en",
+  "kind": "drawing",
+  "word": null,
+  "text": "a red bicycle",
+  "language": "en",
+  "svg": "/lab/lab-bicycle-en.svg",
+  "photo": null,
+  "latencyMs": 4965
+ },
+ {
+  "slug": "lab-camera",
+  "kind": "drawing",
+  "word": null,
+  "text": "a vintage film camera",
+  "language": "de",
+  "svg": "/lab/lab-camera.svg",
+  "photo": null,
+  "latencyMs": 34693
+ },
+ {
+  "slug": "lab-drone-es",
+  "kind": "drawing",
+  "word": null,
+  "text": "a quadcopter drone",
+  "language": "es",
+  "svg": "/lab/lab-drone-es.svg",
+  "photo": null,
+  "latencyMs": 4933
+ },
+ {
+  "slug": "lab-guitar-de",
+  "kind": "drawing",
+  "word": null,
+  "text": "an acoustic guitar",
+  "language": "de",
+  "svg": "/lab/lab-guitar-de.svg",
+  "photo": null,
+  "latencyMs": 2630
+ },
+ {
+  "slug": "lab-robot",
+  "kind": "drawing",
+  "word": null,
+  "text": "a friendly toy robot",
+  "language": "ar",
+  "svg": "/lab/lab-robot.svg",
+  "photo": null,
+  "latencyMs": 5618
+ },
+ {
+  "slug": "lab-shoe-ja",
+  "kind": "drawing",
+  "word": null,
+  "text": "a running shoe",
+  "language": "ja",
+  "svg": "/lab/lab-shoe-ja.svg",
+  "photo": null,
+  "latencyMs": 3195
+ },
+ {
+  "slug": "lab-teapot",
+  "kind": "drawing",
+  "word": null,
+  "text": "a teapot",
+  "language": "de",
+  "svg": "/lab/lab-teapot.svg",
+  "photo": null,
+  "latencyMs": 19002
+ },
+ {
+  "slug": "lab-trabant",
+  "kind": "drawing",
+  "word": null,
+  "text": "a Trabant car",
+  "language": "de",
+  "svg": "/lab/lab-trabant.svg",
+  "photo": null,
+  "latencyMs": 14708
+ },
+ {
+  "slug": "lab-tv-tower",
+  "kind": "drawing",
+  "word": null,
+  "text": "the Berlin TV Tower",
+  "language": "de",
+  "svg": "/lab/lab-tv-tower.svg",
+  "photo": null,
+  "latencyMs": 3322
+ },
+ {
+  "slug": "earth-layers",
+  "kind": "diagram",
+  "word": null,
+  "text": "the layers of the Earth",
+  "language": "en",
+  "svg": "/lab/earth-layers.svg",
+  "photo": null,
+  "latencyMs": 1115
+ },
+ {
+  "slug": "flower",
+  "kind": "diagram",
+  "word": null,
+  "text": "parts of a flower",
+  "language": "en",
+  "svg": "/lab/flower.svg",
+  "photo": null,
+  "latencyMs": 1613
+ },
+ {
+  "slug": "heart",
+  "kind": "diagram",
+  "word": null,
+  "text": "the human heart, labelled",
+  "language": "en",
+  "svg": "/lab/heart.svg",
+  "photo": null,
+  "latencyMs": 10842
+ },
+ {
+  "slug": "moon-phases",
+  "kind": "diagram",
+  "word": null,
+  "text": "the phases of the Moon",
+  "language": "en",
+  "svg": "/lab/moon-phases.svg",
+  "photo": null,
+  "latencyMs": 1510
+ },
+ {
+  "slug": "plant-cell",
+  "kind": "diagram",
+  "word": null,
+  "text": "a labelled plant cell",
+  "language": "en",
+  "svg": "/lab/plant-cell.svg",
+  "photo": null,
+  "latencyMs": 1466
+ },
+ {
+  "slug": "skeleton",
+  "kind": "diagram",
+  "word": null,
+  "text": "the human skeleton, labelled",
+  "language": "en",
+  "svg": "/lab/skeleton.svg",
+  "photo": null,
+  "latencyMs": 1523
+ },
+ {
+  "slug": "sodium",
+  "kind": "diagram",
+  "word": null,
+  "text": "Bohr model of sodium",
+  "language": "en",
+  "svg": "/lab/sodium.svg",
+  "photo": null,
+  "latencyMs": 1739
+ },
+ {
+  "slug": "solar-system",
+  "kind": "diagram",
+  "word": null,
+  "text": "the solar system",
+  "language": "en",
+  "svg": "/lab/solar-system.svg",
+  "photo": null,
+  "latencyMs": 9459
+ },
+ {
+  "slug": "volcano",
+  "kind": "diagram",
+  "word": null,
+  "text": "cross-section of a volcano",
+  "language": "en",
+  "svg": "/lab/volcano.svg",
+  "photo": null,
+  "latencyMs": 1547
+ },
+ {
+  "slug": "water-cycle",
+  "kind": "diagram",
+  "word": null,
+  "text": "the water cycle",
+  "language": "en",
+  "svg": "/lab/water-cycle.svg",
+  "photo": null,
+  "latencyMs": 1525
+ },
+ {
+  "slug": "articles-bar",
+  "kind": "chart",
+  "word": null,
+  "text": "bar chart of German noun genders in a learner's first 500 words: der 41%, die 37%, das 22%",
+  "language": "en",
+  "svg": "/lab/articles-bar.svg",
+  "photo": null,
+  "latencyMs": 14497
+ },
+ {
+  "slug": "donut",
+  "kind": "chart",
+  "word": null,
+  "text": "donut chart of browser share: Chrome 64%, Safari 19%, Firefox 6%, other 11%",
+  "language": "en",
+  "svg": "/lab/donut.svg",
+  "photo": null,
+  "latencyMs": 14018
+ },
+ {
+  "slug": "energy",
+  "kind": "chart",
+  "word": null,
+  "text": "stacked bar chart of energy sources by year: 2022 coal 30, gas 15, renewables 45; 2023 coal 26, gas 14, renewables 52; 2024 coal 22, gas 13, renewables 59",
+  "language": "en",
+  "svg": "/lab/energy.svg",
+  "photo": null,
+  "latencyMs": 14782
+ },
+ {
+  "slug": "flowchart",
+  "kind": "chart",
+  "word": null,
+  "text": "flowchart of how a pull request gets merged",
+  "language": "en",
+  "svg": "/lab/flowchart.svg",
+  "photo": null,
+  "latencyMs": 15890
+ },
+ {
+  "slug": "mau",
+  "kind": "chart",
+  "word": null,
+  "text": "line chart of monthly active users: Jan 1200, Feb 1850, Mar 2400, Apr 3900, May 5200, Jun 7100",
+  "language": "en",
+  "svg": "/lab/mau.svg",
+  "photo": null,
+  "latencyMs": 14136
+ },
+ {
+  "slug": "pie",
+  "kind": "chart",
+  "word": null,
+  "text": "pie chart of how a hackathon team spends its time: coding 55%, debugging 25%, pitching 12%, snacks 8%",
+  "language": "en",
+  "svg": "/lab/pie.svg",
+  "photo": null,
+  "latencyMs": 14358
+ },
+ {
+  "slug": "radar",
+  "kind": "chart",
+  "word": null,
+  "text": "radar chart of a developer's skills out of 10: frontend 8, backend 6, design 4, data 7, pitching 5",
+  "language": "en",
+  "svg": "/lab/radar.svg",
+  "photo": null,
+  "latencyMs": 14234
+ },
+ {
+  "slug": "scatter",
+  "kind": "chart",
+  "word": null,
+  "text": "scatter plot of height in cm against weight in kg: (150, 52), (160, 58), (165, 63), (172, 70), (180, 79), (188, 90)",
+  "language": "en",
+  "svg": "/lab/scatter.svg",
+  "photo": null,
+  "latencyMs": 14807
+ },
+ {
+  "slug": "timeline",
+  "kind": "chart",
+  "word": null,
+  "text": "timeline of the Berlin Wall: built 1961, Kennedy's speech 1963, fall 1989, reunification 1990",
+  "language": "en",
+  "svg": "/lab/timeline.svg",
+  "photo": null,
+  "latencyMs": 14525
+ },
+ {
+  "slug": "votes",
+  "kind": "chart",
+  "word": null,
+  "text": "bar chart of votes: Yes 412, No 288, Abstain 37",
+  "language": "en",
+  "svg": "/lab/votes.svg",
+  "photo": null,
+  "latencyMs": 14650
+ },
+ {
+  "slug": "austria",
+  "kind": "map",
+  "word": null,
+  "text": "map of Austria with Vienna, Salzburg and Innsbruck marked",
+  "language": "en",
+  "svg": "/lab/austria.svg",
+  "photo": null,
+  "latencyMs": 3822
+ },
+ {
+  "slug": "berlin",
+  "kind": "map",
+  "word": null,
+  "text": "map of Berlin with the Brandenburg Gate, Alexanderplatz and Tempelhofer Feld marked",
+  "language": "en",
+  "svg": "/lab/berlin.svg",
+  "photo": null,
+  "latencyMs": 18999
+ },
+ {
+  "slug": "europe",
+  "kind": "map",
+  "word": null,
+  "text": "map of Europe with Germany, France and Poland highlighted",
+  "language": "en",
+  "svg": "/lab/europe.svg",
+  "photo": null,
+  "latencyMs": 5876
+ },
+ {
+  "slug": "germany",
+  "kind": "map",
+  "word": null,
+  "text": "map of Germany with Berlin, Hamburg and Munich marked",
+  "language": "en",
+  "svg": "/lab/germany.svg",
+  "photo": null,
+  "latencyMs": 4024
+ },
+ {
+  "slug": "iceland",
+  "kind": "map",
+  "word": null,
+  "text": "map of Iceland with Reykjavík marked",
+  "language": "en",
+  "svg": "/lab/iceland.svg",
+  "photo": null,
+  "latencyMs": 3111
+ },
+ {
+  "slug": "japan",
+  "kind": "map",
+  "word": null,
+  "text": "map of Japan with its four main islands labelled",
+  "language": "en",
+  "svg": "/lab/japan.svg",
+  "photo": null,
+  "latencyMs": 4767
+ },
+ {
+  "slug": "peru",
+  "kind": "map",
+  "word": null,
+  "text": "map of Peru",
+  "language": "en",
+  "svg": "/lab/peru.svg",
+  "photo": null,
+  "latencyMs": 3832
+ },
+ {
+  "slug": "rhine",
+  "kind": "map",
+  "word": null,
+  "text": "the Rhine with Basel, Cologne and Rotterdam",
+  "language": "en",
+  "svg": "/lab/rhine.svg",
+  "photo": null,
+  "latencyMs": 18230
+ },
+ {
+  "slug": "south-america",
+  "kind": "map",
+  "word": null,
+  "text": "map of South America with Brazil and Argentina highlighted",
+  "language": "en",
+  "svg": "/lab/south-america.svg",
+  "photo": null,
+  "latencyMs": 5221
+ },
+ {
+  "slug": "world",
+  "kind": "map",
+  "word": null,
+  "text": "world map with Brazil, India and Japan highlighted",
+  "language": "en",
+  "svg": "/lab/world.svg",
+  "photo": null,
+  "latencyMs": 20814
+ }
+]

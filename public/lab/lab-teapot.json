@@ -1,0 +1,16 @@
+{
+  "slug": "lab-teapot",
+  "key": "283623e37fe31a94d7544dc418b46863",
+  "request": {
+    "text": "a teapot",
+    "labels": true,
+    "language": "de",
+    "photo": false
+  },
+  "kind": "drawing",
+  "hasPhoto": false,
+  "latencyMs": 19002,
+  "bytes": 6009,
+  "textCount": 7,
+  "createdAt": "2026-11-29T06:44:10.033Z"
+}

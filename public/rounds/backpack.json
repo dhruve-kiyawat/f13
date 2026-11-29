@@ -1,0 +1,17 @@
+{
+  "slug": "backpack",
+  "key": "d7057a03c201877cd5e10461d16c8f53",
+  "request": {
+    "text": "a backpack",
+    "labels": true,
+    "language": "de",
+    "photo": true
+  },
+  "kind": "drawing",
+  "word": "der Rucksack",
+  "hasPhoto": true,
+  "latencyMs": 15168,
+  "bytes": 11436,
+  "textCount": 17,
+  "createdAt": "2026-11-29T06:45:52.268Z"
+}

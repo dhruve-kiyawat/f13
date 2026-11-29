@@ -1,0 +1,17 @@
+{
+  "slug": "espresso-machine",
+  "key": "ae6f87e7a28952bf75396514973d1a08",
+  "request": {
+    "text": "an espresso machine",
+    "labels": true,
+    "language": "de",
+    "photo": true
+  },
+  "kind": "drawing",
+  "word": "die Espressomaschine",
+  "hasPhoto": true,
+  "latencyMs": 56121,
+  "bytes": 30819,
+  "textCount": 32,
+  "createdAt": "2026-11-29T06:41:47.027Z"
+}

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-labelledby="dvb6553e-t dvb6553e-d" font-family="Saans, 'Helvetica Neue', Helvetica, Arial, sans-serif" style="font-variant-numeric:tabular-nums">
+<title id="dvb6553e-t">Hackathon team time by activity</title>
+<desc id="dvb6553e-d">Pie chart: Hackathon team time by activity. 4 parts of 100%: Coding 55%, Debugging 25%, Pitching 12%, Snacks 8%. Largest: Coding.</desc>
+<rect width="640" height="400" fill="#ffffff" data-role="background"/>
+<!--Title--><g data-part="title" data-role="title"><title>Title</title>
+<text x="320" y="31.4" font-size="15" font-weight="500" fill="#000000" text-anchor="middle" data-role="title">Hackathon team time by activity</text>
+</g>
+<!--Subtitle--><g data-part="subtitle" data-role="caption"><title>Subtitle</title>
+<text x="320" y="47.36" font-size="11" fill="#5c5c5c" text-anchor="middle" data-role="caption">Share of time</text>
+</g>
+<!--Coding: 55%--><path d="M329.33 72A150 150 0 1 1 282.98 364.66L329.33 222Z" fill="#ffcf22" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" data-part="coding" data-role="series"><title>Coding: 55%</title></path>
+<!--Debugging: 25%--><path d="M282.98 364.66A150 150 0 0 1 186.67 175.65L329.33 222Z" fill="#ffffff" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" data-part="debugging" data-role="series"><title>Debugging: 25%</title></path>
+<!--Pitching: 12%--><path d="M186.67 175.65A150 150 0 0 1 257.06 90.55L329.33 222Z" fill="#ffffff" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" data-part="pitching" data-role="series"><title>Pitching: 12%</title></path>
+<!--Snacks: 8%--><path d="M257.06 90.55A150 150 0 0 1 329.33 72L329.33 222Z" fill="#ffffff" stroke="#000000" stroke-width="1.5" stroke-linejoin="round" data-part="snacks" data-role="series"><title>Snacks: 8%</title></path>
+<!--Coding: 55%--><g data-part="coding" data-role="label"><title>Coding: 55%</title>
+<path d="M477.48 245.47L485.78 247.66L499.33 247.66" fill="none" stroke="#000000" stroke-width="0.75" stroke-linejoin="round" data-role="leader"/>
+<text x="503.33" y="251.62" font-size="11" fill="#000000" text-anchor="start" data-role="label">Coding <tspan fill="#5c5c5c" data-role="value">55%</tspan></text>
+</g>
+<!--Snacks: 8%--><g data-part="snacks" data-role="label"><title>Snacks: 8%</title>
+<path d="M292.02 76.71L289.94 70L159.33 70" fill="none" stroke="#000000" stroke-width="0.75" stroke-linejoin="round" data-role="leader"/>
+<text x="155.33" y="73.97" font-size="11" fill="#000000" text-anchor="end" data-role="label">Snacks <tspan fill="#5c5c5c" data-role="value">8%</tspan></text>
+</g>
+<!--Pitching: 12%--><g data-part="pitching" data-role="label"><title>Pitching: 12%</title>
+<path d="M213.75 126.39L207.28 117.46L159.33 117.46" fill="none" stroke="#000000" stroke-width="0.75" stroke-linejoin="round" data-role="leader"/>
+<text x="155.33" y="121.43" font-size="11" fill="#000000" text-anchor="end" data-role="label">Pitching <tspan fill="#5c5c5c" data-role="value">12%</tspan></text>
+</g>
+<!--Debugging: 25%--><g data-part="debugging" data-role="label"><title>Debugging: 25%</title>
+<path d="M195.68 290.1L188.19 296.45L159.33 296.45" fill="none" stroke="#000000" stroke-width="0.75" stroke-linejoin="round" data-role="leader"/>
+<text x="155.33" y="300.42" font-size="11" fill="#000000" text-anchor="end" data-role="label">Debugging <tspan fill="#5c5c5c" data-role="value">25%</tspan></text>
+</g>
+</svg>

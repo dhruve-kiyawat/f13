@@ -1,0 +1,16 @@
+{
+  "slug": "water-cycle",
+  "key": "dd4d331d8016fa32371c0f8e112d3f76",
+  "request": {
+    "text": "the water cycle",
+    "labels": false,
+    "language": "en",
+    "photo": false
+  },
+  "kind": "diagram",
+  "hasPhoto": false,
+  "latencyMs": 1525,
+  "bytes": 22594,
+  "textCount": 13,
+  "createdAt": "2026-11-29T06:46:44.119Z"
+}

@@ -1,0 +1,16 @@
+{
+  "slug": "volcano",
+  "key": "b1f80a865365c0e70ef1bc38f78f937c",
+  "request": {
+    "text": "cross-section of a volcano",
+    "labels": false,
+    "language": "en",
+    "photo": false
+  },
+  "kind": "diagram",
+  "hasPhoto": false,
+  "latencyMs": 1547,
+  "bytes": 18430,
+  "textCount": 13,
+  "createdAt": "2026-11-29T06:46:39.203Z"
+}

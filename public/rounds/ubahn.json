@@ -1,0 +1,17 @@
+{
+  "slug": "ubahn",
+  "key": "02a0a10f9e36e4e0a896694be9986abc",
+  "request": {
+    "text": "a yellow Berlin U-Bahn train",
+    "labels": true,
+    "language": "de",
+    "photo": true
+  },
+  "kind": "drawing",
+  "word": "die U-Bahn",
+  "hasPhoto": true,
+  "latencyMs": 32724,
+  "bytes": 43480,
+  "textCount": 20,
+  "createdAt": "2026-11-29T06:46:25.142Z"
+}

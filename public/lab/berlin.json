@@ -1,0 +1,16 @@
+{
+  "slug": "berlin",
+  "key": "efba30f87464df295bbf24523a0c898a",
+  "request": {
+    "text": "map of Berlin with the Brandenburg Gate, Alexanderplatz and Tempelhofer Feld marked",
+    "labels": false,
+    "language": "en",
+    "photo": false
+  },
+  "kind": "map",
+  "hasPhoto": false,
+  "latencyMs": 18999,
+  "bytes": 44613,
+  "textCount": 3,
+  "createdAt": "2026-11-29T06:42:03.597Z"
+}

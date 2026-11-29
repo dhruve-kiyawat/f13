@@ -1,0 +1,16 @@
+{
+  "slug": "earth-layers",
+  "key": "eb9ac5232eabb69eb89989c4eac2f15d",
+  "request": {
+    "text": "the layers of the Earth",
+    "labels": false,
+    "language": "en",
+    "photo": false
+  },
+  "kind": "diagram",
+  "hasPhoto": false,
+  "latencyMs": 1115,
+  "bytes": 4351,
+  "textCount": 11,
+  "createdAt": "2026-11-29T06:46:37.557Z"
+}

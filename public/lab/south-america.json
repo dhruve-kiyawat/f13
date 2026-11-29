@@ -1,0 +1,16 @@
+{
+  "slug": "south-america",
+  "key": "aafc96dc97f7f4c6660473a44b6bba9a",
+  "request": {
+    "text": "map of South America with Brazil and Argentina highlighted",
+    "labels": false,
+    "language": "en",
+    "photo": false
+  },
+  "kind": "map",
+  "hasPhoto": false,
+  "latencyMs": 5221,
+  "bytes": 455768,
+  "textCount": 2,
+  "createdAt": "2026-11-29T06:42:24.470Z"
+}

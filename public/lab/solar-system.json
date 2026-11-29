@@ -1,0 +1,16 @@
+{
+  "slug": "solar-system",
+  "key": "3f801eeb6d01e57690bfd90b348b89d2",
+  "request": {
+    "text": "the solar system",
+    "labels": false,
+    "language": "en",
+    "photo": false
+  },
+  "kind": "diagram",
+  "hasPhoto": false,
+  "latencyMs": 9459,
+  "bytes": 9840,
+  "textCount": 11,
+  "createdAt": "2026-11-29T06:46:34.889Z"
+}

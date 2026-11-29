@@ -1,0 +1,17 @@
+{
+  "slug": "kettle",
+  "key": "df4fe4adf25392c3ca5a71fbacb99655",
+  "request": {
+    "text": "an electric kettle",
+    "labels": true,
+    "language": "de",
+    "photo": true
+  },
+  "kind": "drawing",
+  "word": "der Wasserkocher",
+  "hasPhoto": true,
+  "latencyMs": 17677,
+  "bytes": 5491,
+  "textCount": 7,
+  "createdAt": "2026-11-29T06:45:55.821Z"
+}

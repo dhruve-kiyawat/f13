@@ -1,0 +1,122 @@
+[
+ {
+  "slug": "backpack",
+  "kind": "drawing",
+  "word": "der Rucksack",
+  "text": "a backpack",
+  "language": "de",
+  "svg": "/rounds/backpack.svg",
+  "photo": "/rounds/backpack.png",
+  "latencyMs": 15168
+ },
+ {
+  "slug": "bicycle",
+  "kind": "drawing",
+  "word": "das Fahrrad",
+  "text": "a city bicycle",
+  "language": "de",
+  "svg": "/rounds/bicycle.svg",
+  "photo": "/rounds/bicycle.png",
+  "latencyMs": 53359
+ },
+ {
+  "slug": "desk-lamp",
+  "kind": "drawing",
+  "word": "die Schreibtischlampe",
+  "text": "an adjustable desk lamp",
+  "language": "de",
+  "svg": "/rounds/desk-lamp.svg",
+  "photo": "/rounds/desk-lamp.png",
+  "latencyMs": 45676
+ },
+ {
+  "slug": "doener",
+  "kind": "drawing",
+  "word": "der Döner",
+  "text": "a döner kebab",
+  "language": "de",
+  "svg": "/rounds/doener.svg",
+  "photo": "/rounds/doener.png",
+  "latencyMs": 17621
+ },
+ {
+  "slug": "espresso-machine",
+  "kind": "drawing",
+  "word": "die Espressomaschine",
+  "text": "an espresso machine",
+  "language": "de",
+  "svg": "/rounds/espresso-machine.svg",
+  "photo": "/rounds/espresso-machine.png",
+  "latencyMs": 56121
+ },
+ {
+  "slug": "guitar",
+  "kind": "drawing",
+  "word": "die Gitarre",
+  "text": "an acoustic guitar",
+  "language": "de",
+  "svg": "/rounds/guitar.svg",
+  "photo": "/rounds/guitar.png",
+  "latencyMs": 28107
+ },
+ {
+  "slug": "headphones",
+  "kind": "drawing",
+  "word": "der Kopfhörer",
+  "text": "a pair of over-ear headphones",
+  "language": "de",
+  "svg": "/rounds/headphones.svg",
+  "photo": "/rounds/headphones.png",
+  "latencyMs": 39829
+ },
+ {
+  "slug": "kettle",
+  "kind": "drawing",
+  "word": "der Wasserkocher",
+  "text": "an electric kettle",
+  "language": "de",
+  "svg": "/rounds/kettle.svg",
+  "photo": "/rounds/kettle.png",
+  "latencyMs": 17677
+ },
+ {
+  "slug": "office-chair",
+  "kind": "drawing",
+  "word": "der Bürostuhl",
+  "text": "an office chair",
+  "language": "de",
+  "svg": "/rounds/office-chair.svg",
+  "photo": "/rounds/office-chair.png",
+  "latencyMs": 29124
+ },
+ {
+  "slug": "radiator",
+  "kind": "drawing",
+  "word": "der Heizkörper",
+  "text": "a panel radiator with a thermostat valve",
+  "language": "de",
+  "svg": "/rounds/radiator.svg",
+  "photo": "/rounds/radiator.png",
+  "latencyMs": 35734
+ },
+ {
+  "slug": "ubahn",
+  "kind": "drawing",
+  "word": "die U-Bahn",
+  "text": "a yellow Berlin U-Bahn train",
+  "language": "de",
+  "svg": "/rounds/ubahn.svg",
+  "photo": "/rounds/ubahn.png",
+  "latencyMs": 32724
+ },
+ {
+  "slug": "washing-machine",
+  "kind": "drawing",
+  "word": "die Waschmaschine",
+  "text": "a front-loading washing machine",
+  "language": "de",
+  "svg": "/rounds/washing-machine.svg",
+  "photo": "/rounds/washing-machine.png",
+  "latencyMs": 44584
+ }
+]

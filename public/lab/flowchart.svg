@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 540" width="640" height="540" role="img" aria-labelledby="dvaf4c1b-t dvaf4c1b-d" font-family="Saans, 'Helvetica Neue', Helvetica, Arial, sans-serif" style="font-variant-numeric:tabular-nums">
+<title id="dvaf4c1b-t">Merging a pull request</title>
+<desc id="dvaf4c1b-d">Flowchart: Merging a pull request. 9 steps, 2 decisions, 2 loops back. Open pull request → Run automated checks; Run automated checks → Do checks pass?; Do checks pass? → Yes: Review changes, No: Fix failing checks; Fix failing checks → Run automated checks; Review changes → Approved?; Approved? → Yes: Merge pull request, Changes requested: Update pull request; Update pull request → Run automated checks; Merge pull request → Merged.</desc>
+<rect width="640" height="540" fill="#ffffff" data-role="background"/>
+<!--Title--><g data-part="title" data-role="title"><title>Title</title>
+<text x="320" y="31.4" font-size="15" font-weight="500" fill="#000000" text-anchor="middle" data-role="title">Merging a pull request</text>
+</g>
+<g transform="translate(152 49.3)"><g stroke-linejoin="miter"><!--Open pull request → Run automated checks--><g data-part="open-pull-request.run-automated-checks"><title>Open pull request → Run automated checks</title>
+<path d="M267 30L267 55.8" fill="none" stroke="#000000" stroke-width="1.5"/>
+</g><!--Run automated checks → Do checks pass?--><g data-part="run-automated-checks.do-checks-pass"><title>Run automated checks → Do checks pass?</title>
+<path d="M267 92L267 117.8" fill="none" stroke="#000000" stroke-width="1.5"/>
+</g><!--Do checks pass? → Review changes (Yes)--><g data-part="do-checks-pass.review-changes"><title>Do checks pass? → Review changes (Yes)</title>
+<path d="M267 186.9L267 222.7" fill="none" stroke="#000000" stroke-width="1.5"/>
+</g><!--Do checks pass? → Fix failing checks (No)--><g data-part="do-checks-pass.fix-failing-checks"><title>Do checks pass? → Fix failing checks (No)</title>
+<path d="M208 154.45L101 154.45L101 222.7" fill="none" stroke="#000000" stroke-width="1.5"/>
+</g><!--Fix failing checks → Run automated checks--><g data-part="fix-failing-checks.run-automated-checks"><title>Fix failing checks → Run automated checks</title>
+<path d="M32 242.9L12 242.9L12 76L193.8 76" fill="none" stroke="#000000" stroke-width="1.5"/>
+</g><!--Review changes → Approved?--><g data-part="review-changes.approved"><title>Review changes → Approved?</title>
+<path d="M267 258.9L267 284.7" fill="none" stroke="#000000" stroke-width="1.5"/>
+</g><!--Approved? → Merge pull request (Yes)--><g data-part="approved.merge-pull-request"><title>Approved? → Merge pull request (Yes)</title>
+<path d="M267 338.4L267 374.2" fill="none" stroke="#000000" stroke-width="1.5"/>
+</g><!--Approved? → Update pull request (Changes requested)--><g data-part="approved.update-pull-request"><title>Approved? → Update pull request (Changes requested)</title>
+<path d="M222 313.65L95 313.65L95 374.2" fill="none" stroke="#000000" stroke-width="1.5"/>
+</g><!--Update pull request → Run automated checks--><g data-part="update-pull-request.run-automated-checks"><title>Update pull request → Run automated checks</title>
+<path d="M26 394.4L0 394.4L0 76L12 76" fill="none" stroke="#000000" stroke-width="1.5"/>
+</g><!--Merge pull request → Merged--><g data-part="merge-pull-request.merged"><title>Merge pull request → Merged</title>
+<path d="M267 410.4L267 436.2" fill="none" stroke="#000000" stroke-width="1.5"/>
+</g></g><!--Open pull request--><g data-part="open-pull-request"><title>Open pull request</title><rect x="209" y="0" width="116" height="30" rx="15" fill="#ffcf22" stroke="#000000" stroke-width="1.5"/><text x="267" y="18.97" font-size="11" fill="#000000" text-anchor="middle" data-role="label">Open pull request</text></g><!--Run automated checks--><g data-part="run-automated-checks"><title>Run automated checks</title><rect x="198" y="60" width="138" height="32" fill="#ffffff" stroke="#000000" stroke-width="1.5"/><text x="267" y="79.97" font-size="11" fill="#000000" text-anchor="middle" data-role="label">Run automated checks</text></g><!--Do checks pass?--><g data-part="do-checks-pass"><title>Do checks pass?</title><path d="M267 122L326 154.45L267 186.9L208 154.45Z" fill="#ffffff" stroke="#000000" stroke-width="1.5"/><text x="267" y="158.42" font-size="11" fill="#000000" text-anchor="middle" data-role="label">Do checks pass?</text></g><!--Fix failing checks--><g data-part="fix-failing-checks"><title>Fix failing checks</title><rect x="32" y="226.9" width="138" height="32" fill="#ffffff" stroke="#000000" stroke-width="1.5"/><text x="101" y="246.87" font-size="11" fill="#000000" text-anchor="middle" data-role="label">Fix failing checks</text></g><!--Review changes--><g data-part="review-changes"><title>Review changes</title><rect x="198" y="226.9" width="138" height="32" fill="#ffffff" stroke="#000000" stroke-width="1.5"/><text x="267" y="246.87" font-size="11" fill="#000000" text-anchor="middle" data-role="label">Review changes</text></g><!--Approved?--><g data-part="approved"><title>Approved?</title><path d="M267 288.9L312 313.65L267 338.4L222 313.65Z" fill="#ffffff" stroke="#000000" stroke-width="1.5"/><text x="267" y="317.62" font-size="11" fill="#000000" text-anchor="middle" data-role="label">Approved?</text></g><!--Update pull request--><g data-part="update-pull-request"><title>Update pull request</title><rect x="26" y="378.4" width="138" height="32" fill="#ffffff" stroke="#000000" stroke-width="1.5"/><text x="95" y="398.37" font-size="11" fill="#000000" text-anchor="middle" data-role="label">Update pull request</text></g><!--Merge pull request--><g data-part="merge-pull-request"><title>Merge pull request</title><rect x="198" y="378.4" width="138" height="32" fill="#ffffff" stroke="#000000" stroke-width="1.5"/><text x="267" y="398.37" font-size="11" fill="#000000" text-anchor="middle" data-role="label">Merge pull request</text></g><!--Merged--><g data-part="merged"><title>Merged</title><rect x="233" y="440.4" width="68" height="30" rx="15" fill="#ffcf22" stroke="#000000" stroke-width="1.5"/><text x="267" y="459.37" font-size="11" fill="#000000" text-anchor="middle" data-role="label">Merged</text></g><!--Open pull request → Run automated checks--><g data-part="open-pull-request.run-automated-checks"><title>Open pull request → Run automated checks</title>
+<path d="M267 60L264.25 53L269.75 53Z" fill="#000000"/>
+</g><!--Run automated checks → Do checks pass?--><g data-part="run-automated-checks.do-checks-pass"><title>Run automated checks → Do checks pass?</title>
+<path d="M267 122L264.25 115L269.75 115Z" fill="#000000"/>
+</g><!--Do checks pass? → Review changes (Yes)--><g data-part="do-checks-pass.review-changes"><title>Do checks pass? → Review changes (Yes)</title>
+<path d="M267 226.9L264.25 219.9L269.75 219.9Z" fill="#000000"/>
+</g><!--Do checks pass? → Fix failing checks (No)--><g data-part="do-checks-pass.fix-failing-checks"><title>Do checks pass? → Fix failing checks (No)</title>
+<path d="M101 226.9L98.25 219.9L103.75 219.9Z" fill="#000000"/>
+</g><!--Update pull request → Run automated checks--><g data-part="update-pull-request.run-automated-checks"><title>Update pull request → Run automated checks</title>
+<path d="M198 76L191 78.75L191 73.25Z" fill="#000000"/>
+</g><!--Review changes → Approved?--><g data-part="review-changes.approved"><title>Review changes → Approved?</title>
+<path d="M267 288.9L264.25 281.9L269.75 281.9Z" fill="#000000"/>
+</g><!--Approved? → Merge pull request (Yes)--><g data-part="approved.merge-pull-request"><title>Approved? → Merge pull request (Yes)</title>
+<path d="M267 378.4L264.25 371.4L269.75 371.4Z" fill="#000000"/>
+</g><!--Approved? → Update pull request (Changes requested)--><g data-part="approved.update-pull-request"><title>Approved? → Update pull request (Changes requested)</title>
+<path d="M95 378.4L92.25 371.4L97.75 371.4Z" fill="#000000"/>
+</g><!--Merge pull request → Merged--><g data-part="merge-pull-request.merged"><title>Merge pull request → Merged</title>
+<path d="M267 440.4L264.25 433.4L269.75 433.4Z" fill="#000000"/>
+</g><!--Do checks pass? → Review changes (Yes)--><g data-part="do-checks-pass.review-changes" data-role="label"><title>Do checks pass? → Review changes (Yes)</title>
+<text x="273" y="200.87" font-size="11" fill="#000000" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" data-role="label">Yes</text>
+</g><!--Do checks pass? → Fix failing checks (No)--><g data-part="do-checks-pass.fix-failing-checks" data-role="label"><title>Do checks pass? → Fix failing checks (No)</title>
+<text x="186.85" y="148.42" font-size="11" fill="#000000" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" data-role="label">No</text>
+</g><!--Approved? → Merge pull request (Yes)--><g data-part="approved.merge-pull-request" data-role="label"><title>Approved? → Merge pull request (Yes)</title>
+<text x="273" y="352.37" font-size="11" fill="#000000" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" data-role="label">Yes</text>
+</g><!--Approved? → Update pull request (Changes requested)--><g data-part="approved.update-pull-request" data-role="label"><title>Approved? → Update pull request (Changes requested)</title>
+<text x="118.18" y="307.62" font-size="11" fill="#000000" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" data-role="label">Changes requested</text>
+</g></g>
+</svg>

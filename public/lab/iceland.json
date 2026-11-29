@@ -1,0 +1,16 @@
+{
+  "slug": "iceland",
+  "key": "362909bc2fb41633a9787cddb37eab0c",
+  "request": {
+    "text": "map of Iceland with Reykjavík marked",
+    "labels": false,
+    "language": "en",
+    "photo": false
+  },
+  "kind": "map",
+  "hasPhoto": false,
+  "latencyMs": 3111,
+  "bytes": 54027,
+  "textCount": 1,
+  "createdAt": "2026-11-29T06:43:19.792Z"
+}
