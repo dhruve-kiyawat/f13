@@ -89,8 +89,13 @@ export default function Game() {
   const resolving = useRef(false);
   const prefetched = useRef(new Map<string, Promise<{ svg: string; vocab: Vocab | null; narr: Narr | null }>>());
 
+  const scoreRef = useRef(0);
+  const [fact, setFact] = useState<{ de: string; en: string; source: { title: string; url: string } | null } | null>(null);
+  const [leaders, setLeaders] = useState<{ player: string; best: number; words: number }[] | null>(null);
+  const [demo, setDemo] = useState(false);
   const addScore = useCallback((n: number) => {
-    setScore((s) => Math.max(0, s + n));
+    scoreRef.current = Math.max(0, scoreRef.current + n);
+    setScore(scoreRef.current);
     setBump((b) => b + 1);
   }, []);
   const flash = (t: string) => {
@@ -114,7 +119,22 @@ export default function Game() {
     } catch {
       /* private mode */
     }
+    fetch('/api/health')
+      .then((r) => r.json())
+      .then((h: { demoMode?: boolean }) => setDemo(!!h.demoMode))
+      .catch(() => {});
   }, []);
+
+  const renamePlayer = (name: string) => {
+    const clean = name.replace(/[^\p{L}\p{N} _-]/gu, '').trim().slice(0, 20);
+    if (!clean) return;
+    setPlayer(clean);
+    try {
+      localStorage.setItem('sw-player', clean);
+    } catch {
+      /* private mode */
+    }
+  };
 
   /* ---------- static round assets (curated rounds ship vocab + narration; prefetch N+1) ---------- */
   const loadRoundAssets = useCallback((r: Round) => {
@@ -155,6 +175,8 @@ export default function Game() {
     setFeedback(null);
     setChoices([]);
     setDrawPct(0);
+    setFact(null);
+    setLeaders(null);
   };
 
   /* ---------- curated round ---------- */
@@ -263,6 +285,10 @@ export default function Game() {
     setNarrDone(false);
     const v = await ensureVocab(b, src.object);
     const objectWord = v?.object.display ?? src.word ?? src.object;
+    // Tavily-grounded "Wusstest du?" (cited), fetched in the background; absent if the flag/key is off.
+    void postJson<{ enabled?: boolean; de?: string; en?: string; source?: { title: string; url: string } | null }>('/api/facts', { object: (v?.object.en || src.object).slice(0, 80) }).then((r) => {
+      if (r.ok && r.data.enabled && r.data.de && board.current === b) setFact({ de: r.data.de, en: r.data.en ?? '', source: r.data.source ?? null });
+    });
     setCaption({ kicker: 'Beat 2 · Learn', main: objectWord, sub: v?.object.en });
     if (v) {
       b.parts.forEach((p, i) => {
@@ -431,7 +457,14 @@ export default function Game() {
     }
     const right = ts.filter((t) => t.ok).length;
     setCaption({ kicker: 'Round complete', main: `${right} / ${ts.length} words won back`, sub: right === ts.length ? 'Perfekt! Every article right.' : 'The ones you missed come back next time.' });
-    event('round_end', { round: src?.slug ?? '', player, right, total: ts.length, ms: Date.now() - roundStart.current, score });
+    event('round_end', { round: src?.slug ?? '', player, right, total: ts.length, ms: Date.now() - roundStart.current, score: scoreRef.current });
+    // ClickHouse leaderboard (after a beat, so this round's async insert is visible).
+    setTimeout(() => {
+      fetch('/api/leaderboard')
+        .then((r) => r.json())
+        .then((j: { enabled?: boolean; rows?: { player: string; best: number; words: number }[] }) => j.enabled && setLeaders(j.rows ?? []))
+        .catch(() => {});
+    }, 1200);
   };
 
   const tapTile = (noun: string) => setSelTile(noun);
@@ -583,7 +616,22 @@ export default function Game() {
           <i /> Strichwort
         </button>
         <div className="g-row">
-          <span className="g-kicker" style={{ textTransform: 'none' }}>{player}</span>
+          {demo && (
+            <span className="chip" title="Live drawing paused; everything plays from the pre-warmed cache">
+              demo mode
+            </span>
+          )}
+          <button
+            className="g-kicker btn-ghost"
+            style={{ textTransform: 'none', border: 0, background: 'none' }}
+            title="Change your leaderboard name"
+            onClick={() => {
+              const n = prompt('Your name for the leaderboard', player);
+              if (n) renamePlayer(n);
+            }}
+          >
+            {player} ✎
+          </button>
           <span key={bump} className={`g-score ${bump ? 'bump' : ''}`} aria-live="polite">
             {score} pts
           </span>
@@ -689,6 +737,23 @@ export default function Game() {
                     ))}
                   </div>
                 )}
+                {fact && (
+                  <div className="fact">
+                    <span className="g-kicker">Wusstest du?</span>
+                    <p>{fact.de}</p>
+                    <p className="g-sub" style={{ fontSize: 14 }}>
+                      {fact.en}
+                      {fact.source && (
+                        <>
+                          {' · '}
+                          <a href={fact.source.url} target="_blank" rel="noopener noreferrer nofollow">
+                            source: {new URL(fact.source.url).hostname.replace(/^www\./, '')}
+                          </a>
+                        </>
+                      )}
+                    </p>
+                  </div>
+                )}
                 <div className="g-row">
                   <button className={`btn ${narrDone ? 'btn-yellow' : ''}`} disabled={!vocab} onClick={() => void startWinback()}>
                     Let the labels fall ↓
@@ -749,6 +814,22 @@ export default function Game() {
                     </div>
                   ))}
                 </div>
+                {leaders && leaders.length > 0 && (
+                  <div>
+                    <span className="g-kicker">Leaderboard · live from ClickHouse</span>
+                    <table className="tbl">
+                      <tbody>
+                        {leaders.slice(0, 5).map((l, i) => (
+                          <tr key={l.player} style={l.player === player ? { background: 'var(--yellow)' } : undefined}>
+                            <td className="mono">{i + 1}</td>
+                            <td>{l.player}</td>
+                            <td className="mono">{l.best} pts</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
                 <div className="g-row">
                   <button className="btn btn-primary" onClick={() => void playRound()}>
                     Next object →
@@ -876,6 +957,9 @@ function Home({ rounds, onSnap, onPlay }: { rounds: Round[]; onSnap: () => void;
           <b>3 · Win back</b>The labels fall off. Say them back with the right article.
         </div>
       </div>
+      <p className="g-sub" style={{ fontSize: 14 }}>
+        Teacher? <a href="/host">Open the class view</a> (two-step login).
+      </p>
       {rounds.length > 0 && (
         <div className="strip">
           {rounds.map((r, i) => (

@@ -1,23 +1,30 @@
 import 'server-only';
+import { after } from 'next/server';
+import { features } from './env';
+import { insertEvent } from './clickhouse';
 
 /**
- * Event sink. ClickHouse implementation is wired in lib/server/clickhouse.ts;
- * until then (or if the flag/key is missing) events are dropped so the core loop never breaks.
+ * Event sink → ClickHouse (when FEATURE_CLICKHOUSE and credentials are set; otherwise a no-op).
+ * Writes run after the response is sent (next/server `after`), so telemetry never slows the game
+ * and a ClickHouse outage never breaks it.
  */
 export type EventName = 'f13_call' | 'round_start' | 'answer' | 'answer_tap' | 'round_end' | 'help_language' | 'snap' | 'gemini_call' | 'tts_call';
+type Props = Record<string, string | number | boolean | null>;
 
-type Sink = (name: EventName, props: Record<string, string | number | boolean | null>) => Promise<void>;
-let sink: Sink | null = null;
-
-export function setAnalyticsSink(s: Sink) {
-  sink = s;
-}
-
-export async function track(name: EventName, props: Record<string, string | number | boolean | null>): Promise<void> {
-  if (!sink) return;
+async function write(name: EventName, props: Props) {
   try {
-    await sink(name, props);
+    await insertEvent(name, props);
   } catch (e) {
     console.warn('[analytics] dropped', name, (e as Error).message);
+  }
+}
+
+export async function track(name: EventName, props: Props): Promise<void> {
+  if (!features.clickhouse) return;
+  try {
+    after(() => write(name, props));
+  } catch {
+    // Outside a request scope (scripts): write inline.
+    await write(name, props);
   }
 }
