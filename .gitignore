@@ -1,0 +1,37 @@
+# --- secrets: never commit ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+private*.key
+vonage*.key
+service-account*.json
+gcp-*.json
+
+# --- vendor docs (kept locally, not redistributed) ---
+/*.pdf
+
+# --- node / next ---
+node_modules/
+.next/
+out/
+build/
+dist/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+.vercel/
+
+# --- local data / caches ---
+.cache/
+.data/
+chdb-data/
+*.log
+npm-debug.log*
+
+# --- os / editor ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
