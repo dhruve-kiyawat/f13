@@ -181,7 +181,7 @@ export default function Game() {
 
   /* ---------- curated round ---------- */
   const playRound = useCallback(
-    async (idx?: number) => {
+    async (idx?: number, opts: { skipGuess?: boolean } = {}) => {
       if (!rounds.length) return;
       sfx.unlock();
       stopAll();
@@ -197,8 +197,8 @@ export default function Game() {
       setChoices(shuffle([r.word ?? r.text, ...others]).map((text) => ({ text, state: '' })));
       setCaption({ kicker: 'Beat 1 · Guess', main: 'Was ist das?', sub: 'Name it before it’s finished. Fewer lines, more points.' });
       roundStart.current = Date.now();
-      event('round_start', { round: r.slug, mode: 'curated', player });
-      setPhase('guess');
+      event('round_start', { round: r.slug, mode: opts.skipGuess ? 'fallback' : 'curated', player });
+      setPhase(opts.skipGuess ? 'learn' : 'guess');
       // Prefetch round N+1 while this one is played.
       void loadRoundAssets(rounds[(i + 1) % rounds.length]!);
     },
@@ -564,6 +564,12 @@ export default function Game() {
     });
     const [id, d] = await Promise.all([idP, drawP]);
     if (!d.ok || !d.data.svg) {
+      // F13 down or slow: if Gemini recognised something we've drawn before, play that instead of a dead end.
+      const k = id ? matchRound(rounds, id) : -1;
+      if (k >= 0 && d.data.error !== 'unsupported_request') {
+        flash(`Live drawing is busy, so here’s ${id!.display} we drew earlier.`);
+        return void playRound(k, { skipGuess: true });
+      }
       const msg =
         d.data.error === 'unsupported_request'
           ? 'Couldn’t draw that. Try one object on a plain background.'
@@ -875,6 +881,22 @@ export default function Game() {
     el.remove();
     sfx.pop();
   }
+}
+
+function matchRound(rounds: Round[], id: Identified): number {
+  const words = (s: string) => new Set(s.toLowerCase().replace(/[^\p{L}\s]/gu, ' ').split(/\s+/).filter((w) => w.length > 2 && !['the', 'and', 'with', 'pair'].includes(w)));
+  const want = new Set([...words(id.en), ...words(id.request), ...words(id.noun)]);
+  let best = -1;
+  let bestScore = 0;
+  rounds.forEach((r, i) => {
+    const have = new Set([...words(r.text), ...words(r.word ?? '')]);
+    const score = [...want].filter((w) => have.has(w)).length;
+    if (score > bestScore) {
+      bestScore = score;
+      best = i;
+    }
+  });
+  return best;
 }
 
 function partByLabel(b: kit.Board, label: string | undefined): kit.Part | null {
