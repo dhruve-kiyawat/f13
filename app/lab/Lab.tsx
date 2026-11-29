@@ -15,7 +15,7 @@ export default function Lab() {
   const [items, setItems] = useState<Item[]>([]);
   const [stats, setStats] = useState<Record<string, Stats>>({});
   useEffect(() => {
-    Promise.all(['/rounds/index.json', '/lab/index.json'].map((u) => fetch(u).then((r) => r.json() as Promise<Item[]>))).then(([a, b]) =>
+    Promise.all(['/rounds/index.json', '/lab/index.json'].map((u) => fetchAsset(u).then((r) => r.json() as Promise<Item[]>))).then(([a, b]) =>
       setItems([...(a ?? []), ...(b ?? [])]),
     );
   }, []);

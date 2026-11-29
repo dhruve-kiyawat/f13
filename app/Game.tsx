@@ -5,7 +5,7 @@ import * as kit from '@/lib/svg-kit';
 import { listen, playNarration, playSegment, type Listener, type NarrationHandle, type Segment } from '@/lib/client/voice';
 import { sfx } from '@/lib/client/sfx';
 import { prepareImage } from '@/lib/client/image';
-import { fetchAsset } from '@/lib/client/assets';
+import { fetchAsset, postApi, type ApiPath } from '@/lib/client/assets';
 import './game.css';
 
 /* ------------------------------------------------------------------ types */
@@ -35,8 +35,8 @@ const norm = (s: string) => s.toLowerCase().normalize('NFC').replace(/[\s­\-‐
 const shuffle = <T,>(a: T[]) => a.map((v) => [Math.random(), v] as const).sort((x, y) => x[0] - y[0]).map(([, v]) => v);
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-async function postJson<T>(url: string, body: unknown): Promise<{ ok: boolean; status: number; data: T }> {
-  const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+async function postJson<T>(url: ApiPath, body: unknown): Promise<{ ok: boolean; status: number; data: T }> {
+  const r = await postApi(url, body);
   const data = (await r.json().catch(() => ({}))) as T;
   return { ok: r.ok, status: r.status, data };
 }

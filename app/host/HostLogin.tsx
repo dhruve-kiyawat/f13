@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { postApi, type ApiPath } from '@/lib/client/assets';
 
 type Step = 'password' | 'code';
 
@@ -24,10 +25,10 @@ export default function HostLogin({ twofa }: { twofa: boolean }) {
     if (step === 'code') codeRef.current?.focus();
   }, [step]);
 
-  const post = async (url: string, body: unknown) => {
+  const post = async (url: ApiPath, body: unknown) => {
     setBusy(true);
     try {
-      const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const r = await postApi(url, body);
       return { ok: r.ok, status: r.status, j: (await r.json().catch(() => ({}))) as Record<string, unknown> };
     } finally {
       setBusy(false);
