@@ -37,6 +37,18 @@ function verify<T extends { exp: number }>(token: string | undefined): T | null 
 
 const base = { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'strict' as const, path: '/' };
 
+/** Step 1 passed (access code / password): allows step 2 (phone + SMS) for 10 minutes. Never grants access by itself. */
+export type Step1 = { role: Role; exp: number };
+export async function setStep1(role: Role) {
+  (await cookies()).set('sw_step1', sign({ role, exp: Date.now() + 10 * 60_000 } satisfies Step1), { ...base, maxAge: 600 });
+}
+export async function getStep1(): Promise<Step1 | null> {
+  return verify<Step1>((await cookies()).get('sw_step1')?.value);
+}
+export async function clearStep1() {
+  (await cookies()).delete('sw_step1');
+}
+
 export async function setPending(p: Pending) {
   (await cookies()).set('sw_pending', sign(p), { ...base, maxAge: Math.ceil((p.exp - Date.now()) / 1000) });
 }

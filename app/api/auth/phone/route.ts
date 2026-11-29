@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { features } from '@/lib/server/env';
 import { rateLimit, tooMany } from '@/lib/server/ratelimit';
 import { jsonRoute } from '@/lib/server/route';
-import { setPending } from '@/lib/server/session';
+import { clearStep1, getStep1, setPending } from '@/lib/server/session';
 import { maskedPhone, startVerify } from '@/lib/server/vonage';
 
 export const runtime = 'nodejs';
@@ -17,9 +17,11 @@ const ALLOWED = (process.env.VERIFY_COUNTRIES || '49,43,41,31,32,33,34,39,44,45,
 const CODE_TTL_MS = 5 * 60_000;
 const lastSent = new Map<string, number>(); // per-number cooldown (per instance)
 
-/** "Use my phone": anyone can verify their own number with a real Vonage SMS (→ voice) and get a demo session. */
+/** Step 2 of 2: your phone. Only after step 1 (access code) passed; sends a real Vonage SMS (→ voice). */
 export const POST = jsonRoute({ name: 'auth-phone', schema: Body, maxBytes: 512, burst: 3, perMinute: 0.3 }, async ({ phone }, req) => {
   if (!features.vonage) return Response.json({ error: 'twofa_unavailable', message: 'SMS login is not configured.' }, { status: 503 });
+  const step1 = await getStep1();
+  if (!step1) return Response.json({ error: 'step1_required', message: 'Enter the access code first.' }, { status: 401 });
   const digits = phone.slice(1);
   if (!ALLOWED.some((cc) => digits.startsWith(cc))) return Response.json({ error: 'country', message: 'SMS isn’t enabled for that country in this demo.' }, { status: 400 });
   const wait = rateLimit(req, 'auth-phone-daily', 10, 10 / (24 * 60)); // ≤10 codes per IP per day
@@ -32,6 +34,7 @@ export const POST = jsonRoute({ name: 'auth-phone', schema: Body, maxBytes: 512,
     const msg = r.status === 429 ? 'Too many codes requested. Wait a minute.' : 'Could not send a code to that number.';
     return Response.json({ error: 'send_failed', message: msg }, { status: r.status === 429 ? 429 : 503 });
   }
-  await setPending({ rid: r.requestId, exp: Date.now() + CODE_TTL_MS, attempts: 0, resendAt: Date.now() + 30_000, channel: 'sms', role: 'demo', to: maskedPhone(phone) });
+  await setPending({ rid: r.requestId, exp: Date.now() + CODE_TTL_MS, attempts: 0, resendAt: Date.now() + 30_000, channel: 'sms', role: step1.role, to: maskedPhone(phone) });
+  await clearStep1();
   return Response.json({ ok: true, step: 'code', to: maskedPhone(phone), expiresInSec: CODE_TTL_MS / 1000, resendInSec: 30 });
 });

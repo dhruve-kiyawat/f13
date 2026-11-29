@@ -2,7 +2,7 @@
 
 **Snap anything. It draws itself, a voice names every part in German, then the labels fall off and you win them back by saying them, with der, die or das.**
 
-- **Live:** https://strichwort.vercel.app · demo round: [/?demo=1](https://strichwort.vercel.app/?demo=1) · teacher view: [/host](https://strichwort.vercel.app/host) (demo code `1234`)
+- **Live:** https://strichwort.vercel.app · demo round: [/?demo=1](https://strichwort.vercel.app/?demo=1) · teacher view: [/host](https://strichwort.vercel.app/host) (demo access code `1234`, then SMS to your phone)
 - **Video (1:54):** https://youtu.be/prX4bWxCPcQ
 
 [![Strichwort demo video](docs/poster.jpg)](https://youtu.be/prX4bWxCPcQ)
@@ -54,7 +54,7 @@ All routes are `POST` JSON unless noted. Every route has a rate limit, a size ca
 | `/api/identify` · `/api/vocab` · `/api/judge` · `/api/shape` | Gemini: name the photo · add articles and translations · judge an answer · speech → request |
 | `/api/tts` · `/api/voice/token` | Gradium narration with timings · single-use STT token |
 | `/api/event` · `GET /api/leaderboard` · `GET /api/insights` | ClickHouse events · leaderboard · teacher insights (session required) |
-| `/api/auth/login` · `/phone` · `/demo` · `/verify` · `/resend` · `/logout` | Teacher login: password + SMS · own-phone SMS · demo code · check code · voice fallback |
+| `/api/auth/login` · `/phone` · `/verify` · `/resend` · `/logout` | Two-step login: access code → your phone (SMS) → check code · voice fallback |
 | `GET /api/health?probe=1` | Feature flags and F13 key check (no values) |
 
 ## Run it
@@ -73,12 +73,7 @@ npm run dev               # http://localhost:3000
 - **SVG:** sanitised (DOMPurify, SVG profile) and inserted as DOM nodes, never as HTML strings.
 - **Headers:** per-request nonce CSP with `strict-dynamic`, HSTS, `X-Frame-Options: DENY`, `nosniff`, and a strict Permissions-Policy.
 - **Input:** zod on every route; size caps; images checked by magic bytes (PNG/JPEG/WebP, ≤5 MB); per-IP rate limits; client requests limited to an allow-list of same-origin paths.
-- **Teacher login:**
-  - password + Vonage code to the registered phone, or
-  - own-phone SMS (country allow-list, per-IP and per-number limits), or
-  - the published demo code (`HOST_DEMO_CODE`, switched off by clearing it).
-
-  Sessions use HMAC-signed httpOnly `SameSite=Strict` cookies, with attempt limits and expiry.
+- **Teacher login (two-step):** an access code first (the teacher password, or the demo code `1234` published for judges via `HOST_DEMO_CODE`). That only unlocks step two: a Vonage Verify SMS (voice fallback) to your phone, with an E.164 country allow-list and per-IP and per-number limits. Sessions use HMAC-signed httpOnly `SameSite=Strict` cookies, with attempt limits and expiry.
 - **Dependencies:** pinned exactly; `npm audit` reports 0 findings.
 
 ## License
