@@ -13,8 +13,9 @@ for (const line of readFileSync('.env', 'utf8').split(/\r?\n/)) {
 }
 for (const [k, v] of Object.entries(env)) {
   if (only.length && !only.includes(k)) continue;
-  spawnSync('npx vercel env rm ' + k + ' production --yes', { shell: true, stdio: 'ignore' });
-  const r = spawnSync('npx vercel env add ' + k + ' production', { shell: true, input: v, encoding: 'utf8' });
+  let r = spawnSync('npx vercel env add ' + k + ' production', { shell: true, input: v, encoding: 'utf8' });
+  // Already there? Change it in place (no delete needed).
+  if (r.status !== 0 && /already exists/.test(r.stdout + r.stderr)) r = spawnSync('npx vercel env update ' + k + ' production --yes', { shell: true, input: v, encoding: 'utf8' });
   const ok = r.status === 0;
   console.log(`${ok ? 'ok  ' : 'FAIL'} ${k}${ok ? '' : ' :: ' + (r.stderr || '').split('\n').filter((l) => /Error/.test(l)).join(' ').slice(0, 160)}`);
 }
