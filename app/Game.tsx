@@ -419,7 +419,10 @@ export default function Game() {
     });
     // Quiz what was just taught first (the narrated parts), then top up from the rest.
     const taught = narr ? ts.filter((t) => narr.labels.some((l) => norm(l) === norm(t.part.name))) : [];
-    const chosen = [...shuffle(taught), ...shuffle(ts.filter((t) => !taught.includes(t)))].slice(0, MAX_TARGETS);
+    // Demo mode (?demo=…): fixed order (as narrated) so stage runs and recordings are repeatable.
+    const demo = typeof location !== 'undefined' && new URLSearchParams(location.search).has('demo');
+    const mix = <T,>(a: T[]) => (demo ? a : shuffle(a));
+    const chosen = [...mix(taught), ...mix(ts.filter((t) => !taught.includes(t)))].slice(0, MAX_TARGETS);
     if (chosen.length === 0) {
       // Nothing quizzable (e.g. a diagram): never a dead end, go straight to the results screen.
       flash('This picture has no parts to win back. Try a real object next!');
