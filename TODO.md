@@ -2,30 +2,35 @@
 
 | | |
 |---|---|
-| **Deadline** | 14:00 CET Sun 29 Nov (ASSUMED, confirm) |
-| **Freeze** | 12:30 CET (deadline − 90 min) |
+| **Deadline** | 14:00 CET Sun 29 Nov (confirmed) |
+| **Freeze** | 12:30 CET |
 | **2 h-before-freeze check-in** | 10:30 CET |
-| **F13 key expiry** | unknown: key not in `.env` yet; set `F13_KEY_CREATED_AT` |
+| **F13 key expiry** | unknown: set `F13_KEY_CREATED_AT` in `.env` (key verified OK at 07:30 via GET /models) |
 | **Demo slot** | unknown |
 
-## Phase budget (against the assumed 14:00 deadline)
-| Phase | Window |
-|---|---|
-| 0 Idea | 07:10 – 07:35 |
-| 1 Vertical slice: proxy, cache, queue, svg-kit, ugly round + Aikido connect | 07:35 – 09:05 |
-| 2 Core loop polish: wow, motion, sound, mobile camera, prefetch; Gradium and Gemini in the loop | 09:05 – 10:45 |
-| 3 ClickHouse → Vonage → Tavily (cut order if late: Tavily, then Vonage, then ClickHouse) | 10:45 – 12:30 |
-| 4 Freeze: deploy, pre-warm, DEMO_MODE, README, Aikido scan, rehearse, video | 12:30 – 14:00 |
+## Status (08:20)
+- [x] Phase 0: Strichwort / Snap & Say
+- [x] Vertical slice: F13 proxy, cache, ≤2 req/s queue, svg-kit (52/52 real SVGs indexed, 328/328 parts bound)
+- [x] Core loop verified in browser: guess → narrated learn (synced highlights) → labels drop → win back (tap; voice via Gradium STT)
+- [x] Snap flow verified via API: Gemini identify 3 s ∥ F13 reference drawing 24 s
+- [x] Gemini 4 Hydrogen (vocab, identify, judge, shape): live
+- [x] Gradium TTS (word timings) + STT token: live
+- [x] 12 curated rounds pre-warmed (SVG + photo + vocab + narration)
+- [x] ClickHouse, Vonage 2FA, Tavily: code done behind flags, **waiting on keys**
+- [x] Security: nonce CSP, headers, zod, size caps, magic-byte sniffing, rate limits, 0 npm audit
+- [x] README, DEMO.md, SUBMISSION.md drafts; F13-drawn architecture chart
+- [x] Production build clean
 
 ## Waiting on you
-- [ ] Confirm the deadline and demo slot
-- [ ] Gemini 4 Builder Guide PDF
-- [ ] Keys in `.env`: F13 (+ creation time), Gemini, Gradium, Tavily, ClickHouse, Vonage, HOST_PASSWORD, SESSION_SECRET, TEST_PHONE
-- [ ] Aikido workspace name + connect the repo
-- [ ] Concept pick + product name
+- [ ] ClickHouse: Connect → HTTPS → `CLICKHOUSE_URL` + `CLICKHOUSE_PASSWORD`
+- [ ] Vonage: EUR account + coupon → `VONAGE_API_KEY` + `VONAGE_API_SECRET`; choose `HOST_PASSWORD`
+- [ ] Tavily: `TAVILY_API_KEY`
+- [ ] Aikido: connect repo, tell me the workspace name
+- [ ] Vercel: `npx vercel login`
+- [ ] `F13_KEY_CREATED_AT`
 
-## Now
-- [x] .gitignore, .env.example
-- [x] Read F13 API PDF
-- [x] Phase 0 concepts → docs/IDEAS.md
-- [ ] Scaffold Next.js app + lockfile, first push
+## Next (me)
+- [ ] Live-test ClickHouse / Vonage / Tavily the moment keys land
+- [ ] Deploy to Vercel + env vars; test on phone (camera, mic)
+- [ ] Voice answer test with a real mic (needs you or the phone)
+- [ ] Freeze: rotate F13 key → verify → pre-warm → DEMO_MODE check → Aikido final scan → gitleaks → repo public → backup video

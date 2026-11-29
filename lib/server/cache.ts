@@ -1,7 +1,10 @@
 import 'server-only';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
-import path from 'node:path';
+import nodePath from 'node:path';
+
+// Paths here are runtime-only (cache dir, seeded files); keep bundler tracing scoped via next.config outputFileTracingIncludes.
+const path = { join: (...s: string[]) => nodePath.join(/*turbopackIgnore: true*/ ...s) };
 
 export type CachedDrawing = {
   key: string;

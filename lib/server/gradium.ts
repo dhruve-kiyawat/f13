@@ -1,7 +1,9 @@
 import 'server-only';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import path from 'node:path';
+import nodePath from 'node:path';
+
+const path = { join: (...s: string[]) => nodePath.join(/*turbopackIgnore: true*/ ...s) };
 import { env, features } from './env';
 import { track } from './analytics';
 

@@ -16,7 +16,7 @@ const nextConfig: NextConfig = {
   images: { unoptimized: true },
   // Seeded F13 output doubles as the server-side cache / DEMO_MODE fallback.
   outputFileTracingIncludes: {
-    '/api/draw': ['./public/rounds/**/*', './public/lab/**/*'],
+    '/api/draw': ['./public/rounds/*.{json,svg}', './public/lab/*.{json,svg}'],
   },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
