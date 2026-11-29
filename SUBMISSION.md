@@ -4,6 +4,23 @@
 - **Code:** https://github.com/dhruve-kiyawat/f13
 - **Video (1:54):** _upload link goes here_ · backup copy in the repo: docs/strichwort-demo.mp4
 - **Partner tech used (6):** F13 Espresso, Google Gemini 4, Gradium, ClickHouse, Vonage, Aikido
+- **Try the teacher view:** https://strichwort.vercel.app/host. Use demo code **1234**, or "Use my phone" for real SMS 2FA.
+- **Jump into a demo round:** https://strichwort.vercel.app/?demo=1
+
+## Where everything is (requirements → repo)
+
+| Requirement | Where |
+|---|---|
+| 2-minute video demo | Upload link above · in-repo copy [docs/strichwort-demo.mp4](docs/strichwort-demo.mp4) (1:54, poster [docs/poster.jpg](docs/poster.jpg)) |
+| Detailed explanation of the solution | [README.md](README.md): How it plays, Architecture, svg-kit, Models |
+| Live walkthrough of key features | The video (real footage of the live site) · [DEMO.md](DEMO.md) (3-min live script) · [PITCH.md](PITCH.md) (5-min finalist talk + jury Q&A) |
+| Public GitHub repo with full source | https://github.com/dhruve-kiyawat/f13 (MIT, [LICENSE](LICENSE)) |
+| README with setup & installation | [README.md](README.md): Quick start, Running it, [.env.example](.env.example) |
+| Documentation of all APIs, frameworks & tools | [README.md](README.md): APIs, frameworks & tools; Our API; Models: which, where, why |
+| Technical docs for the jury | [README.md](README.md) · [DECISIONS.md](DECISIONS.md) (every decision with reasons) · [docs/IDEAS.md](docs/IDEAS.md) (concept scoring) · [docs/architecture.svg](docs/architecture.svg) (drawn by F13) · `/lab` (svg-kit test bench on 52 real F13 responses) |
+| ≥ 4 partner technologies | 6 used; see "Side challenges" below and README "Side challenges: where each one lives" |
+| Security scan evidence | [README.md](README.md) Security notes · `docs/aikido.png` (final Aikido scan) |
+| Team ≤ 5, built at the hackathon | Team HapPI (2 people) · all commits from 29 Nov 2026 |
 
 ## Pitch (100 words)
 

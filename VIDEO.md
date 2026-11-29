@@ -1,3 +1,5 @@
+> **Submitted video:** [docs/strichwort-demo.mp4](docs/strichwort-demo.mp4) (1:54). It was produced from real recordings of the live site, with a Gradium voiceover, generated music and brag-style motion; the plan is in [brag-output/brag-plan.md](brag-output/brag-plan.md). The script below is the manual fallback for recording your own walkthrough.
+
 # 2-minute video script (Loom)
 
 **Setup:**
