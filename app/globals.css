@@ -1,5 +1,6 @@
 /* F13 visual language: off-white, black hairlines, one yellow, Helvetica-like type. */
 :root {
+  color-scheme: only light;
   --bg: #f5f5f5;
   --paper: #ffffff;
   --ink: #000000;

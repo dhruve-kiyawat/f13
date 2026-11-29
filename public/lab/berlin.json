@@ -1,6 +1,6 @@
 {
   "slug": "berlin",
-  "key": "efba30f87464df295bbf24523a0c898a",
+  "requestHash": "efba30f87464df295bbf24523a0c898a",
   "request": {
     "text": "map of Berlin with the Brandenburg Gate, Alexanderplatz and Tempelhofer Feld marked",
     "labels": false,

@@ -564,7 +564,7 @@ export default function Game() {
     setFeedback(null);
     setMicState('starting');
     try {
-      const l = await listen({ onPartial: setHeard, onAutoEnd: () => void micFinish(), language: phaseRef.current === 'say' ? 'any' : 'de' });
+      const l = await listen({ onPartial: setHeard, onAutoEnd: () => void micFinish(), language: phaseRef.current === 'say' ? 'any' : 'de', keywords: expectedWords() });
       if ((micRef.current as MicState) !== 'starting') return l.cancel(); // round changed meanwhile
       listener.current = l;
       setMicState('listening');
@@ -575,6 +575,13 @@ export default function Game() {
       const name = (e as Error).name;
       flash(name === 'NotAllowedError' ? 'Microphone is blocked. Allow it in the address bar, or tap the words instead.' : 'Microphone not available. Tap the words instead.');
     }
+  };
+  /** Words we expect to hear right now, boosted in Gradium STT. */
+  const expectedWords = (): string[] => {
+    const ph = phaseRef.current;
+    if (ph === 'guess') return choicesRef.current.map((c) => c.text);
+    if (ph === 'winback') return ['der', 'die', 'das', ...tgtRef.current.map((t) => t.item.display)];
+    return [];
   };
   const micRelease = () => {
     if (micRef.current === 'listening' && Date.now() - downAt.current > 600) void micFinish();

@@ -1,6 +1,6 @@
 {
   "slug": "lab-robot",
-  "key": "ab2fc9a92c53b83ee80afd6254e08e3b",
+  "requestHash": "ab2fc9a92c53b83ee80afd6254e08e3b",
   "request": {
     "text": "a friendly toy robot",
     "labels": true,

@@ -1,6 +1,6 @@
 {
   "slug": "germany",
-  "key": "90d7147c45b2bf12901eac1a55c05e2f",
+  "requestHash": "90d7147c45b2bf12901eac1a55c05e2f",
   "request": {
     "text": "map of Germany with Berlin, Hamburg and Munich marked",
     "labels": false,

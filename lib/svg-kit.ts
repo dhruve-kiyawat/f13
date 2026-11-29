@@ -195,11 +195,14 @@ function unionBBox(els: SVGGraphicsElement[]): DOMRect {
   let x1 = Infinity, y1 = Infinity, x2 = -Infinity, y2 = -Infinity;
   for (const e of els) {
     const b = e.getBBox();
+    // Empty <text> (e.g. 2nd line after re-labelling) reports a 0×0 box at the origin; it must not stretch the union.
+    if (b.width === 0 && b.height === 0) continue;
     x1 = Math.min(x1, b.x);
     y1 = Math.min(y1, b.y);
     x2 = Math.max(x2, b.x + b.width);
     y2 = Math.max(y2, b.y + b.height);
   }
+  if (!Number.isFinite(x1)) return new DOMRect(0, 0, 0, 0);
   return new DOMRect(x1, y1, x2 - x1, y2 - y1);
 }
 function pointRectDist(p: Pt, r: { x: number; y: number; width: number; height: number }) {
@@ -423,6 +426,7 @@ export function highlight(board: Board, part: Part | null) {
   // Yellow marker behind the label text, like a highlighter pen.
   if (part.textEls.length && !part.textEls[0]!.classList.contains('sk-hidden')) {
     const box = unionBBox(part.textEls);
+    if (box.width === 0) return;
     const pad = box.height * 0.18;
     const r = document.createElementNS(SVGNS, 'rect');
     r.setAttribute('x', String(box.x - pad));

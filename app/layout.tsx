@@ -11,6 +11,8 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   themeColor: '#f5f5f5',
+  // F13's visual language is light; opt out of browsers' automatic dark-mode recolouring (it murks the SVG fills).
+  colorScheme: 'only light',
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {

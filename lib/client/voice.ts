@@ -21,7 +21,9 @@ function pcm16Base64(f32: Float32Array): string {
   return btoa(bin);
 }
 
-export async function listen(opts: { onPartial?: (t: string) => void; onAutoEnd?: () => void; language?: string } = {}): Promise<Listener> {
+type ListenOpts = { onPartial?: (t: string) => void; onAutoEnd?: () => void; language?: string; keywords?: string[] };
+
+export async function listen(opts: ListenOpts = {}): Promise<Listener> {
   try {
     return await listenGradium(opts);
   } catch (e) {
@@ -37,7 +39,13 @@ export async function micStream(): Promise<MediaStream> {
   return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
 }
 
-async function listenGradium(opts: { onPartial?: (t: string) => void; onAutoEnd?: () => void; language?: string }): Promise<Listener> {
+/** Gradium STT config; keywords boost the words we expect on screen (no spaces allowed per word). */
+function sttConfig(opts: ListenOpts) {
+  const words = [...new Set((opts.keywords ?? []).flatMap((k) => k.split(/[\s/]+/)).map((w) => w.replace(/[^\p{L}\p{N}-]/gu, '')).filter((w) => w.length > 1))].slice(0, 200);
+  return { language: opts.language ?? 'de', ...(words.length ? { keywords: { words, boost: 3 } } : {}) };
+}
+
+async function listenGradium(opts: ListenOpts): Promise<Listener> {
   // 1) Mic first: the permission prompt can take seconds, and Gradium tokens live only ~4 s.
   const stream = await micStream();
   let ws: WebSocket;
@@ -52,7 +60,7 @@ async function listenGradium(opts: { onPartial?: (t: string) => void; onAutoEnd?
     // 4) Only count as started once Gradium says "ready" (auth + setup accepted).
     await new Promise<void>((resolve, reject) => {
       const t = setTimeout(() => reject(new Error('stt ready timeout')), 4000);
-      ws.onopen = () => ws.send(JSON.stringify({ type: 'setup', model_name: 'default', input_format: 'pcm', json_config: { language: opts.language ?? 'de' } }));
+      ws.onopen = () => ws.send(JSON.stringify({ type: 'setup', model_name: 'default', input_format: 'pcm', json_config: sttConfig(opts) }));
       ws.onmessage = (ev) => {
         const m = JSON.parse(String(ev.data)) as { type: string; message?: string };
         if (m.type === 'ready') {
@@ -84,6 +92,7 @@ async function listenGradium(opts: { onPartial?: (t: string) => void; onAutoEnd?
   let transcript = '';
   let spoke = false;
   let quietSteps = 0;
+  let firstSpeechAt = 0;
   let flushed: (() => void) | null = null;
   let closed = false;
   ws.onclose = () => flushed?.();
@@ -93,12 +102,14 @@ async function listenGradium(opts: { onPartial?: (t: string) => void; onAutoEnd?
     const m = JSON.parse(String(ev.data)) as { type: string; text?: string; vad?: { inactivity_prob: number }[] };
     if (m.type === 'text' && m.text) {
       transcript = `${transcript} ${m.text}`.trim();
+      if (!spoke) firstSpeechAt = Date.now();
       spoke = true;
       opts.onPartial?.(transcript);
     } else if ((m.type === 'step' || m.type === 'vad') && m.vad && spoke) {
       const p = m.vad[2]?.inactivity_prob ?? m.vad.at(-1)?.inactivity_prob ?? 0;
-      quietSteps = p > 0.6 ? quietSteps + 1 : 0;
-      if (quietSteps >= 4) opts.onAutoEnd?.();
+      // Patient end-of-turn: ~1 s of confident silence, never within 1.5 s of the first word (stutters, pauses).
+      quietSteps = p > 0.8 ? quietSteps + 1 : 0;
+      if (quietSteps >= 12 && Date.now() - firstSpeechAt > 1500) opts.onAutoEnd?.();
     } else if (m.type === 'flushed') flushed?.();
     else if (m.type === 'error') console.warn('[voice] stt error', m);
   };
@@ -141,7 +152,7 @@ async function listenGradium(opts: { onPartial?: (t: string) => void; onAutoEnd?
 
 type SR = { lang: string; interimResults: boolean; continuous: boolean; start(): void; stop(): void; abort(): void; onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null; onend: (() => void) | null; onerror: ((e: unknown) => void) | null };
 
-function listenBrowser(opts: { onPartial?: (t: string) => void; onAutoEnd?: () => void; language?: string }): Listener {
+function listenBrowser(opts: ListenOpts): Listener {
   const w = window as unknown as { SpeechRecognition?: new () => SR; webkitSpeechRecognition?: new () => SR };
   const Ctor = w.SpeechRecognition ?? w.webkitSpeechRecognition;
   if (!Ctor) throw new Error('No speech recognition available');

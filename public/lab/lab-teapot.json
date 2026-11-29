@@ -1,6 +1,6 @@
 {
   "slug": "lab-teapot",
-  "key": "283623e37fe31a94d7544dc418b46863",
+  "requestHash": "283623e37fe31a94d7544dc418b46863",
   "request": {
     "text": "a teapot",
     "labels": true,

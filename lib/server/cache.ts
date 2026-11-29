@@ -59,8 +59,8 @@ function seedIndex(): Promise<Map<string, string>> {
           .filter((f) => f.endsWith('.json'))
           .map(async (f) => {
             try {
-              const meta = JSON.parse(await readFile(path.join(dir, f), 'utf8')) as { key?: string };
-              if (meta.key) idx.set(meta.key, path.join(dir, f.replace(/\.json$/, '')));
+              const meta = JSON.parse(await readFile(path.join(dir, f), 'utf8')) as { requestHash?: string };
+              if (meta.requestHash) idx.set(meta.requestHash, path.join(dir, f.replace(/\.json$/, '')));
             } catch {
               /* ignore broken meta */
             }
