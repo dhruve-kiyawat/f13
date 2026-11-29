@@ -8,7 +8,15 @@
 
 Every newcomer in Germany knows this feeling. Flashcards teach words without the thing; photos show the thing without the words. Strichwort uses the object in front of you as the lesson, and the article as the game.
 
-- **Live:** https://strichwort.vercel.app (teacher view: /host, svg-kit bench: /lab)
+- **Live:** https://strichwort.vercel.app (teacher view: /host, svg-kit bench: /lab, straight into a demo round: /?demo=1)
+- **Video (2 min):** _see SUBMISSION.md_ · **Pitch:** [PITCH.md](PITCH.md) · **Recording script:** [VIDEO.md](VIDEO.md)
+
+**Quick start**
+```bash
+git clone https://github.com/dhruve-kiyawat/f13 && cd f13
+npm ci && cp .env.example .env   # add at least F13_API_KEY (Gemini/Gradium optional, each behind a flag)
+npm run dev                       # http://localhost:3000
+```
 - 3-minute demo script: [DEMO.md](DEMO.md)
 
 ---
@@ -97,6 +105,58 @@ This is the heart of the project. It treats each F13 SVG as a live, structured o
 Every side integration sits behind a `FEATURE_*` flag **and** needs its key (`lib/server/env.ts`), so a missing key or an outage never breaks the core loop.
 
 ---
+
+## APIs, frameworks & tools
+
+**Partner technologies (6):**
+
+| Tech | Used for | Code |
+|---|---|---|
+| **F13 Espresso** | Every drawing: labelled drawings in German, `photo: true` cross-fade, photos → drawings, F13-drawn teacher charts and the README diagram | `lib/server/f13.ts` |
+| **Google Gemini 4 Hydrogen** | Photo naming, articles + 8 translations, lenient answer judging, speech → drawing request | `lib/server/gemini.ts` |
+| **Gradium** | German TTS with word timings (synced highlights); streaming STT with a single-use browser token | `lib/server/gradium.ts`, `lib/client/voice.ts` |
+| **ClickHouse Cloud** | Event store (answers, rounds, API latency) → leaderboard + teacher insights | `lib/server/clickhouse.ts`, `lib/server/insights.ts` |
+| **Vonage Verify v2** | SMS → voice two-step login for the teacher view | `lib/server/vonage.ts`, `app/api/auth/*` |
+| **Aikido Security** | Code, dependency and secret scanning of this repo; findings fixed or triaged | `docs/aikido.png` |
+
+**Frameworks and libraries (pinned exactly, lockfile committed):**
+
+| Package | Version | Why |
+|---|---|---|
+| Next.js (App Router, Turbopack) | 16.4.6 | UI and server routes; `proxy.ts` sets the per-request CSP |
+| React / React DOM | 19.3.1 | UI |
+| TypeScript | 5.9.3 | Type safety (`strict`, `noUncheckedIndexedAccess`) |
+| DOMPurify | 3.5.0 | Sanitises every F13 SVG before it reaches the page |
+| zod | 4.6.7 | Validates every API input |
+| Vercel | n/a | Hosting (Node runtime, 300 s functions for slow drawings) |
+
+No SDKs for any partner: every call is plain `fetch`, which means less attack surface and full control over timeouts and retries.
+
+## Our API (all `POST` JSON unless noted)
+
+Every route has a per-IP rate limit, a body-size cap and a strict zod schema (unknown fields are rejected).
+
+| Route | Input | Output | Notes |
+|---|---|---|---|
+| `/api/draw` | `{ text?, image? (data URL ≤5 MB, PNG/JPEG/WebP sniffed), labels?, language? (55 codes), photo? }` | `{ svg, photo?, cached, latencyMs }` | F13 proxy: cache → ≤2 req/s queue → 300 s timeout; 422 returns suggestions |
+| `/api/identify` | `{ image }` | `{ display, article, noun, en, request, tease, distractors }` | Gemini names the snapped object |
+| `/api/vocab` | `{ object, labels[≤40] }` | `{ object, intro, items[{ label, display, article, noun, en, tr }] }` | Articles + translations; falls back to bare labels |
+| `/api/tts` | `{ segments[≤40] }` | `{ audio (WAV data URL), segments[{ index, start, end }], duration }` | Gradium voice with per-segment timing |
+| `/api/voice/token` | none | `{ token, expiresAt }` | Single-use Gradium STT token (lives ~4 s), same-origin only |
+| `/api/judge` | `{ heard, target{label, display}, candidates[] }` | `{ nounCorrect, articleCorrect, heardArticle, feedback, via }` | Local fuzzy match first, then Gemini; logged to ClickHouse |
+| `/api/shape` | `{ speech }` | `{ request, kind, say, display, article, noun, ok }` | Messy speech → precise F13 request |
+| `/api/event` | `{ name (allow-list), props (scalars) }` | 204 | Gameplay telemetry → ClickHouse |
+| `GET /api/leaderboard` | none | `{ enabled, rows[{ player, best, words, rounds }] }` | Public nicknames only |
+| `GET /api/insights` | host cookie | most-missed, confusion, latency, languages, totals, leaders | Requires the 2FA session |
+| `/api/auth/login` · `/verify` · `/resend` · `/logout` | `{ password }` · `{ code }` · none · none | step / ok | Vonage Verify v2; 5 attempts, 30 s resend cooldown, 5 min expiry |
+| `GET /api/health?probe=1` | none | `{ f13, f13KeyExpiresAt, demoMode, features }` | Checks the F13 key with `GET /models`; never returns values |
+| `/api/facts` | `{ object }` | `{ de, en, source }` | Tavily (not submitted: off without a key) |
+
+**Pages:**
+- `/`: the game.
+- `/?demo=1` (or `?demo=<slug>`): jumps straight into a round.
+- `/host`: teacher view.
+- `/lab`: svg-kit test bench across all 52 seeded F13 responses.
 
 ## Running it
 

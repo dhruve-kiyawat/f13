@@ -240,6 +240,18 @@ export default function Game() {
     [rounds, loadRoundAssets, player],
   );
 
+  /** Demo shortcut: /?demo=espresso-machine (or ?demo=1) jumps straight into a known round for recordings and stage. */
+  const demoStarted = useRef(false);
+  useEffect(() => {
+    if (demoStarted.current || !rounds.length) return;
+    const want = new URLSearchParams(location.search).get('demo');
+    if (!want) return;
+    demoStarted.current = true;
+    const slug = /^[a-z0-9-]{1,40}$/.test(want) && want !== '1' ? want : 'espresso-machine';
+    const i = rounds.findIndex((r) => r.slug === slug);
+    void playRound(i >= 0 ? i : 0);
+  }, [rounds, playRound]);
+
   /* ---------- mount the board whenever a new source arrives ---------- */
   useEffect(() => {
     if (!src || !boardEl.current || (phase !== 'guess' && phase !== 'learn')) return;
