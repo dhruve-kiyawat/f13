@@ -92,12 +92,12 @@ export default function HostLogin({ twofa, demoCode }: { twofa: boolean; demoCod
 
   const left = Math.max(0, Math.ceil((expiresAt - now) / 1000));
   const resendIn = Math.max(0, Math.ceil((resendAt - now) / 1000));
-  const n = step === 'access' ? 1 : step === 'phone' ? 2 : 3;
+  const n = step === 'access' ? 1 : 2;
 
   return (
     <main className="home" style={{ maxWidth: 560 }}>
       <div>
-        <p className="g-kicker">Teacher view · two-step login · step {n} of 3</p>
+        <p className="g-kicker">Teacher view · two-step login · step {n} of 2</p>
         <h1 style={{ fontSize: 'clamp(40px, 7vw, 72px)' }}>{step === 'access' ? 'Sign in' : step === 'phone' ? 'Your phone' : 'Check your phone'}</h1>
       </div>
 
