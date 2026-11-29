@@ -1,0 +1,12 @@
+# Never upload secrets or local state
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.cache
+.claude
+.next
+node_modules
+*.pdf
+*.log
