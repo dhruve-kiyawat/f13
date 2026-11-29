@@ -21,8 +21,10 @@ export const POST = jsonRoute({ name: 'auth-verify', schema: Body, maxBytes: 102
   const r = await checkCode(p.rid, code);
   if (r === 'ok') {
     await clearPending();
-    await setHost(4);
-    return Response.json({ ok: true });
+    // Teacher login → 4 h host session; own-phone demo verification → 30 min demo session.
+    if (p.role === 'demo') await setHost(0.5, 'demo');
+    else await setHost(4, 'host');
+    return Response.json({ ok: true, role: p.role ?? 'host' });
   }
   if (r === 'expired') {
     await clearPending();

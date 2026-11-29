@@ -8,8 +8,9 @@ import { env } from './env';
  * - sw_pending: password OK, waiting for the Vonage code (request id, attempts, resend cooldown, expiry)
  * - sw_host:    fully authenticated host/teacher session
  */
-export type Pending = { rid: string; exp: number; attempts: number; resendAt: number; channel: 'sms' | 'voice' };
-export type HostSession = { sub: 'host'; exp: number };
+export type Role = 'host' | 'demo';
+export type Pending = { rid: string; exp: number; attempts: number; resendAt: number; channel: 'sms' | 'voice'; role: Role; to?: string };
+export type HostSession = { sub: 'host'; exp: number; role?: Role };
 
 const b64 = (s: string) => Buffer.from(s).toString('base64url');
 const unb64 = (s: string) => Buffer.from(s, 'base64url').toString('utf8');
@@ -45,15 +46,29 @@ export async function getPending(): Promise<Pending | null> {
 export async function clearPending() {
   (await cookies()).delete('sw_pending');
 }
-export async function setHost(hours = 4) {
+/** host = teacher (password + SMS to the registered phone); demo = judges/visitors (demo code or own-phone SMS). */
+export async function setHost(hours = 4, role: Role = 'host') {
   const exp = Date.now() + hours * 3600_000;
-  (await cookies()).set('sw_host', sign({ sub: 'host', exp } satisfies HostSession), { ...base, maxAge: hours * 3600 });
+  (await cookies()).set('sw_host', sign({ sub: 'host', exp, role } satisfies HostSession), { ...base, maxAge: Math.round(hours * 3600) });
 }
 export async function isHost(): Promise<boolean> {
   return !!verify<HostSession>((await cookies()).get('sw_host')?.value);
 }
+export async function hostRole(): Promise<Role | null> {
+  const s = verify<HostSession>((await cookies()).get('sw_host')?.value);
+  return s ? (s.role ?? 'host') : null;
+}
 export async function clearHost() {
   (await cookies()).delete('sw_host');
+}
+
+/** Demo access code (HOST_DEMO_CODE, e.g. 1234). Empty = demo code disabled. Constant-time compare. */
+export function demoCodeOk(input: string): boolean {
+  const code = (process.env.HOST_DEMO_CODE ?? '').trim();
+  if (!code) return false;
+  const a = createHmac('sha256', 'demo').update(input).digest();
+  const b = createHmac('sha256', 'demo').update(code).digest();
+  return timingSafeEqual(a, b);
 }
 
 /** Constant-time password check (length leak avoided by hashing both sides first). */

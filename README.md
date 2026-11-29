@@ -151,6 +151,7 @@ Every route has a per-IP rate limit, a body-size cap and a strict zod schema (un
 | `GET /api/leaderboard` | none | `{ enabled, rows[{ player, best, words, rounds }] }` | Public nicknames only |
 | `GET /api/insights` | host cookie | most-missed, confusion, latency, languages, totals, leaders | Requires the 2FA session |
 | `/api/auth/login` · `/verify` · `/resend` · `/logout` | `{ password }` · `{ code }` · none · none | step / ok | Vonage Verify v2; 5 attempts, 30 s resend cooldown, 5 min expiry |
+| `/api/auth/phone` · `/api/auth/demo` | `{ phone }` (E.164) · `{ code }` | step / ok | Own-phone SMS (country allow-list, per-IP + per-number limits) · published demo code → 30-min demo session |
 | `GET /api/health?probe=1` | none | `{ f13, f13KeyExpiresAt, demoMode, features }` | Checks the F13 key with `GET /models`; never returns values |
 | `/api/facts` | `{ object }` | `{ de, en, source }` | Tavily (not submitted: off without a key) |
 
@@ -197,11 +198,15 @@ node scripts/seed-voice.mjs       # vocab (Gemini) + narration (Gradium) for cur
   - Permissions-Policy (camera and mic for self only)
   - COOP
   - no `X-Powered-By`
-- **2FA:** password check is constant-time with a uniform delay and generic errors. Then Vonage Verify v2 (SMS → voice), with:
-  - HMAC-signed httpOnly `SameSite=Strict` cookies
-  - a 5-attempt lock and 5-minute expiry
-  - a 30 s resend cooldown
-  - fail-closed in production if 2FA isn't configured
+- **2FA, with three deliberate ways in:**
+  - **Teacher login:** password + Vonage Verify v2 code to the registered teacher phone, giving a 4-hour host session.
+  - **Use my phone:** anyone can verify their *own* number with a real Vonage SMS (voice-call fallback), giving a 30-minute demo session. Protections against SMS pumping:
+    - strict E.164 numbers only
+    - a country allow-list (`VERIFY_COUNTRIES`)
+    - 3 codes per IP per 10 minutes and 10 per IP per day
+    - a 60-second cooldown per number
+  - **Demo code:** a *published* code for judges (`HOST_DEMO_CODE`, e.g. `1234`) gives a 30-minute demo session. It's openly labelled in the UI, is not a hidden bypass, and is switched off by clearing the variable.
+  - **All three:** HMAC-signed httpOnly `SameSite=Strict` cookies, constant-time checks, generic errors, a 5-attempt lock, 5-minute code expiry, a 30-second resend cooldown, and fail-closed in production if Vonage isn't configured.
 - **Third-party calls** are server-side only. The browser gets a single-use Gradium token, never an API key.
 - **Dependencies:** minimal and pinned exactly (`.npmrc save-exact`, lockfile committed). `npm audit`: 0 vulnerabilities. Next.js was upgraded to 16.4.6 to clear a critical advisory. No ClickHouse, Vonage, Tavily, Gemini or OpenAI SDKs: plain `fetch`.
 - **ClickHouse queries** are parameterised (`{name:Type}` + `param_*`), and reads run with `readonly=2`.

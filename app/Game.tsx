@@ -1287,6 +1287,9 @@ function Home({ rounds, onSnap, onPlay, onSay }:{ rounds: Round[]; onSnap: () =>
         <button className="btn btn-ghost" onClick={onSay}>
           🎙 Say what to draw
         </button>
+        <a className="btn btn-ghost" href="/host">
+          👩‍🏫 Teacher view
+        </a>
       </div>
       </div>
       <Hero />

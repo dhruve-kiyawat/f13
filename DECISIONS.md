@@ -46,3 +46,4 @@ Newest last. Each entry: time (CET), decision, why.
   - a flow token drops late async results from abandoned actions
 - **08:50 Guess beat:** outlines only, fills flood in at the end (harder to guess, more F13-like). Labels now hide instantly on mount, so there's no spoiler flash.
 - **08:50 Home:** a live hero (a real F13 drawing draws itself, names parts, drops labels, on a loop) and readable mystery cards. The heading is sized for the two-column layout.
+- **12:35 Teacher-view access for judges (requested):** three options. (1) Teacher login: password + SMS to the registered phone, 4-hour host session. (2) Use my phone: own-number Vonage SMS with country allow-list and rate limits, 30-minute demo session. (3) Published demo code via `HOST_DEMO_CODE`, 30-minute demo session. Why: the presenter shouldn't need their own phone on stage, and judges can try the real 2FA themselves. The demo code is openly labelled and switched off by clearing the env variable.

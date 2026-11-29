@@ -34,4 +34,4 @@ Newcomers in Germany can point at things but can't name them, and never know if 
   - p50/p95 latency and error rate per API
 
   F13 can then draw that chart from the live numbers.
-- **Vonage (Lock It Down with 2FA):** the teacher view needs a password, then a Vonage Verify v2 code (SMS with automatic voice-call fallback; no rented number). It has a server-side-only check, an attempt limit, a resend cooldown, expiry, generic errors, and fails closed in production.
+- **Vonage (Lock It Down with 2FA):** the teacher view needs a password, then a Vonage Verify v2 code (SMS with automatic voice-call fallback; no rented number). It has a server-side-only check, an attempt limit, a resend cooldown, expiry, generic errors, and fails closed in production. **Judges can try it on their own phone:** at /host choose "Use my phone". Or use demo code 1234 for a quick, labelled demo session.

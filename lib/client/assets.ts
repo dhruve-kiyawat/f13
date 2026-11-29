@@ -12,9 +12,9 @@ export function assetUrl(path: string): string {
 /** Our own JSON API routes only (same origin). Anything else is refused before a request is made. */
 const API_PATHS = new Set([
   '/api/draw', '/api/identify', '/api/vocab', '/api/judge', '/api/tts', '/api/shape', '/api/facts', '/api/event',
-  '/api/auth/login', '/api/auth/verify', '/api/auth/resend', '/api/auth/logout',
+  '/api/auth/login', '/api/auth/verify', '/api/auth/resend', '/api/auth/logout', '/api/auth/demo', '/api/auth/phone',
 ]);
-export type ApiPath = '/api/draw' | '/api/identify' | '/api/vocab' | '/api/judge' | '/api/tts' | '/api/shape' | '/api/facts' | '/api/event' | '/api/auth/login' | '/api/auth/verify' | '/api/auth/resend' | '/api/auth/logout';
+export type ApiPath = '/api/draw' | '/api/identify' | '/api/vocab' | '/api/judge' | '/api/tts' | '/api/shape' | '/api/facts' | '/api/event' | '/api/auth/login' | '/api/auth/verify' | '/api/auth/resend' | '/api/auth/logout' | '/api/auth/demo' | '/api/auth/phone';
 
 export function postApi(path: ApiPath, body: unknown): Promise<Response> {
   if (!API_PATHS.has(path)) return Promise.reject(new Error('Blocked API path'));

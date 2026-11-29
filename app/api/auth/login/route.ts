@@ -27,6 +27,6 @@ export const POST = jsonRoute({ name: 'auth-login', schema: Body, maxBytes: 2048
     const msg = r.status === 429 ? 'Too many codes requested. Wait a minute.' : 'Could not send a code right now.';
     return Response.json({ error: 'send_failed', message: msg }, { status: r.status === 429 ? 429 : 503 });
   }
-  await setPending({ rid: r.requestId, exp: Date.now() + CODE_TTL_MS, attempts: 0, resendAt: Date.now() + 30_000, channel: 'sms' });
+  await setPending({ rid: r.requestId, exp: Date.now() + CODE_TTL_MS, attempts: 0, resendAt: Date.now() + 30_000, channel: 'sms', role: 'host' });
   return Response.json({ ok: true, step: 'code', to: maskedPhone(), expiresInSec: CODE_TTL_MS / 1000, resendInSec: 30 });
 });

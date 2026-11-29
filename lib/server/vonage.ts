@@ -20,15 +20,16 @@ function authHeader(): string {
 }
 
 const to = () => env.testPhone.replace(/[^\d]/g, '');
-export const maskedPhone = () => {
-  const d = to();
+export const maskedPhone = (phone?: string) => {
+  const d = phone ? phone.replace(/[^\d]/g, '') : to();
   return d.length > 4 ? `+${d.slice(0, 2)} ••• ••• ${d.slice(-2)}` : '•••';
 };
 
 export type StartResult = { ok: true; requestId: string } | { ok: false; status: number; reason: string };
 
-export async function startVerify(): Promise<StartResult> {
-  if (!to()) return { ok: false, status: 500, reason: 'no_phone' };
+export async function startVerify(phone?: string): Promise<StartResult> {
+  const dest = phone ? phone.replace(/[^\d]/g, '') : to();
+  if (!dest) return { ok: false, status: 500, reason: 'no_phone' };
   const res = await fetch(API, {
     method: 'POST',
     headers: { Authorization: authHeader(), 'Content-Type': 'application/json' },
@@ -37,8 +38,8 @@ export async function startVerify(): Promise<StartResult> {
       code_length: 6,
       channel_timeout: 120,
       workflow: [
-        { channel: 'sms', to: to() },
-        { channel: 'voice', to: to() },
+        { channel: 'sms', to: dest },
+        { channel: 'voice', to: dest },
       ],
     }),
     signal: AbortSignal.timeout(15_000),

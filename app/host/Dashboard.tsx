@@ -22,7 +22,7 @@ type Data = {
 const ARTS = ['der', 'die', 'das'] as const;
 const LANG_NAMES: Record<string, string> = { en: 'English', ar: 'Arabic', uk: 'Ukrainian', tr: 'Turkish', fa: 'Persian', ru: 'Russian', es: 'Spanish', hi: 'Hindi' };
 
-export default function Dashboard({ clickhouse }: { clickhouse: boolean }) {
+export default function Dashboard({ clickhouse, demo = false }: { clickhouse: boolean; demo?: boolean }) {
   const [d, setD] = useState<Data | null>(null);
   const [chart, setChart] = useState<'idle' | 'drawing' | 'done' | 'error'>('idle');
   const chartRef = useRef<HTMLDivElement>(null);
@@ -84,7 +84,7 @@ export default function Dashboard({ clickhouse }: { clickhouse: boolean }) {
     <main className="dash">
       <div className="dash-head">
         <div>
-          <p className="g-kicker">Live from ClickHouse · refreshes every 5 s</p>
+          <p className="g-kicker">Live from ClickHouse · refreshes every 5 s{demo ? ' · demo access (30 min)' : ''}</p>
           <h1>Class insights</h1>
         </div>
         <button className="btn" onClick={logout}>
