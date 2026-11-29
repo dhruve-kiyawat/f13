@@ -2,7 +2,7 @@
 
 - **Live:** https://strichwort.vercel.app
 - **Code:** https://github.com/dhruve-kiyawat/f13
-- **Video (1:54):** _upload link goes here_ · backup copy in the repo: docs/strichwort-demo.mp4
+- **Video (1:54):** https://youtu.be/prX4bWxCPcQ · backup copy in the repo: docs/strichwort-demo.mp4
 - **Partner tech used (6):** F13 Espresso, Google Gemini 4, Gradium, ClickHouse, Vonage, Aikido
 - **Try the teacher view:** https://strichwort.vercel.app/host. Use demo code **1234**, or "Use my phone" for real SMS 2FA.
 - **Jump into a demo round:** https://strichwort.vercel.app/?demo=1
@@ -11,7 +11,7 @@
 
 | Requirement | Where |
 |---|---|
-| 2-minute video demo | Upload link above · in-repo copy [docs/strichwort-demo.mp4](docs/strichwort-demo.mp4) (1:54, poster [docs/poster.jpg](docs/poster.jpg)) |
+| 2-minute video demo | https://youtu.be/prX4bWxCPcQ · in-repo copy [docs/strichwort-demo.mp4](docs/strichwort-demo.mp4) (1:54, poster [docs/poster.jpg](docs/poster.jpg)) |
 | Detailed explanation of the solution | [README.md](README.md): How it plays, Architecture, svg-kit, Models |
 | Live walkthrough of key features | The video (real footage of the live site) · [DEMO.md](DEMO.md) (3-min live script) · [PITCH.md](PITCH.md) (5-min finalist talk + jury Q&A) |
 | Public GitHub repo with full source | https://github.com/dhruve-kiyawat/f13 (MIT, [LICENSE](LICENSE)) |

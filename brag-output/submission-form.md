@@ -30,7 +30,7 @@ Teachers get a live ClickHouse dashboard behind Vonage 2FA. None of this works w
 - [x] Best use of Gemini
 
 ## GitHub repository (must be public)
-github.com/dhruve-kiyawat/f13 *(goes public at the freeze, after the secrets check)*
+github.com/dhruve-kiyawat/f13 (public)
 
 ## Demo video link
-*(Loom / YouTube link once the video is rendered and uploaded)*
+https://youtu.be/prX4bWxCPcQ
