@@ -164,7 +164,7 @@ matchLabel: the label they meant (or null). nounCorrect, articleCorrect. heardAr
 
 /* ---------------------------------------------------------------- messy speech → F13 request */
 
-export type Shaped = { request: string; labels: boolean; language: string; kind: 'drawing' | 'diagram' | 'chart' | 'map'; ok: boolean; say: string };
+export type Shaped = { request: string; labels: boolean; language: string; kind: 'drawing' | 'diagram' | 'chart' | 'map'; ok: boolean; say: string; display: string; article: 'der' | 'die' | 'das' | ''; noun: string };
 
 export async function shapeRequest(speech: string): Promise<Shaped> {
   const schema = {
@@ -176,13 +176,19 @@ export async function shapeRequest(speech: string): Promise<Shaped> {
       kind: { type: 'STRING', enum: ['drawing', 'diagram', 'chart', 'map'] },
       ok: { type: 'BOOLEAN' },
       say: { type: 'STRING' },
+      display: { type: 'STRING' },
+      article: { type: 'STRING', enum: ['der', 'die', 'das', 'none'] },
+      noun: { type: 'STRING' },
     },
-    required: ['request', 'labels', 'language', 'kind', 'ok', 'say'],
+    required: ['request', 'labels', 'language', 'kind', 'ok', 'say', 'display', 'article', 'noun'],
   };
   const prompt = `Turn this messy spoken request (any language) into ONE precise request for a picture model that draws real things, textbook diagrams, charts (needs the data in the text) or maps.
 Rules: drawings = "a <thing>" in English; diagrams = textbook subject ("the human heart, labelled"); charts start "bar chart of …" with figures; maps start "map of …".
 For a German-learning app: labels true and language "de" for drawings.
 ok=false if nothing drawable is named. say: short German confirmation for the narrator ("Okay, ich zeichne ein Fahrrad!").
+display: the main thing as a German noun with definite article, nominative ("das Hollandrad"); article: der/die/das; noun: without article.
 Speech: ${JSON.stringify(speech.slice(0, 500))}`;
-  return generateJson<Shaped>('shape', [{ text: prompt }], schema, { timeoutMs: 15_000 });
+  const out = await generateJson<Shaped>('shape', [{ text: prompt }], schema, { timeoutMs: 15_000 });
+  out.article = art(out.article);
+  return out;
 }

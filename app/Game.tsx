@@ -17,7 +17,7 @@ type Narr = { audio: string; segments: Segment[]; duration: number; labels: stri
 const NARRATE_MAX = 8;
 type Identified = { display: string; article: Article; noun: string; en: string; request: string; drawable: boolean; tease: string; distractors: string[] };
 type Source = { svg: string; photo: string | null; object: string; word: string | null; slug: string; live: boolean };
-type Phase = 'home' | 'snap' | 'guess' | 'learn' | 'winback' | 'done';
+type Phase = 'home' | 'say' | 'snap' | 'guess' | 'learn' | 'winback' | 'done';
 type Target = { part: kit.Part; item: VocabItem; tries: number; done: boolean; ok: boolean };
 
 const HELP = [
@@ -373,6 +373,7 @@ export default function Game() {
     // Quiz what was just taught first (the narrated parts), then top up from the rest.
     const taught = narr ? ts.filter((t) => narr.labels.some((l) => norm(l) === norm(t.part.name))) : [];
     const chosen = [...shuffle(taught), ...shuffle(ts.filter((t) => !taught.includes(t)))].slice(0, MAX_TARGETS);
+    if (chosen.length === 0) return flash('This picture has no parts to win back. Try a real object!');
     b.parts.forEach((p, i) => sfx.drop(i % 8));
     setCaption({ kicker: 'Beat 3 · Win them back', main: 'Oops.', sub: 'The labels fell off.' });
     await kit.dropLabels(b);
@@ -484,7 +485,7 @@ export default function Game() {
     setFeedback(null);
     try {
       setListening(true);
-      listener.current = await listen({ onPartial: setHeard, onAutoEnd: () => void micUp() });
+      listener.current = await listen({ onPartial: setHeard, onAutoEnd: () => void micUp(), language: phase === 'say' ? 'any' : 'de' });
     } catch {
       setListening(false);
       flash('Microphone not available. Tap the words instead.');
@@ -499,6 +500,7 @@ export default function Game() {
     setHeard(text);
     if (!text) return flash('I didn’t catch that. Hold the button while you speak.');
     if (phase === 'guess') return judgeGuess(text);
+    if (phase === 'say') return void onSay(text);
     const t = tgtRef.current[tiRef.current];
     if (!t) return;
     setBusy(true);
@@ -585,6 +587,43 @@ export default function Game() {
     setPhase('learn');
   };
 
+  /* ---------- say what to draw: messy speech → Gemini → precise F13 request ---------- */
+  const onSay = async (spoken: string) => {
+    const text = spoken.trim();
+    if (!text) return;
+    setBusy(true);
+    const s = await postJson<{ ok: boolean; request: string; labels: boolean; kind: string; say: string; display: string; article: Article; noun: string }>('/api/shape', { speech: text });
+    setBusy(false);
+    if (!s.ok || !s.data.ok) {
+      sfx.wrong();
+      return flash('I couldn’t find something to draw in that. Try “Zeichne einen Toaster”.');
+    }
+    stopAll();
+    resetRoundState();
+    setVocab(null);
+    setNarr(null);
+    setSrc(null);
+    board.current = null;
+    const id: Identified = { display: s.data.display, article: s.data.article, noun: s.data.noun, en: s.data.request, request: s.data.request, drawable: true, tease: s.data.say, distractors: [] };
+    setSnap({ photo: '', id: s.data.article ? id : null, status: '', startedAt: Date.now(), err: null, articleGuess: null });
+    setCaption({ kicker: `“${text.slice(0, 60)}”`, main: s.data.say || 'Okay!', sub: s.data.article ? `Quick: der, die or das ${s.data.noun}?` : `Drawing: ${s.data.request}` });
+    setPhase('snap');
+    roundStart.current = Date.now();
+    event('round_start', { round: 'say', mode: 'say', player });
+    const d = await postJson<{ svg?: string; error?: string }>('/api/draw', { text: s.data.request, labels: true, language: 'de', priority: true });
+    if (!d.ok || !d.data.svg) {
+      const k = matchRound(rounds, id);
+      if (k >= 0 && d.data.error !== 'unsupported_request') {
+        flash(`Live drawing is busy, so here’s one we drew earlier.`);
+        return void playRound(k, { skipGuess: true });
+      }
+      setSnap((x) => ({ ...x, err: 'The drawing service is busy. Play a ready round meanwhile?' }));
+      return;
+    }
+    setSrc({ svg: d.data.svg, photo: null, object: s.data.request, word: s.data.display || null, slug: `say-${Date.now()}`, live: true });
+    setPhase('learn');
+  };
+
   const guessSnapArticle = (a: Article) => {
     const id = snap.id;
     if (!id || snap.articleGuess) return;
@@ -647,14 +686,42 @@ export default function Game() {
       <input ref={fileRef} type="file" accept="image/*" capture="environment" hidden onChange={(e) => void onFile(e.target.files?.[0])} />
 
       {phase === 'home' ? (
-        <Home rounds={rounds} onSnap={() => fileRef.current?.click()} onPlay={(i) => void playRound(i)} />
+        <Home
+          rounds={rounds}
+          onSnap={() => fileRef.current?.click()}
+          onPlay={(i) => void playRound(i)}
+          onSay={() => {
+            sfx.unlock();
+            resetRoundState();
+            setCaption({ kicker: 'Say it', main: 'Was soll ich zeichnen?', sub: 'Hold the mic and say any object, in any language. Gemini turns it into a drawing request.' });
+            setPhase('say');
+          }}
+        />
       ) : (
         <main className="g-main">
           <section className="g-stage">
-            {phase === 'snap' ? (
+            {phase === 'say' ? (
               <div className="snapwrap g-board">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={snap.photo} alt="Your photo" />
+                <div className="say-card">
+                  <span className="g-kicker">Say what to draw</span>
+                  <p>“Zeichne mir einen Toaster”</p>
+                  <p>“a vintage Dutch bicycle”</p>
+                  <p>“so ein Ding zum Kaffeemachen”</p>
+                </div>
+              </div>
+            ) : phase === 'snap' ? (
+              <div className="snapwrap g-board">
+                {snap.photo ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={snap.photo} alt="Your photo" />
+                ) : (
+                  <div className="say-card" aria-hidden>
+                    <svg viewBox="0 0 200 140" width="60%">
+                      <rect x="1" y="1" width="198" height="138" fill="none" stroke="#000" strokeWidth="1" />
+                      <path d="M20 110 C 60 20, 140 20, 180 110" fill="none" stroke="#000" strokeWidth="1" className="sketch" />
+                    </svg>
+                  </div>
+                )}
                 {!snap.err && <div className="scan" />}
               </div>
             ) : (
@@ -693,6 +760,25 @@ export default function Game() {
                     </button>
                   </div>
                 )}
+              </>
+            )}
+
+            {phase === 'say' && (
+              <>
+                <MicRow listening={listening} heard={busy ? 'Gemini is working out what to draw…' : heard} onDown={micDown} onUp={micUp} label="hold & say it" />
+                <form
+                  className="g-row"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    const v = new FormData(e.currentTarget).get('say');
+                    if (typeof v === 'string') void onSay(v);
+                  }}
+                >
+                  <input name="say" className="g-choice" style={{ flex: 1, minWidth: 0 }} placeholder="…or type it" maxLength={300} aria-label="Type what to draw" />
+                  <button className="btn btn-primary" disabled={busy}>
+                    Draw
+                  </button>
+                </form>
               </>
             )}
 
@@ -946,7 +1032,7 @@ function MicRow({ listening, heard, onDown, onUp, label }: { listening: boolean;
   );
 }
 
-function Home({ rounds, onSnap, onPlay }: { rounds: Round[]; onSnap: () => void; onPlay: (i?: number) => void }) {
+function Home({ rounds, onSnap, onPlay, onSay }: { rounds: Round[]; onSnap: () => void; onPlay: (i?: number) => void; onSay: () => void }) {
   return (
     <main className="home">
       <div>
@@ -966,6 +1052,9 @@ function Home({ rounds, onSnap, onPlay }: { rounds: Round[]; onSnap: () => void;
         </button>
         <button className="btn" onClick={() => onPlay()} disabled={!rounds.length}>
           Play a ready round
+        </button>
+        <button className="btn btn-ghost" onClick={onSay}>
+          🎙 Say what to draw
         </button>
       </div>
       <div className="how">
