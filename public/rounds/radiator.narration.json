@@ -1,0 +1,62 @@
+{
+ "audio": "/rounds/radiator.wav",
+ "segments": [
+  {
+   "index": 0,
+   "start": 0,
+   "end": 4
+  },
+  {
+   "index": 1,
+   "start": 4,
+   "end": 6.4
+  },
+  {
+   "index": 2,
+   "start": 6.4,
+   "end": 9.12
+  },
+  {
+   "index": 3,
+   "start": 9.12,
+   "end": 11.76
+  },
+  {
+   "index": 4,
+   "start": 11.76,
+   "end": 13.92
+  },
+  {
+   "index": 5,
+   "start": 13.92,
+   "end": 16.08
+  },
+  {
+   "index": 6,
+   "start": 16.08,
+   "end": 18.88
+  },
+  {
+   "index": 7,
+   "start": 18.88,
+   "end": 21.44
+  },
+  {
+   "index": 8,
+   "start": 21.44,
+   "end": 23.28
+  }
+ ],
+ "duration": 23.64,
+ "voice": "MxhgvuHuUER7qjmL",
+ "labels": [
+  "Heizkörperfrontplatte",
+  "Heizkörper-Seitenwand",
+  "Heizkörper-Deckgitter",
+  "Bodenrosette",
+  "Kupferrohr",
+  "Heizkörperoberkante",
+  "Thermostatkopf",
+  "Thermostatventilgehäuse"
+ ]
+}

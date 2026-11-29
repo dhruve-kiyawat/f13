@@ -1,0 +1,164 @@
+{
+ "object": {
+  "display": "der Döner",
+  "article": "der",
+  "noun": "Döner",
+  "en": "döner kebab"
+ },
+ "intro": "Das ist ein Döner. Schauen wir genau hin!",
+ "items": [
+  {
+   "label": "oberes Fladenbrot",
+   "display": "das obere Fladenbrot",
+   "article": "das",
+   "noun": "obere Fladenbrot",
+   "en": "upper flatbread",
+   "tr": {
+    "en": "upper flatbread",
+    "ar": "الخبز المسطح العلوي",
+    "uk": "верхній корж",
+    "tr": "üst pide",
+    "fa": "نان پیتای بالایی",
+    "ru": "верхняя лепёшка",
+    "es": "pan plano superior",
+    "hi": "ऊपरी फ्लैटब्रेड"
+   }
+  },
+  {
+   "label": "Dönerfleisch",
+   "display": "das Dönerfleisch",
+   "article": "das",
+   "noun": "Dönerfleisch",
+   "en": "döner meat",
+   "tr": {
+    "en": "döner meat",
+    "ar": "لحم الدونر",
+    "uk": "м'ясо для денера",
+    "tr": "döner eti",
+    "fa": "گوشت دونر",
+    "ru": "мясо для дёнера",
+    "es": "carne de döner",
+    "hi": "डोनर मांस"
+   }
+  },
+  {
+   "label": "weiße Soße",
+   "display": "die weiße Soße",
+   "article": "die",
+   "noun": "weiße Soße",
+   "en": "white sauce",
+   "tr": {
+    "en": "white sauce",
+    "ar": "الصلصة البيضاء",
+    "uk": "білий соус",
+    "tr": "beyaz sos",
+    "fa": "سس سفید",
+    "ru": "белый соус",
+    "es": "salsa blanca",
+    "hi": "सफेद सॉस"
+   }
+  },
+  {
+   "label": "unteres Fladenbrot",
+   "display": "das untere Fladenbrot",
+   "article": "das",
+   "noun": "untere Fladenbrot",
+   "en": "lower flatbread",
+   "tr": {
+    "en": "lower flatbread",
+    "ar": "الخبز المسطح السفلي",
+    "uk": "нижній корж",
+    "tr": "alt pide",
+    "fa": "نان پیتای پایینی",
+    "ru": "нижняя лепёшка",
+    "es": "pan plano inferior",
+    "hi": "निचला फ्लैटब्रेड"
+   }
+  },
+  {
+   "label": "Gurke",
+   "display": "die Gurke",
+   "article": "die",
+   "noun": "Gurke",
+   "en": "cucumber",
+   "tr": {
+    "en": "cucumber",
+    "ar": "خيار",
+    "uk": "огірок",
+    "tr": "salatalık",
+    "fa": "خیار",
+    "ru": "огурец",
+    "es": "pepino",
+    "hi": "खीरा"
+   }
+  },
+  {
+   "label": "Rotkohl",
+   "display": "der Rotkohl",
+   "article": "der",
+   "noun": "Rotkohl",
+   "en": "red cabbage",
+   "tr": {
+    "en": "red cabbage",
+    "ar": "ملفوف أحمر",
+    "uk": "червона капуста",
+    "tr": "kırmızı lahana",
+    "fa": "کلم قرمز",
+    "ru": "красная капуста",
+    "es": "lombarda",
+    "hi": "लाल पत्तागोभी"
+   }
+  },
+  {
+   "label": "Weißkohl",
+   "display": "der Weißkohl",
+   "article": "der",
+   "noun": "Weißkohl",
+   "en": "white cabbage",
+   "tr": {
+    "en": "white cabbage",
+    "ar": "ملفوف أبيض",
+    "uk": "біла капуста",
+    "tr": "beyaz lahana",
+    "fa": "کلم سفید",
+    "ru": "белая капуста",
+    "es": "repollo",
+    "hi": "सफेद पत्तागोभी"
+   }
+  },
+  {
+   "label": "Tomate",
+   "display": "die Tomate",
+   "article": "die",
+   "noun": "Tomate",
+   "en": "tomato",
+   "tr": {
+    "en": "tomato",
+    "ar": "طماطم",
+    "uk": "помідор",
+    "tr": "domates",
+    "fa": "گوجه فرنگی",
+    "ru": "помидор",
+    "es": "tomate",
+    "hi": "टमाटर"
+   }
+  },
+  {
+   "label": "rote Soße",
+   "display": "die rote Soße",
+   "article": "die",
+   "noun": "rote Soße",
+   "en": "red sauce",
+   "tr": {
+    "en": "red sauce",
+    "ar": "الصلصة الحمراء",
+    "uk": "червоний соус",
+    "tr": "kırmızı sos",
+    "fa": "سس قرمز",
+    "ru": "красный соус",
+    "es": "salsa roja",
+    "hi": "लाल सॉस"
+   }
+  }
+ ]
+}

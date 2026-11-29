@@ -1,0 +1,419 @@
+{
+ "object": {
+  "display": "das Stadtfahrrad",
+  "article": "das",
+  "noun": "Stadtfahrrad",
+  "en": "city bicycle"
+ },
+ "intro": "Das ist ein Stadtfahrrad. Schauen wir uns die Teile an!",
+ "items": [
+  {
+   "label": "Fahrradrahmen",
+   "display": "der Fahrradrahmen",
+   "article": "der",
+   "noun": "Fahrradrahmen",
+   "en": "bicycle frame",
+   "tr": {
+    "en": "bicycle frame",
+    "ar": "إطار الدراجة",
+    "uk": "рама велосипеда",
+    "tr": "bisiklet kadrosu",
+    "fa": "تنه دوچرخه",
+    "ru": "рама велосипеда",
+    "es": "cuadro de bicicleta",
+    "hi": "साइकिल का फ्रेम"
+   }
+  },
+  {
+   "label": "Vorderreifen",
+   "display": "der Vorderreifen",
+   "article": "der",
+   "noun": "Vorderreifen",
+   "en": "front tire",
+   "tr": {
+    "en": "front tire",
+    "ar": "الإطار الأمامي",
+    "uk": "передня шина",
+    "tr": "ön lastik",
+    "fa": "لاستیک جلو",
+    "ru": "передняя шина",
+    "es": "neumático delantero",
+    "hi": "अगला टायर"
+   }
+  },
+  {
+   "label": "Fahrradkorb",
+   "display": "der Fahrradkorb",
+   "article": "der",
+   "noun": "Fahrradkorb",
+   "en": "bicycle basket",
+   "tr": {
+    "en": "bicycle basket",
+    "ar": "سلة الدراجة",
+    "uk": "велосипедний кошик",
+    "tr": "bisiklet sepeti",
+    "fa": "سبد دوچرخه",
+    "ru": "велосипедная корзина",
+    "es": "cesta de bicicleta",
+    "hi": "साइकिल की टोकरी"
+   }
+  },
+  {
+   "label": "Kettenblatt",
+   "display": "das Kettenblatt",
+   "article": "das",
+   "noun": "Kettenblatt",
+   "en": "chainring",
+   "tr": {
+    "en": "chainring",
+    "ar": "قرص السلسلة",
+    "uk": "передня зірочка",
+    "tr": "aynakol dişlisi",
+    "fa": "طبق‌قامه",
+    "ru": "передняя звёздочка",
+    "es": "plato",
+    "hi": "चेन रिंग"
+   }
+  },
+  {
+   "label": "Hinterreifen",
+   "display": "der Hinterreifen",
+   "article": "der",
+   "noun": "Hinterreifen",
+   "en": "rear tire",
+   "tr": {
+    "en": "rear tire",
+    "ar": "الإطار الخلفي",
+    "uk": "задня шина",
+    "tr": "arka lastik",
+    "fa": "لاستیک عقب",
+    "ru": "задняя шина",
+    "es": "neumático trasero",
+    "hi": "पिछला टायर"
+   }
+  },
+  {
+   "label": "Vorderradnabe",
+   "display": "die Vorderradnabe",
+   "article": "die",
+   "noun": "Vorderradnabe",
+   "en": "front hub",
+   "tr": {
+    "en": "front hub",
+    "ar": "محور العجلة الأمامية",
+    "uk": "передня втулка",
+    "tr": "ön göbek",
+    "fa": "توپی چرخ جلو",
+    "ru": "передняя втулка",
+    "es": "buje delantero",
+    "hi": "अगला हब"
+   }
+  },
+  {
+   "label": "Hinterradfelge",
+   "display": "die Hinterradfelge",
+   "article": "die",
+   "noun": "Hinterradfelge",
+   "en": "rear rim",
+   "tr": {
+    "en": "rear rim",
+    "ar": "حافة العجلة الخلفية",
+    "uk": "задній обід",
+    "tr": "arka jant",
+    "fa": "طوقه چرخ عقب",
+    "ru": "задний обод",
+    "es": "llanta trasera",
+    "hi": "पिछला रिम"
+   }
+  },
+  {
+   "label": "Gepäckträger",
+   "display": "der Gepäckträger",
+   "article": "der",
+   "noun": "Gepäckträger",
+   "en": "luggage rack",
+   "tr": {
+    "en": "luggage rack",
+    "ar": "حامل الأمتعة",
+    "uk": "багажник",
+    "tr": "bagaj taşıyıcı",
+    "fa": "ترک‌بند",
+    "ru": "багажник",
+    "es": "portabultos",
+    "hi": "सामान रखने का रैक"
+   }
+  },
+  {
+   "label": "Speichenreflektor am Hinterrad",
+   "display": "der Speichenreflektor am Hinterrad",
+   "article": "der",
+   "noun": "Speichenreflektor am Hinterrad",
+   "en": "rear spoke reflector",
+   "tr": {
+    "en": "rear spoke reflector",
+    "ar": "عاكس الأسلاك الخلفي",
+    "uk": "задній катафот на спицях",
+    "tr": "arka jant teli reflektörü",
+    "fa": "شب‌رنگ پره عقب",
+    "ru": "задний катафот на спицах",
+    "es": "reflector de radios trasero",
+    "hi": "पिछले पहिए का रिफ्लेक्टर"
+   }
+  },
+  {
+   "label": "Vorderradfelge",
+   "display": "die Vorderradfelge",
+   "article": "die",
+   "noun": "Vorderradfelge",
+   "en": "front rim",
+   "tr": {
+    "en": "front rim",
+    "ar": "حافة العجلة الأمامية",
+    "uk": "передній обід",
+    "tr": "ön jant",
+    "fa": "طوقه چرخ جلو",
+    "ru": "передний обод",
+    "es": "llanta delantera",
+    "hi": "अगला रिम"
+   }
+  },
+  {
+   "label": "Vorderradgabel",
+   "display": "die Vorderradgabel",
+   "article": "die",
+   "noun": "Vorderradgabel",
+   "en": "front fork",
+   "tr": {
+    "en": "front fork",
+    "ar": "الشوكة الأمامية",
+    "uk": "передня вилка",
+    "tr": "ön maşa",
+    "fa": "دوشاخ جلو",
+    "ru": "передняя вилка",
+    "es": "horquilla delantera",
+    "hi": "अगला फोर्क"
+   }
+  },
+  {
+   "label": "Fahrradsattel",
+   "display": "der Fahrradsattel",
+   "article": "der",
+   "noun": "Fahrradsattel",
+   "en": "bicycle saddle",
+   "tr": {
+    "en": "bicycle saddle",
+    "ar": "مقعد الدراجة",
+    "uk": "сідло велосипеда",
+    "tr": "bisiklet selesi",
+    "fa": "زین دوچرخه",
+    "ru": "велосипедное седло",
+    "es": "sillín",
+    "hi": "साइकिल की सीट"
+   }
+  },
+  {
+   "label": "Ritzel",
+   "display": "das Ritzel",
+   "article": "das",
+   "noun": "Ritzel",
+   "en": "sprocket",
+   "tr": {
+    "en": "sprocket",
+    "ar": "ترس خلفي",
+    "uk": "задня зірочка",
+    "tr": "ruble dişlisi",
+    "fa": "چرخ‌دنده عقب",
+    "ru": "задняя звёздочка",
+    "es": "piñón",
+    "hi": "स्प्रोकेट"
+   }
+  },
+  {
+   "label": "Lenker",
+   "display": "der Lenker",
+   "article": "der",
+   "noun": "Lenker",
+   "en": "handlebars",
+   "tr": {
+    "en": "handlebars",
+    "ar": "مقود الدراجة",
+    "uk": "кермо",
+    "tr": "gidon",
+    "fa": "فرمان",
+    "ru": "руль",
+    "es": "manillar",
+    "hi": "हैंडल"
+   }
+  },
+  {
+   "label": "hinteres Schutzblech",
+   "display": "das hintere Schutzblech",
+   "article": "das",
+   "noun": "hintere Schutzblech",
+   "en": "rear mudguard",
+   "tr": {
+    "en": "rear mudguard",
+    "ar": "الرفرف الخلفي",
+    "uk": "заднє крило",
+    "tr": "arka çamurluk",
+    "fa": "گلگیر عقب",
+    "ru": "заднее крыло",
+    "es": "guardabarros trasero",
+    "hi": "पिछला मडगार्ड"
+   }
+  },
+  {
+   "label": "Hinterrad",
+   "display": "das Hinterrad",
+   "article": "das",
+   "noun": "Hinterrad",
+   "en": "rear wheel",
+   "tr": {
+    "en": "rear wheel",
+    "ar": "العجلة الخلفية",
+    "uk": "заднє колесо",
+    "tr": "arka tekerlek",
+    "fa": "چرخ عقب",
+    "ru": "заднее колесо",
+    "es": "rueda trasera",
+    "hi": "पिछला पहिया"
+   }
+  },
+  {
+   "label": "Vorderradspeichen",
+   "display": "die Vorderradspeichen",
+   "article": "die",
+   "noun": "Vorderradspeichen",
+   "en": "front spokes",
+   "tr": {
+    "en": "front spokes",
+    "ar": "أسلاك العجلة الأمامية",
+    "uk": "передні спиці",
+    "tr": "ön jant telleri",
+    "fa": "پره‌های چرخ جلو",
+    "ru": "передние спицы",
+    "es": "radios delanteros",
+    "hi": "अगले पहिए की तीलियाँ"
+   }
+  },
+  {
+   "label": "Lenkergriff",
+   "display": "der Lenkergriff",
+   "article": "der",
+   "noun": "Lenkergriff",
+   "en": "handlebar grip",
+   "tr": {
+    "en": "handlebar grip",
+    "ar": "مقبض المقود",
+    "uk": "гріпса",
+    "tr": "elcik",
+    "fa": "دسته فرمان",
+    "ru": "грипса",
+    "es": "puño del manillar",
+    "hi": "हैंडल ग्रिप"
+   }
+  },
+  {
+   "label": "Tretkurbel",
+   "display": "die Tretkurbel",
+   "article": "die",
+   "noun": "Tretkurbel",
+   "en": "crank arm",
+   "tr": {
+    "en": "crank arm",
+    "ar": "ذراع الدواسة",
+    "uk": "шатун",
+    "tr": "krank kolu",
+    "fa": "دسته رکاب",
+    "ru": "шатун",
+    "es": "biela",
+    "hi": "क्रैंक आर्म"
+   }
+  },
+  {
+   "label": "vorderes Schutzblech",
+   "display": "das vordere Schutzblech",
+   "article": "das",
+   "noun": "vordere Schutzblech",
+   "en": "front mudguard",
+   "tr": {
+    "en": "front mudguard",
+    "ar": "الرفرف الأمامي",
+    "uk": "переднє крило",
+    "tr": "ön çamurluk",
+    "fa": "گلگیر جلو",
+    "ru": "переднее крыло",
+    "es": "guardabarros delantero",
+    "hi": "अगला मडगार्ड"
+   }
+  },
+  {
+   "label": "Fahrradkette",
+   "display": "die Fahrradkette",
+   "article": "die",
+   "noun": "Fahrradkette",
+   "en": "bicycle chain",
+   "tr": {
+    "en": "bicycle chain",
+    "ar": "سلسلة الدراجة",
+    "uk": "велосипедний ланцюг",
+    "tr": "bisiklet zinciri",
+    "fa": "زنجیر دوچرخه",
+    "ru": "велосипедная цепь",
+    "es": "cadena de bicicleta",
+    "hi": "साइकिल की चेन"
+   }
+  },
+  {
+   "label": "Scheinwerfer",
+   "display": "der Scheinwerfer",
+   "article": "der",
+   "noun": "Scheinwerfer",
+   "en": "headlight",
+   "tr": {
+    "en": "headlight",
+    "ar": "المصباح الأمامي",
+    "uk": "фара",
+    "tr": "ön far",
+    "fa": "چراغ جلو",
+    "ru": "фара",
+    "es": "faro delantero",
+    "hi": "हेडलाइट"
+   }
+  },
+  {
+   "label": "Pedal",
+   "display": "das Pedal",
+   "article": "das",
+   "noun": "Pedal",
+   "en": "pedal",
+   "tr": {
+    "en": "pedal",
+    "ar": "دواسة",
+    "uk": "педаль",
+    "tr": "pedal",
+    "fa": "پدال",
+    "ru": "педаль",
+    "es": "pedal",
+    "hi": "पैडल"
+   }
+  },
+  {
+   "label": "Hinterradspeichen",
+   "display": "die Hinterradspeichen",
+   "article": "die",
+   "noun": "Hinterradspeichen",
+   "en": "rear spokes",
+   "tr": {
+    "en": "rear spokes",
+    "ar": "أسلاك العجلة الخلفية",
+    "uk": "задні спиці",
+    "tr": "arka jant telleri",
+    "fa": "پره‌های چرخ عقب",
+    "ru": "задние спицы",
+    "es": "radios traseros",
+    "hi": "पिछले पहिए की तीलियाँ"
+   }
+  }
+ ]
+}

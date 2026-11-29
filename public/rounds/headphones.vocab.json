@@ -1,0 +1,164 @@
+{
+ "object": {
+  "display": "der Kopfhörer",
+  "article": "der",
+  "noun": "Kopfhörer",
+  "en": "over-ear headphones"
+ },
+ "intro": "Das ist ein Kopfhörer. Schauen wir uns die Teile an!",
+ "items": [
+  {
+   "label": "Ohrmuscheleinfassung",
+   "display": "die Ohrmuscheleinfassung",
+   "article": "die",
+   "noun": "Ohrmuscheleinfassung",
+   "en": "earcup rim",
+   "tr": {
+    "en": "earcup rim",
+    "ar": "إطار غطاء الأذن",
+    "uk": "обідок амбушура",
+    "tr": "kulaklık çerçevesi",
+    "fa": "حاشیه گوشی",
+    "ru": "ободок амбушюра",
+    "es": "borde de la almohadilla",
+    "hi": "ईयरकप रिम"
+   }
+  },
+  {
+   "label": "Ohrpolster",
+   "display": "das Ohrpolster",
+   "article": "das",
+   "noun": "Ohrpolster",
+   "en": "ear pad",
+   "tr": {
+    "en": "ear pad",
+    "ar": "وسادة الأذن",
+    "uk": "амбушур",
+    "tr": "kulak yastığı",
+    "fa": "بالشتک گوش",
+    "ru": "амбушюр",
+    "es": "almohadilla",
+    "hi": "ईयर पैड"
+   }
+  },
+  {
+   "label": "Ohrmuschelgehäuse",
+   "display": "das Ohrmuschelgehäuse",
+   "article": "das",
+   "noun": "Ohrmuschelgehäuse",
+   "en": "earcup housing",
+   "tr": {
+    "en": "earcup housing",
+    "ar": "هيكل غطاء الأذن",
+    "uk": "корпус чашки",
+    "tr": "kulaklık gövdesi",
+    "fa": "بدنه گوشی",
+    "ru": "корпус чашки",
+    "es": "carcasa del auricular",
+    "hi": "ईयरकप हाउसिंग"
+   }
+  },
+  {
+   "label": "Kopfbandpolster",
+   "display": "das Kopfbandpolster",
+   "article": "das",
+   "noun": "Kopfbandpolster",
+   "en": "headband pad",
+   "tr": {
+    "en": "headband pad",
+    "ar": "وسادة طوق الرأس",
+    "uk": "м'яка накладка наголів'я",
+    "tr": "kafa bandı yastığı",
+    "fa": "بالشتک هدبند",
+    "ru": "мягкая накладка оголовья",
+    "es": "almohadilla de la diadema",
+    "hi": "हेडबैंड पैड"
+   }
+  },
+  {
+   "label": "Kopfbügelgabel",
+   "display": "die Kopfbügelgabel",
+   "article": "die",
+   "noun": "Kopfbügelgabel",
+   "en": "headband yoke",
+   "tr": {
+    "en": "headband yoke",
+    "ar": "شوكة طوق الرأس",
+    "uk": "вилка наголів'я",
+    "tr": "kafa bandı çatalı",
+    "fa": "دوشاخه هدبند",
+    "ru": "вилка оголовья",
+    "es": "horquilla de la diadema",
+    "hi": "हेडबैंड योक"
+   }
+  },
+  {
+   "label": "Kopfbandverlängerung",
+   "display": "die Kopfbandverlängerung",
+   "article": "die",
+   "noun": "Kopfbandverlängerung",
+   "en": "headband extension",
+   "tr": {
+    "en": "headband extension",
+    "ar": "تمديد طوق الرأس",
+    "uk": "подовжувач наголів'я",
+    "tr": "kafa bandı uzatması",
+    "fa": "افزایش‌دهنده هدبند",
+    "ru": "удлинитель оголовья",
+    "es": "extensión de la diadema",
+    "hi": "हेडबैंड एक्सटेंशन"
+   }
+  },
+  {
+   "label": "Kopfbandverbindung",
+   "display": "die Kopfbandverbindung",
+   "article": "die",
+   "noun": "Kopfbandverbindung",
+   "en": "headband joint",
+   "tr": {
+    "en": "headband joint",
+    "ar": "مفصل طوق الرأس",
+    "uk": "з'єднання наголів'я",
+    "tr": "kafa bandı bağlantısı",
+    "fa": "اتصال هدبند",
+    "ru": "соединение оголовья",
+    "es": "unión de la diadema",
+    "hi": "हेडबैंड जॉइंट"
+   }
+  },
+  {
+   "label": "äußeres Ohrmuschelscharnier",
+   "display": "das äußere Ohrmuschelscharnier",
+   "article": "das",
+   "noun": "äußere Ohrmuschelscharnier",
+   "en": "outer earcup hinge",
+   "tr": {
+    "en": "outer earcup hinge",
+    "ar": "مفصل غطاء الأذن الخارجي",
+    "uk": "зовнішній шарнір чашки",
+    "tr": "dış kulaklık menteşesi",
+    "fa": "لولای بیرونی گوشی",
+    "ru": "внешний шарнир чашки",
+    "es": "bisagra exterior del auricular",
+    "hi": "बाहरी ईयरकप हिंज"
+   }
+  },
+  {
+   "label": "Kopfbandscharnier",
+   "display": "das Kopfbandscharnier",
+   "article": "das",
+   "noun": "Kopfbandscharnier",
+   "en": "headband hinge",
+   "tr": {
+    "en": "headband hinge",
+    "ar": "مفصل طوق الرأس",
+    "uk": "шарнір наголів'я",
+    "tr": "kafa bandı menteşesi",
+    "fa": "لولای هدبند",
+    "ru": "шарнир оголовья",
+    "es": "bisagra de la diadema",
+    "hi": "हेडबैंड हिंज"
+   }
+  }
+ ]
+}

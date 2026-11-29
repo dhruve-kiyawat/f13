@@ -1,0 +1,300 @@
+{
+ "object": {
+  "display": "der Plattenheizkörper",
+  "article": "der",
+  "noun": "Plattenheizkörper",
+  "en": "panel radiator"
+ },
+ "intro": "Das ist ein Plattenheizkörper. Schauen wir ihn uns genau an!",
+ "items": [
+  {
+   "label": "Heizkörperfrontplatte",
+   "display": "die Heizkörperfrontplatte",
+   "article": "die",
+   "noun": "Heizkörperfrontplatte",
+   "en": "radiator front panel",
+   "tr": {
+    "en": "radiator front panel",
+    "ar": "اللوحة الأمامية للمشع",
+    "uk": "передня панель радіатора",
+    "tr": "radyatör ön paneli",
+    "fa": "صفحه جلویی رادیاتور",
+    "ru": "передняя панель радиатора",
+    "es": "panel frontal del radiador",
+    "hi": "रेडिएटर का सामने का पैनल"
+   }
+  },
+  {
+   "label": "Heizkörper-Seitenwand",
+   "display": "die Heizkörper-Seitenwand",
+   "article": "die",
+   "noun": "Heizkörper-Seitenwand",
+   "en": "radiator side panel",
+   "tr": {
+    "en": "radiator side panel",
+    "ar": "اللوحة الجانبية للمشع",
+    "uk": "бічна стінка радіатора",
+    "tr": "radyatör yan duvarı",
+    "fa": "دیواره جانبی رادیاتور",
+    "ru": "боковая стенка радиатора",
+    "es": "panel lateral del radiador",
+    "hi": "रेडिएटर की साइड की दीवार"
+   }
+  },
+  {
+   "label": "Heizkörper-Deckgitter",
+   "display": "das Heizkörper-Deckgitter",
+   "article": "das",
+   "noun": "Heizkörper-Deckgitter",
+   "en": "radiator top grille",
+   "tr": {
+    "en": "radiator top grille",
+    "ar": "الشبكة العلوية للمشع",
+    "uk": "верхня решітка радіатора",
+    "tr": "radyatör üst ızgarası",
+    "fa": "توری بالایی رادیاتور",
+    "ru": "верхняя решётка радиатора",
+    "es": "rejilla superior del radiador",
+    "hi": "रेडिएटर की ऊपरी जाली"
+   }
+  },
+  {
+   "label": "Bodenrosette",
+   "display": "die Bodenrosette",
+   "article": "die",
+   "noun": "Bodenrosette",
+   "en": "floor pipe collar",
+   "tr": {
+    "en": "floor pipe collar",
+    "ar": "طوق الأنبوب الأرضي",
+    "uk": "підлогова розетка",
+    "tr": "zemin rozeti",
+    "fa": "رزت کف",
+    "ru": "напольная розетка",
+    "es": "embellecedor de suelo",
+    "hi": "फर्श का पाइप कॉलर"
+   }
+  },
+  {
+   "label": "Kupferrohr",
+   "display": "das Kupferrohr",
+   "article": "das",
+   "noun": "Kupferrohr",
+   "en": "copper pipe",
+   "tr": {
+    "en": "copper pipe",
+    "ar": "أنبوب نحاسي",
+    "uk": "мідна труба",
+    "tr": "bakır boru",
+    "fa": "لوله مسی",
+    "ru": "медная труба",
+    "es": "tubo de cobre",
+    "hi": "तांबे का पाइप"
+   }
+  },
+  {
+   "label": "Heizkörperoberkante",
+   "display": "die Heizkörperoberkante",
+   "article": "die",
+   "noun": "Heizkörperoberkante",
+   "en": "top edge of the radiator",
+   "tr": {
+    "en": "top edge of the radiator",
+    "ar": "الحافة العلوية للمشع",
+    "uk": "верхній край радіатора",
+    "tr": "radyatör üst kenarı",
+    "fa": "لبه بالایی رادیاتور",
+    "ru": "верхний край радиатора",
+    "es": "borde superior del radiador",
+    "hi": "रेडिएटर का ऊपरी किनारा"
+   }
+  },
+  {
+   "label": "Thermostatkopf",
+   "display": "der Thermostatkopf",
+   "article": "der",
+   "noun": "Thermostatkopf",
+   "en": "thermostat head",
+   "tr": {
+    "en": "thermostat head",
+    "ar": "رأس منظم الحرارة",
+    "uk": "термостатична головка",
+    "tr": "termostat başlığı",
+    "fa": "سر ترموستات",
+    "ru": "термостатическая головка",
+    "es": "cabezal termostático",
+    "hi": "थर्मोस्टेट हेड"
+   }
+  },
+  {
+   "label": "Thermostatventilgehäuse",
+   "display": "das Thermostatventilgehäuse",
+   "article": "das",
+   "noun": "Thermostatventilgehäuse",
+   "en": "thermostat valve body",
+   "tr": {
+    "en": "thermostat valve body",
+    "ar": "جسم صمام منظم الحرارة",
+    "uk": "корпус термостатичного клапана",
+    "tr": "termostat valf gövdesi",
+    "fa": "بدنه شیر ترموستات",
+    "ru": "корпус термостатического клапана",
+    "es": "cuerpo de la válvula termostática",
+    "hi": "थर्मोस्टेट वाल्व बॉडी"
+   }
+  },
+  {
+   "label": "Rohranschluss des Ventils",
+   "display": "der Rohranschluss des Ventils",
+   "article": "der",
+   "noun": "Rohranschluss des Ventils",
+   "en": "valve pipe connection",
+   "tr": {
+    "en": "valve pipe connection",
+    "ar": "وصلة أنبوب الصمام",
+    "uk": "підключення труби до клапана",
+    "tr": "valf boru bağlantısı",
+    "fa": "اتصال لوله شیر",
+    "ru": "присоединение трубы к клапану",
+    "es": "conexión de tubo de la válvula",
+    "hi": "वाल्व का पाइप कनेक्शन"
+   }
+  },
+  {
+   "label": "Überwurfmutter des Ventilanschlusses",
+   "display": "die Überwurfmutter des Ventilanschlusses",
+   "article": "die",
+   "noun": "Überwurfmutter des Ventilanschlusses",
+   "en": "union nut of the valve connection",
+   "tr": {
+    "en": "union nut of the valve connection",
+    "ar": "صامولة ربط وصلة الصمام",
+    "uk": "накидна гайка з'єднання клапана",
+    "tr": "valf bağlantısı rakor somunu",
+    "fa": "مهره ماسوره اتصال شیر",
+    "ru": "накидная гайка соединения клапана",
+    "es": "tuerca de unión de la válvula",
+    "hi": "वाल्व कनेक्शन का यूनियन नट"
+   }
+  },
+  {
+   "label": "Überwurfmutter der Rohrverschraubung",
+   "display": "die Überwurfmutter der Rohrverschraubung",
+   "article": "die",
+   "noun": "Überwurfmutter der Rohrverschraubung",
+   "en": "union nut of the pipe fitting",
+   "tr": {
+    "en": "union nut of the pipe fitting",
+    "ar": "صامولة ربط وصلة الأنبوب",
+    "uk": "накидна гайка трубного з'єднання",
+    "tr": "boru bağlantısı rakor somunu",
+    "fa": "مهره ماسوره اتصال لوله",
+    "ru": "накидная гайка трубного соединения",
+    "es": "tuerca de unión del racor",
+    "hi": "पाइप फिटिंग का यूनियन नट"
+   }
+  },
+  {
+   "label": "Heizkörperentlüftungsventil",
+   "display": "das Heizkörperentlüftungsventil",
+   "article": "das",
+   "noun": "Heizkörperentlüftungsventil",
+   "en": "radiator bleed valve",
+   "tr": {
+    "en": "radiator bleed valve",
+    "ar": "صمام تنفيس الهواء للمشع",
+    "uk": "повітровідвідний клапан радіатора",
+    "tr": "radyatör hava alma ventili",
+    "fa": "شیر هواگیری رادیاتور",
+    "ru": "воздухоотводчик радиатора",
+    "es": "válvula de purga del radiador",
+    "hi": "रेडिएटर ब्लीड वाल्व"
+   }
+  },
+  {
+   "label": "Heizkörperstandfuß",
+   "display": "der Heizkörperstandfuß",
+   "article": "der",
+   "noun": "Heizkörperstandfuß",
+   "en": "radiator stand foot",
+   "tr": {
+    "en": "radiator stand foot",
+    "ar": "قدم تثبيت المشع",
+    "uk": "опорна ніжка радіатора",
+    "tr": "radyatör ayağı",
+    "fa": "پایه رادیاتور",
+    "ru": "опорная ножка радиатора",
+    "es": "pie de apoyo del radiador",
+    "hi": "रेडिएटर का स्टैंड फुट"
+   }
+  },
+  {
+   "label": "Sockel des Thermostatkopfs",
+   "display": "der Sockel des Thermostatkopfs",
+   "article": "der",
+   "noun": "Sockel des Thermostatkopfs",
+   "en": "base of the thermostat head",
+   "tr": {
+    "en": "base of the thermostat head",
+    "ar": "قاعدة رأس منظم الحرارة",
+    "uk": "основа термостатичної головки",
+    "tr": "termostat başlığı tabanı",
+    "fa": "پایه سر ترموستات",
+    "ru": "основание термостатической головки",
+    "es": "base del cabezal termostático",
+    "hi": "थर्मोस्टेट हेड का आधार"
+   }
+  },
+  {
+   "label": "Ventilspindelring",
+   "display": "der Ventilspindelring",
+   "article": "der",
+   "noun": "Ventilspindelring",
+   "en": "valve spindle ring",
+   "tr": {
+    "en": "valve spindle ring",
+    "ar": "حلقة محور الصمام",
+    "uk": "кільце штока клапана",
+    "tr": "valf mili halkası",
+    "fa": "حلقه محور شیر",
+    "ru": "кольцо штока клапана",
+    "es": "anillo del vástago de la válvula",
+    "hi": "वाल्व स्पिंडल रिंग"
+   }
+  },
+  {
+   "label": "Rohrverschraubung",
+   "display": "die Rohrverschraubung",
+   "article": "die",
+   "noun": "Rohrverschraubung",
+   "en": "pipe fitting",
+   "tr": {
+    "en": "pipe fitting",
+    "ar": "وصلة أنبوب ملولبة",
+    "uk": "різьбове з'єднання труби",
+    "tr": "boru bağlantısı",
+    "fa": "اتصال پیچی لوله",
+    "ru": "резьбовое соединение трубы",
+    "es": "racor de tubería",
+    "hi": "पाइप फिटिंग"
+   }
+  },
+  {
+   "label": "Heizkörperunterkante",
+   "display": "die Heizkörperunterkante",
+   "article": "die",
+   "noun": "Heizkörperunterkante",
+   "en": "bottom edge of the radiator",
+   "tr": {
+    "en": "bottom edge of the radiator",
+    "ar": "الحافة السفلية للمشع",
+    "uk": "нижній край радіатора",
+    "tr": "radyatör alt kenarı",
+    "fa": "لبه پایینی رادیاتور",
+    "ru": "нижний край радиатора",
+    "es": "borde inferior del radiador",
+    "hi": "रेडिएटर का निचला किनारा"
+   }
+  }
+ ]
+}

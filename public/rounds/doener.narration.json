@@ -1,0 +1,62 @@
+{
+ "audio": "/rounds/doener.wav",
+ "segments": [
+  {
+   "index": 0,
+   "start": 0,
+   "end": 3.36
+  },
+  {
+   "index": 1,
+   "start": 3.36,
+   "end": 5.84
+  },
+  {
+   "index": 2,
+   "start": 5.84,
+   "end": 7.92
+  },
+  {
+   "index": 3,
+   "start": 7.92,
+   "end": 9.68
+  },
+  {
+   "index": 4,
+   "start": 9.68,
+   "end": 12.08
+  },
+  {
+   "index": 5,
+   "start": 12.08,
+   "end": 13.76
+  },
+  {
+   "index": 6,
+   "start": 13.76,
+   "end": 15.84
+  },
+  {
+   "index": 7,
+   "start": 15.84,
+   "end": 17.92
+  },
+  {
+   "index": 8,
+   "start": 17.92,
+   "end": 18.8
+  }
+ ],
+ "duration": 19.16,
+ "voice": "MxhgvuHuUER7qjmL",
+ "labels": [
+  "oberes Fladenbrot",
+  "Dönerfleisch",
+  "weiße Soße",
+  "unteres Fladenbrot",
+  "Gurke",
+  "Rotkohl",
+  "Weißkohl",
+  "Tomate"
+ ]
+}

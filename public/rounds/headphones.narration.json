@@ -1,0 +1,62 @@
+{
+ "audio": "/rounds/headphones.wav",
+ "segments": [
+  {
+   "index": 0,
+   "start": 0,
+   "end": 3.2
+  },
+  {
+   "index": 1,
+   "start": 3.2,
+   "end": 5.6
+  },
+  {
+   "index": 2,
+   "start": 5.6,
+   "end": 7.76
+  },
+  {
+   "index": 3,
+   "start": 7.76,
+   "end": 10.4
+  },
+  {
+   "index": 4,
+   "start": 10.4,
+   "end": 12.64
+  },
+  {
+   "index": 5,
+   "start": 12.64,
+   "end": 14.72
+  },
+  {
+   "index": 6,
+   "start": 14.72,
+   "end": 17.04
+  },
+  {
+   "index": 7,
+   "start": 17.04,
+   "end": 19.44
+  },
+  {
+   "index": 8,
+   "start": 19.44,
+   "end": 21.28
+  }
+ ],
+ "duration": 21.64,
+ "voice": "MxhgvuHuUER7qjmL",
+ "labels": [
+  "Ohrmuscheleinfassung",
+  "Ohrpolster",
+  "Ohrmuschelgehäuse",
+  "Kopfbandpolster",
+  "Kopfbügelgabel",
+  "Kopfbandverlängerung",
+  "Kopfbandverbindung",
+  "äußeres Ohrmuschelscharnier"
+ ]
+}

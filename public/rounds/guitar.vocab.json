@@ -1,0 +1,181 @@
+{
+ "object": {
+  "display": "die akustische Gitarre",
+  "article": "die",
+  "noun": "akustische Gitarre",
+  "en": "acoustic guitar"
+ },
+ "intro": "Das ist eine akustische Gitarre. Schauen wir sie uns an!",
+ "items": [
+  {
+   "label": "Gitarrenkorpus",
+   "display": "der Gitarrenkorpus",
+   "article": "der",
+   "noun": "Gitarrenkorpus",
+   "en": "guitar body",
+   "tr": {
+    "en": "guitar body",
+    "ar": "جسم الجيتار",
+    "uk": "корпус гітари",
+    "tr": "gitar gövdesi",
+    "fa": "بدنه گیتار",
+    "ru": "корпус гитары",
+    "es": "cuerpo de la guitarra",
+    "hi": "गिटार का बॉडी"
+   }
+  },
+  {
+   "label": "Bund",
+   "display": "der Bund",
+   "article": "der",
+   "noun": "Bund",
+   "en": "fret",
+   "tr": {
+    "en": "fret",
+    "ar": "فريت (عتبة)",
+    "uk": "лад",
+    "tr": "perde",
+    "fa": "فرت",
+    "ru": "лад",
+    "es": "traste",
+    "hi": "फ्रेट"
+   }
+  },
+  {
+   "label": "Kopfplatte",
+   "display": "die Kopfplatte",
+   "article": "die",
+   "noun": "Kopfplatte",
+   "en": "headstock",
+   "tr": {
+    "en": "headstock",
+    "ar": "رأس الجيتار",
+    "uk": "головка грифа",
+    "tr": "sap başı",
+    "fa": "سردسته",
+    "ru": "головка грифа",
+    "es": "clavijero",
+    "hi": "हेडस्टॉक"
+   }
+  },
+  {
+   "label": "Schallloch",
+   "display": "das Schallloch",
+   "article": "das",
+   "noun": "Schallloch",
+   "en": "sound hole",
+   "tr": {
+    "en": "sound hole",
+    "ar": "فتحة الصوت",
+    "uk": "резонаторний отвір",
+    "tr": "ses deliği",
+    "fa": "حفره صدا",
+    "ru": "резонаторное отверстие",
+    "es": "boca",
+    "hi": "साउंड होल"
+   }
+  },
+  {
+   "label": "Schlagbrett",
+   "display": "das Schlagbrett",
+   "article": "das",
+   "noun": "Schlagbrett",
+   "en": "pickguard",
+   "tr": {
+    "en": "pickguard",
+    "ar": "واقي الريشة",
+    "uk": "пікгард",
+    "tr": "pena koruyucu",
+    "fa": "پیک‌گارد",
+    "ru": "пикгард",
+    "es": "golpeador",
+    "hi": "पिकगार्ड"
+   }
+  },
+  {
+   "label": "Steg",
+   "display": "der Steg",
+   "article": "der",
+   "noun": "Steg",
+   "en": "bridge",
+   "tr": {
+    "en": "bridge",
+    "ar": "الجسر",
+    "uk": "бридж",
+    "tr": "köprü",
+    "fa": "خرک",
+    "ru": "бридж",
+    "es": "puente",
+    "hi": "ब्रिज"
+   }
+  },
+  {
+   "label": "Schalllochrosette",
+   "display": "die Schalllochrosette",
+   "article": "die",
+   "noun": "Schalllochrosette",
+   "en": "sound hole rosette",
+   "tr": {
+    "en": "sound hole rosette",
+    "ar": "زخرفة فتحة الصوت",
+    "uk": "розетка",
+    "tr": "ses deliği rozeti",
+    "fa": "رزت حفره صدا",
+    "ru": "розетка",
+    "es": "roseta",
+    "hi": "साउंड होल रोसेट"
+   }
+  },
+  {
+   "label": "Stimmwirbel",
+   "display": "der Stimmwirbel",
+   "article": "der",
+   "noun": "Stimmwirbel",
+   "en": "tuning peg",
+   "tr": {
+    "en": "tuning peg",
+    "ar": "مفتاح الضبط",
+    "uk": "кілок",
+    "tr": "akort burgusu",
+    "fa": "گوشی کوک",
+    "ru": "колок",
+    "es": "clavija",
+    "hi": "ट्यूनिंग पेग"
+   }
+  },
+  {
+   "label": "Wickelachse",
+   "display": "die Wickelachse",
+   "article": "die",
+   "noun": "Wickelachse",
+   "en": "tuning post",
+   "tr": {
+    "en": "tuning post",
+    "ar": "عمود اللف",
+    "uk": "вісь кілка",
+    "tr": "tel sarma mili",
+    "fa": "محور پیچش سیم",
+    "ru": "вал колка",
+    "es": "poste de afinación",
+    "hi": "ट्यूनिंग पोस्ट"
+   }
+  },
+  {
+   "label": "Sattel",
+   "display": "der Sattel",
+   "article": "der",
+   "noun": "Sattel",
+   "en": "nut",
+   "tr": {
+    "en": "nut",
+    "ar": "الأنف",
+    "uk": "поріжок",
+    "tr": "üst eşik",
+    "fa": "شیطانک",
+    "ru": "порожек",
+    "es": "cejuela",
+    "hi": "नट"
+   }
+  }
+ ]
+}

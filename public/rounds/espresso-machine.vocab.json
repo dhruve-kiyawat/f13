@@ -1,0 +1,419 @@
+{
+ "object": {
+  "display": "die Espressomaschine",
+  "article": "die",
+  "noun": "Espressomaschine",
+  "en": "espresso machine"
+ },
+ "intro": "Das ist eine Espressomaschine. Schauen wir sie uns genau an!",
+ "items": [
+  {
+   "label": "Gehäuseverkleidung",
+   "display": "die Gehäuseverkleidung",
+   "article": "die",
+   "noun": "Gehäuseverkleidung",
+   "en": "housing cover",
+   "tr": {
+    "en": "housing cover",
+    "ar": "غطاء الهيكل",
+    "uk": "обшивка корпусу",
+    "tr": "gövde kapağı",
+    "fa": "پوشش بدنه",
+    "ru": "обшивка корпуса",
+    "es": "cubierta de la carcasa",
+    "hi": "हाउसिंग कवर"
+   }
+  },
+  {
+   "label": "Displayblende",
+   "display": "die Displayblende",
+   "article": "die",
+   "noun": "Displayblende",
+   "en": "display bezel",
+   "tr": {
+    "en": "display bezel",
+    "ar": "إطار الشاشة",
+    "uk": "рамка дисплея",
+    "tr": "ekran çerçevesi",
+    "fa": "قاب نمایشگر",
+    "ru": "рамка дисплея",
+    "es": "marco de la pantalla",
+    "hi": "डिस्प्ले बेज़ल"
+   }
+  },
+  {
+   "label": "Frontblende der Abtropfschale",
+   "display": "die Frontblende der Abtropfschale",
+   "article": "die",
+   "noun": "Frontblende der Abtropfschale",
+   "en": "drip tray front panel",
+   "tr": {
+    "en": "drip tray front panel",
+    "ar": "اللوحة الأمامية لصينية التنقيط",
+    "uk": "передня панель піддона для крапель",
+    "tr": "damlama tepsisi ön paneli",
+    "fa": "پنل جلویی سینی چکه",
+    "ru": "передняя панель поддона",
+    "es": "panel frontal de la bandeja de goteo",
+    "hi": "ड्रिप ट्रे फ्रंट पैनल"
+   }
+  },
+  {
+   "label": "Abtropfgitter",
+   "display": "das Abtropfgitter",
+   "article": "das",
+   "noun": "Abtropfgitter",
+   "en": "drip grid",
+   "tr": {
+    "en": "drip grid",
+    "ar": "شبكة التنقيط",
+    "uk": "решітка для крапель",
+    "tr": "damlama ızgarası",
+    "fa": "توری چکه",
+    "ru": "решётка для капель",
+    "es": "rejilla de goteo",
+    "hi": "ड्रिप ग्रिड"
+   }
+  },
+  {
+   "label": "Frontblende der Maschine",
+   "display": "die Frontblende der Maschine",
+   "article": "die",
+   "noun": "Frontblende der Maschine",
+   "en": "machine front panel",
+   "tr": {
+    "en": "machine front panel",
+    "ar": "اللوحة الأمامية للآلة",
+    "uk": "передня панель машини",
+    "tr": "makine ön paneli",
+    "fa": "پنل جلویی دستگاه",
+    "ru": "передняя панель машины",
+    "es": "panel frontal de la máquina",
+    "hi": "मशीन फ्रंट पैनल"
+   }
+  },
+  {
+   "label": "Display",
+   "display": "das Display",
+   "article": "das",
+   "noun": "Display",
+   "en": "display",
+   "tr": {
+    "en": "display",
+    "ar": "الشاشة",
+    "uk": "дисплей",
+    "tr": "ekran",
+    "fa": "نمایشگر",
+    "ru": "дисплей",
+    "es": "pantalla",
+    "hi": "डिस्प्ले"
+   }
+  },
+  {
+   "label": "Tassenwarmhaltefläche",
+   "display": "die Tassenwarmhaltefläche",
+   "article": "die",
+   "noun": "Tassenwarmhaltefläche",
+   "en": "cup warming surface",
+   "tr": {
+    "en": "cup warming surface",
+    "ar": "سطح تسخين الأكواب",
+    "uk": "поверхня для підігріву чашок",
+    "tr": "fincan ısıtma yüzeyi",
+    "fa": "سطح گرم‌کن فنجان",
+    "ru": "поверхность для подогрева чашек",
+    "es": "superficie calientatazas",
+    "hi": "कप वार्मिंग सतह"
+   }
+  },
+  {
+   "label": "Seitenwand",
+   "display": "die Seitenwand",
+   "article": "die",
+   "noun": "Seitenwand",
+   "en": "side panel",
+   "tr": {
+    "en": "side panel",
+    "ar": "الجدار الجانبي",
+    "uk": "бічна стінка",
+    "tr": "yan panel",
+    "fa": "دیواره جانبی",
+    "ru": "боковая стенка",
+    "es": "panel lateral",
+    "hi": "साइड पैनल"
+   }
+  },
+  {
+   "label": "Kontrollleuchte",
+   "display": "die Kontrollleuchte",
+   "article": "die",
+   "noun": "Kontrollleuchte",
+   "en": "indicator light",
+   "tr": {
+    "en": "indicator light",
+    "ar": "ضوء المؤشر",
+    "uk": "індикаторна лампа",
+    "tr": "gösterge ışığı",
+    "fa": "چراغ نشانگر",
+    "ru": "индикаторная лампа",
+    "es": "luz indicadora",
+    "hi": "इंडिकेटर लाइट"
+   }
+  },
+  {
+   "label": "Brühgruppe",
+   "display": "die Brühgruppe",
+   "article": "die",
+   "noun": "Brühgruppe",
+   "en": "brew group",
+   "tr": {
+    "en": "brew group",
+    "ar": "مجموعة التخمير",
+    "uk": "заварювальна група",
+    "tr": "demleme grubu",
+    "fa": "گروه عصاره‌گیری",
+    "ru": "варочная группа",
+    "es": "grupo de infusión",
+    "hi": "ब्रू ग्रुप"
+   }
+  },
+  {
+   "label": "Gehäuse des Bedienfelds",
+   "display": "das Gehäuse des Bedienfelds",
+   "article": "das",
+   "noun": "Gehäuse des Bedienfelds",
+   "en": "control panel housing",
+   "tr": {
+    "en": "control panel housing",
+    "ar": "هيكل لوحة التحكم",
+    "uk": "корпус панелі керування",
+    "tr": "kontrol paneli gövdesi",
+    "fa": "محفظه پنل کنترل",
+    "ru": "корпус панели управления",
+    "es": "carcasa del panel de control",
+    "hi": "कंट्रोल पैनल हाउसिंग"
+   }
+  },
+  {
+   "label": "Siebträger",
+   "display": "der Siebträger",
+   "article": "der",
+   "noun": "Siebträger",
+   "en": "portafilter",
+   "tr": {
+    "en": "portafilter",
+    "ar": "حامل الفلتر",
+    "uk": "портафільтр",
+    "tr": "portafiltre",
+    "fa": "پرتافیلتر",
+    "ru": "портафильтр",
+    "es": "portafiltro",
+    "hi": "पोर्टाफ़िल्टर"
+   }
+  },
+  {
+   "label": "Markierung des Einstellrads",
+   "display": "die Markierung des Einstellrads",
+   "article": "die",
+   "noun": "Markierung des Einstellrads",
+   "en": "dial marking",
+   "tr": {
+    "en": "dial marking",
+    "ar": "علامة قرص الضبط",
+    "uk": "позначка регулятора",
+    "tr": "ayar kadranı işareti",
+    "fa": "علامت ولوم تنظیم",
+    "ru": "метка регулятора",
+    "es": "marca del dial",
+    "hi": "डायल मार्किंग"
+   }
+  },
+  {
+   "label": "Rand der Abtropfschale",
+   "display": "der Rand der Abtropfschale",
+   "article": "der",
+   "noun": "Rand der Abtropfschale",
+   "en": "drip tray rim",
+   "tr": {
+    "en": "drip tray rim",
+    "ar": "حافة صينية التنقيط",
+    "uk": "край піддона для крапель",
+    "tr": "damlama tepsisi kenarı",
+    "fa": "لبه سینی چکه",
+    "ru": "край поддона",
+    "es": "borde de la bandeja de goteo",
+    "hi": "ड्रिप ट्रे रिम"
+   }
+  },
+  {
+   "label": "Standfuß",
+   "display": "der Standfuß",
+   "article": "der",
+   "noun": "Standfuß",
+   "en": "stand foot",
+   "tr": {
+    "en": "stand foot",
+    "ar": "قاعدة التثبيت",
+    "uk": "ніжка",
+    "tr": "ayak",
+    "fa": "پایه",
+    "ru": "ножка",
+    "es": "pata",
+    "hi": "स्टैंड फ़ुट"
+   }
+  },
+  {
+   "label": "Dampflanze",
+   "display": "die Dampflanze",
+   "article": "die",
+   "noun": "Dampflanze",
+   "en": "steam wand",
+   "tr": {
+    "en": "steam wand",
+    "ar": "أنبوب البخار",
+    "uk": "парова трубка",
+    "tr": "buhar çubuğu",
+    "fa": "نازل بخار",
+    "ru": "паровая трубка",
+    "es": "lanza de vapor",
+    "hi": "स्टीम वांड"
+   }
+  },
+  {
+   "label": "Bedientaste",
+   "display": "die Bedientaste",
+   "article": "die",
+   "noun": "Bedientaste",
+   "en": "control button",
+   "tr": {
+    "en": "control button",
+    "ar": "زر التحكم",
+    "uk": "кнопка керування",
+    "tr": "kontrol düğmesi",
+    "fa": "دکمه کنترل",
+    "ru": "кнопка управления",
+    "es": "botón de control",
+    "hi": "कंट्रोल बटन"
+   }
+  },
+  {
+   "label": "oberes Gehäuse",
+   "display": "das obere Gehäuse",
+   "article": "das",
+   "noun": "obere Gehäuse",
+   "en": "upper housing",
+   "tr": {
+    "en": "upper housing",
+    "ar": "الهيكل العلوي",
+    "uk": "верхній корпус",
+    "tr": "üst gövde",
+    "fa": "بدنه بالایی",
+    "ru": "верхний корпус",
+    "es": "carcasa superior",
+    "hi": "ऊपरी हाउसिंग"
+   }
+  },
+  {
+   "label": "Blende des Einstellrads",
+   "display": "die Blende des Einstellrads",
+   "article": "die",
+   "noun": "Blende des Einstellrads",
+   "en": "dial bezel",
+   "tr": {
+    "en": "dial bezel",
+    "ar": "إطار قرص الضبط",
+    "uk": "рамка регулятора",
+    "tr": "ayar kadranı çerçevesi",
+    "fa": "قاب ولوم تنظیم",
+    "ru": "рамка регулятора",
+    "es": "marco del dial",
+    "hi": "डायल बेज़ल"
+   }
+  },
+  {
+   "label": "Griff der Dampflanze",
+   "display": "der Griff der Dampflanze",
+   "article": "der",
+   "noun": "Griff der Dampflanze",
+   "en": "steam wand grip",
+   "tr": {
+    "en": "steam wand grip",
+    "ar": "مقبض أنبوب البخار",
+    "uk": "ручка парової трубки",
+    "tr": "buhar çubuğu tutacağı",
+    "fa": "دستگیره نازل بخار",
+    "ru": "ручка паровой трубки",
+    "es": "agarre de la lanza de vapor",
+    "hi": "स्टीम वांड ग्रिप"
+   }
+  },
+  {
+   "label": "Siebträgerflügel",
+   "display": "der Siebträgerflügel",
+   "article": "der",
+   "noun": "Siebträgerflügel",
+   "en": "portafilter wing",
+   "tr": {
+    "en": "portafilter wing",
+    "ar": "جناح حامل الفلتر",
+    "uk": "виступ портафільтра",
+    "tr": "portafiltre kanadı",
+    "fa": "باله پرتافیلتر",
+    "ru": "выступ портафильтра",
+    "es": "aleta del portafiltro",
+    "hi": "पोर्टाफ़िल्टर विंग"
+   }
+  },
+  {
+   "label": "Endkappe der Tassenwarmhaltefläche",
+   "display": "die Endkappe der Tassenwarmhaltefläche",
+   "article": "die",
+   "noun": "Endkappe der Tassenwarmhaltefläche",
+   "en": "cup warmer end cap",
+   "tr": {
+    "en": "cup warmer end cap",
+    "ar": "غطاء نهاية سطح تسخين الأكواب",
+    "uk": "торцева кришка поверхні підігріву",
+    "tr": "fincan ısıtıcı uç kapağı",
+    "fa": "درپوش انتهایی گرم‌کن فنجان",
+    "ru": "торцевая крышка подогревателя",
+    "es": "tapa final del calientatazas",
+    "hi": "कप वार्मर एंड कैप"
+   }
+  },
+  {
+   "label": "Dampfregler",
+   "display": "der Dampfregler",
+   "article": "der",
+   "noun": "Dampfregler",
+   "en": "steam knob",
+   "tr": {
+    "en": "steam knob",
+    "ar": "منظم البخار",
+    "uk": "регулятор пари",
+    "tr": "buhar düğmesi",
+    "fa": "ولوم بخار",
+    "ru": "регулятор пара",
+    "es": "mando de vapor",
+    "hi": "स्टीम नॉब"
+   }
+  },
+  {
+   "label": "Einstellungsleuchte des Einstellrads",
+   "display": "die Einstellungsleuchte des Einstellrads",
+   "article": "die",
+   "noun": "Einstellungsleuchte des Einstellrads",
+   "en": "dial indicator light",
+   "tr": {
+    "en": "dial indicator light",
+    "ar": "ضوء مؤشر قرص الضبط",
+    "uk": "індикатор регулятора",
+    "tr": "ayar kadranı gösterge ışığı",
+    "fa": "چراغ نشانگر ولوم تنظیم",
+    "ru": "индикатор регулятора",
+    "es": "luz indicadora del dial",
+    "hi": "डायल इंडिकेटर लाइट"
+   }
+  }
+ ]
+}

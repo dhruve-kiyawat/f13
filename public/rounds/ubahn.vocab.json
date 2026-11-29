@@ -1,0 +1,334 @@
+{
+ "object": {
+  "display": "die gelbe Berliner U-Bahn",
+  "article": "die",
+  "noun": "gelbe Berliner U-Bahn",
+  "en": "yellow Berlin subway train"
+ },
+ "intro": "Das ist eine gelbe Berliner U-Bahn. Schauen wir genau hin!",
+ "items": [
+  {
+   "label": "gelbes Seitenblech",
+   "display": "das gelbe Seitenblech",
+   "article": "das",
+   "noun": "gelbe Seitenblech",
+   "en": "yellow side panel",
+   "tr": {
+    "en": "yellow side panel",
+    "ar": "لوح جانبي أصفر",
+    "uk": "жовта бічна панель",
+    "tr": "sarı yan panel",
+    "fa": "پنل کناری زرد",
+    "ru": "жёлтая боковая панель",
+    "es": "panel lateral amarillo",
+    "hi": "पीला साइड पैनल"
+   }
+  },
+  {
+   "label": "Frontscheibe",
+   "display": "die Frontscheibe",
+   "article": "die",
+   "noun": "Frontscheibe",
+   "en": "windshield",
+   "tr": {
+    "en": "windshield",
+    "ar": "الزجاج الأمامي",
+    "uk": "лобове скло",
+    "tr": "ön cam",
+    "fa": "شیشه جلو",
+    "ru": "лобовое стекло",
+    "es": "parabrisas",
+    "hi": "विंडशील्ड"
+   }
+  },
+  {
+   "label": "schwarzes Fahrwerk",
+   "display": "das schwarze Fahrwerk",
+   "article": "das",
+   "noun": "schwarze Fahrwerk",
+   "en": "black undercarriage",
+   "tr": {
+    "en": "black undercarriage",
+    "ar": "هيكل سفلي أسود",
+    "uk": "чорне шасі",
+    "tr": "siyah şasi",
+    "fa": "شاسی سیاه",
+    "ru": "чёрная ходовая часть",
+    "es": "chasis negro",
+    "hi": "काला अंडरकैरिज"
+   }
+  },
+  {
+   "label": "Fugenlinie der Frontverkleidung",
+   "display": "die Fugenlinie der Frontverkleidung",
+   "article": "die",
+   "noun": "Fugenlinie der Frontverkleidung",
+   "en": "front panel seam line",
+   "tr": {
+    "en": "front panel seam line",
+    "ar": "خط فاصل الواجهة الأمامية",
+    "uk": "лінія стику передньої панелі",
+    "tr": "ön kaplama birleşim çizgisi",
+    "fa": "خط درز پنل جلو",
+    "ru": "линия стыка передней панели",
+    "es": "línea de unión del panel frontal",
+    "hi": "फ्रंट पैनल की जोड़ रेखा"
+   }
+  },
+  {
+   "label": "Seitenfenster",
+   "display": "das Seitenfenster",
+   "article": "das",
+   "noun": "Seitenfenster",
+   "en": "side window",
+   "tr": {
+    "en": "side window",
+    "ar": "نافذة جانبية",
+    "uk": "бічне вікно",
+    "tr": "yan pencere",
+    "fa": "پنجره کناری",
+    "ru": "боковое окно",
+    "es": "ventana lateral",
+    "hi": "साइड की खिड़की"
+   }
+  },
+  {
+   "label": "Frontscheibenteilung",
+   "display": "die Frontscheibenteilung",
+   "article": "die",
+   "noun": "Frontscheibenteilung",
+   "en": "windshield divider",
+   "tr": {
+    "en": "windshield divider",
+    "ar": "فاصل الزجاج الأمامي",
+    "uk": "розділювач лобового скла",
+    "tr": "ön cam bölmesi",
+    "fa": "جداکننده شیشه جلو",
+    "ru": "разделитель лобового стекла",
+    "es": "divisor del parabrisas",
+    "hi": "विंडशील्ड डिवाइडर"
+   }
+  },
+  {
+   "label": "Zielanzeige",
+   "display": "die Zielanzeige",
+   "article": "die",
+   "noun": "Zielanzeige",
+   "en": "destination display",
+   "tr": {
+    "en": "destination display",
+    "ar": "شاشة عرض الوجهة",
+    "uk": "табло маршруту",
+    "tr": "hedef göstergesi",
+    "fa": "نمایشگر مقصد",
+    "ru": "указатель маршрута",
+    "es": "indicador de destino",
+    "hi": "गंतव्य डिस्प्ले"
+   }
+  },
+  {
+   "label": "BVG-Logo",
+   "display": "das BVG-Logo",
+   "article": "das",
+   "noun": "BVG-Logo",
+   "en": "BVG logo",
+   "tr": {
+    "en": "BVG logo",
+    "ar": "شعار BVG",
+    "uk": "логотип BVG",
+    "tr": "BVG logosu",
+    "fa": "لوگوی BVG",
+    "ru": "логотип BVG",
+    "es": "logotipo de BVG",
+    "hi": "BVG लोगो"
+   }
+  },
+  {
+   "label": "Türfenster",
+   "display": "das Türfenster",
+   "article": "das",
+   "noun": "Türfenster",
+   "en": "door window",
+   "tr": {
+    "en": "door window",
+    "ar": "نافذة الباب",
+    "uk": "вікно дверей",
+    "tr": "kapı penceresi",
+    "fa": "پنجره در",
+    "ru": "дверное окно",
+    "es": "ventana de la puerta",
+    "hi": "दरवाजे की खिड़की"
+   }
+  },
+  {
+   "label": "Dach",
+   "display": "das Dach",
+   "article": "das",
+   "noun": "Dach",
+   "en": "roof",
+   "tr": {
+    "en": "roof",
+    "ar": "سقف",
+    "uk": "дах",
+    "tr": "çatı",
+    "fa": "سقف",
+    "ru": "крыша",
+    "es": "techo",
+    "hi": "छत"
+   }
+  },
+  {
+   "label": "Stoßfänger",
+   "display": "der Stoßfänger",
+   "article": "der",
+   "noun": "Stoßfänger",
+   "en": "bumper",
+   "tr": {
+    "en": "bumper",
+    "ar": "مصد",
+    "uk": "бампер",
+    "tr": "tampon",
+    "fa": "سپر",
+    "ru": "бампер",
+    "es": "parachoques",
+    "hi": "बम्पर"
+   }
+  },
+  {
+   "label": "Scheinwerfer",
+   "display": "der Scheinwerfer",
+   "article": "der",
+   "noun": "Scheinwerfer",
+   "en": "headlight",
+   "tr": {
+    "en": "headlight",
+    "ar": "مصباح أمامي",
+    "uk": "фара",
+    "tr": "far",
+    "fa": "چراغ جلو",
+    "ru": "фара",
+    "es": "faro",
+    "hi": "हेडलाइट"
+   }
+  },
+  {
+   "label": "Fensterrahmen",
+   "display": "der Fensterrahmen",
+   "article": "der",
+   "noun": "Fensterrahmen",
+   "en": "window frame",
+   "tr": {
+    "en": "window frame",
+    "ar": "إطار النافذة",
+    "uk": "віконна рама",
+    "tr": "pencere çerçevesi",
+    "fa": "قاب پنجره",
+    "ru": "оконная рама",
+    "es": "marco de la ventana",
+    "hi": "खिड़की का फ्रेम"
+   }
+  },
+  {
+   "label": "Rückleuchte",
+   "display": "die Rückleuchte",
+   "article": "die",
+   "noun": "Rückleuchte",
+   "en": "taillight",
+   "tr": {
+    "en": "taillight",
+    "ar": "مصباح خلفي",
+    "uk": "задній ліхтар",
+    "tr": "arka lamba",
+    "fa": "چراغ عقب",
+    "ru": "задний фонарь",
+    "es": "luz trasera",
+    "hi": "टेललाइट"
+   }
+  },
+  {
+   "label": "Scheibenwischer",
+   "display": "der Scheibenwischer",
+   "article": "der",
+   "noun": "Scheibenwischer",
+   "en": "windshield wiper",
+   "tr": {
+    "en": "windshield wiper",
+    "ar": "ماسحة الزجاج",
+    "uk": "двірник",
+    "tr": "silecek",
+    "fa": "برف‌پاک‌کن",
+    "ru": "дворник",
+    "es": "limpiaparabrisas",
+    "hi": "वाइपर"
+   }
+  },
+  {
+   "label": "Anzeigerahmen",
+   "display": "der Anzeigerahmen",
+   "article": "der",
+   "noun": "Anzeigerahmen",
+   "en": "display frame",
+   "tr": {
+    "en": "display frame",
+    "ar": "إطار الشاشة",
+    "uk": "рамка табло",
+    "tr": "gösterge çerçevesi",
+    "fa": "قاب نمایشگر",
+    "ru": "рамка дисплея",
+    "es": "marco de la pantalla",
+    "hi": "डिस्प्ले फ्रेम"
+   }
+  },
+  {
+   "label": "Türgriff",
+   "display": "der Türgriff",
+   "article": "der",
+   "noun": "Türgriff",
+   "en": "door handle",
+   "tr": {
+    "en": "door handle",
+    "ar": "مقبض الباب",
+    "uk": "дверна ручка",
+    "tr": "kapı kolu",
+    "fa": "دستگیره در",
+    "ru": "дверная ручка",
+    "es": "manija de la puerta",
+    "hi": "दरवाजे का हैंडल"
+   }
+  },
+  {
+   "label": "Kupplung",
+   "display": "die Kupplung",
+   "article": "die",
+   "noun": "Kupplung",
+   "en": "coupler",
+   "tr": {
+    "en": "coupler",
+    "ar": "قارنة",
+    "uk": "зчеплення",
+    "tr": "kuplör",
+    "fa": "کوپلینگ",
+    "ru": "сцепка",
+    "es": "acoplador",
+    "hi": "कपलर"
+   }
+  },
+  {
+   "label": "Kennzeichen",
+   "display": "das Kennzeichen",
+   "article": "das",
+   "noun": "Kennzeichen",
+   "en": "number plate",
+   "tr": {
+    "en": "number plate",
+    "ar": "لوحة الأرقام",
+    "uk": "номерний знак",
+    "tr": "plaka",
+    "fa": "پلاک",
+    "ru": "номерной знак",
+    "es": "matrícula",
+    "hi": "नंबर प्लेट"
+   }
+  }
+ ]
+}

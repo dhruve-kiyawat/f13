@@ -1,0 +1,215 @@
+{
+ "object": {
+  "display": "der Rucksack",
+  "article": "der",
+  "noun": "Rucksack",
+  "en": "backpack"
+ },
+ "intro": "Das ist ein Rucksack. Schauen wir uns die Teile an!",
+ "items": [
+  {
+   "label": "Hauptfach",
+   "display": "das Hauptfach",
+   "article": "das",
+   "noun": "Hauptfach",
+   "en": "main compartment",
+   "tr": {
+    "en": "main compartment",
+    "ar": "القسم الرئيسي",
+    "uk": "головне відділення",
+    "tr": "ana bölme",
+    "fa": "بخش اصلی",
+    "ru": "главное отделение",
+    "es": "compartimento principal",
+    "hi": "मुख्य खंड"
+   }
+  },
+  {
+   "label": "Frontfach",
+   "display": "das Frontfach",
+   "article": "das",
+   "noun": "Frontfach",
+   "en": "front pocket",
+   "tr": {
+    "en": "front pocket",
+    "ar": "الجيب الأمامي",
+    "uk": "передня кишеня",
+    "tr": "ön cep",
+    "fa": "جیب جلو",
+    "ru": "передний карман",
+    "es": "bolsillo delantero",
+    "hi": "सामने की जेब"
+   }
+  },
+  {
+   "label": "Seitentasche",
+   "display": "die Seitentasche",
+   "article": "die",
+   "noun": "Seitentasche",
+   "en": "side pocket",
+   "tr": {
+    "en": "side pocket",
+    "ar": "الجيب الجانبي",
+    "uk": "бічна кишеня",
+    "tr": "yan cep",
+    "fa": "جیب کناری",
+    "ru": "боковой карман",
+    "es": "bolsillo lateral",
+    "hi": "बगल की जेब"
+   }
+  },
+  {
+   "label": "Naht des Hauptfachs",
+   "display": "die Naht des Hauptfachs",
+   "article": "die",
+   "noun": "Naht des Hauptfachs",
+   "en": "seam of the main compartment",
+   "tr": {
+    "en": "seam of the main compartment",
+    "ar": "درز القسم الرئيسي",
+    "uk": "шов головного відділення",
+    "tr": "ana bölmenin dikişi",
+    "fa": "درز بخش اصلی",
+    "ru": "шов главного отделения",
+    "es": "costura del compartimento principal",
+    "hi": "मुख्य खंड की सिलाई"
+   }
+  },
+  {
+   "label": "Schulterträger",
+   "display": "der Schulterträger",
+   "article": "der",
+   "noun": "Schulterträger",
+   "en": "shoulder strap",
+   "tr": {
+    "en": "shoulder strap",
+    "ar": "حزام الكتف",
+    "uk": "плечовий ремінь",
+    "tr": "omuz askısı",
+    "fa": "بند شانه",
+    "ru": "плечевой ремень",
+    "es": "correa para el hombro",
+    "hi": "कंधे का पट्टा"
+   }
+  },
+  {
+   "label": "Tragegriff",
+   "display": "der Tragegriff",
+   "article": "der",
+   "noun": "Tragegriff",
+   "en": "carry handle",
+   "tr": {
+    "en": "carry handle",
+    "ar": "مقبض الحمل",
+    "uk": "ручка для перенесення",
+    "tr": "taşıma sapı",
+    "fa": "دسته حمل",
+    "ru": "ручка для переноски",
+    "es": "asa de transporte",
+    "hi": "पकड़ने का हैंडल"
+   }
+  },
+  {
+   "label": "Ende des Schulterträgers",
+   "display": "das Ende des Schulterträgers",
+   "article": "das",
+   "noun": "Ende des Schulterträgers",
+   "en": "end of the shoulder strap",
+   "tr": {
+    "en": "end of the shoulder strap",
+    "ar": "نهاية حزام الكتف",
+    "uk": "кінець плечового ременя",
+    "tr": "omuz askısının ucu",
+    "fa": "انتهای بند شانه",
+    "ru": "конец плечевого ремня",
+    "es": "extremo de la correa para el hombro",
+    "hi": "कंधे के पट्टे का सिरा"
+   }
+  },
+  {
+   "label": "Rand des Seitentaschenfachs",
+   "display": "der Rand des Seitentaschenfachs",
+   "article": "der",
+   "noun": "Rand des Seitentaschenfachs",
+   "en": "edge of the side pocket",
+   "tr": {
+    "en": "edge of the side pocket",
+    "ar": "حافة الجيب الجانبي",
+    "uk": "край бічної кишені",
+    "tr": "yan cebin kenarı",
+    "fa": "لبه جیب کناری",
+    "ru": "край бокового кармана",
+    "es": "borde del bolsillo lateral",
+    "hi": "बगल की जेब का किनारा"
+   }
+  },
+  {
+   "label": "Reißverschlussanhänger",
+   "display": "der Reißverschlussanhänger",
+   "article": "der",
+   "noun": "Reißverschlussanhänger",
+   "en": "zipper pull",
+   "tr": {
+    "en": "zipper pull",
+    "ar": "سحاب السوستة",
+    "uk": "язичок блискавки",
+    "tr": "fermuar ucu",
+    "fa": "سرزیپ",
+    "ru": "язычок молнии",
+    "es": "tirador de cremallera",
+    "hi": "ज़िप खींचने वाला"
+   }
+  },
+  {
+   "label": "Reißverschlussschieber",
+   "display": "der Reißverschlussschieber",
+   "article": "der",
+   "noun": "Reißverschlussschieber",
+   "en": "zipper slider",
+   "tr": {
+    "en": "zipper slider",
+    "ar": "منزلق السوستة",
+    "uk": "бігунок блискавки",
+    "tr": "fermuar sürgüsü",
+    "fa": "کشوی زیپ",
+    "ru": "бегунок молнии",
+    "es": "deslizador de cremallera",
+    "hi": "ज़िप स्लाइडर"
+   }
+  },
+  {
+   "label": "Naht der Seitentasche",
+   "display": "die Naht der Seitentasche",
+   "article": "die",
+   "noun": "Naht der Seitentasche",
+   "en": "seam of the side pocket",
+   "tr": {
+    "en": "seam of the side pocket",
+    "ar": "درز الجيب الجانبي",
+    "uk": "шов бічної кишені",
+    "tr": "yan cebin dikişi",
+    "fa": "درز جیب کناری",
+    "ru": "шов бокового кармана",
+    "es": "costura del bolsillo lateral",
+    "hi": "बगल की जेब की सिलाई"
+   }
+  },
+  {
+   "label": "Reißverschluss des Frontfachs",
+   "display": "der Reißverschluss des Frontfachs",
+   "article": "der",
+   "noun": "Reißverschluss des Frontfachs",
+   "en": "zipper of the front pocket",
+   "tr": {
+    "en": "zipper of the front pocket",
+    "ar": "سحاب الجيب الأمامي",
+    "uk": "блискавка передньої кишені",
+    "tr": "ön cebin fermuarı",
+    "fa": "زیپ جیب جلو",
+    "ru": "молния переднего кармана",
+    "es": "cremallera del bolsillo delantero",
+    "hi": "सामने की जेब की ज़िप"
+   }
+  }
+ ]
+}

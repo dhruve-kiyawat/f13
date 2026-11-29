@@ -1,0 +1,215 @@
+{
+ "object": {
+  "display": "der Bürostuhl",
+  "article": "der",
+  "noun": "Bürostuhl",
+  "en": "office chair"
+ },
+ "intro": "Das ist ein Bürostuhl. Schauen wir uns die Teile an!",
+ "items": [
+  {
+   "label": "Rückenlehne",
+   "display": "die Rückenlehne",
+   "article": "die",
+   "noun": "Rückenlehne",
+   "en": "backrest",
+   "tr": {
+    "en": "backrest",
+    "ar": "مسند الظهر",
+    "uk": "спинка",
+    "tr": "sırtlık",
+    "fa": "تکیه‌گاه",
+    "ru": "спинка",
+    "es": "respaldo",
+    "hi": "पीठ का सहारा"
+   }
+  },
+  {
+   "label": "Sitzpolster",
+   "display": "das Sitzpolster",
+   "article": "das",
+   "noun": "Sitzpolster",
+   "en": "seat cushion",
+   "tr": {
+    "en": "seat cushion",
+    "ar": "وسادة المقعد",
+    "uk": "подушка сидіння",
+    "tr": "oturma minderi",
+    "fa": "تشک نشیمن",
+    "ru": "подушка сиденья",
+    "es": "cojín del asiento",
+    "hi": "सीट की गद्दी"
+   }
+  },
+  {
+   "label": "Fußkreuzstrebe",
+   "display": "die Fußkreuzstrebe",
+   "article": "die",
+   "noun": "Fußkreuzstrebe",
+   "en": "base leg",
+   "tr": {
+    "en": "base leg",
+    "ar": "ذراع القاعدة",
+    "uk": "промінь хрестовини",
+    "tr": "ayak kolu",
+    "fa": "پایه پنج‌پر",
+    "ru": "луч крестовины",
+    "es": "pata de la base",
+    "hi": "आधार का पैर"
+   }
+  },
+  {
+   "label": "Armlehnenpolster",
+   "display": "das Armlehnenpolster",
+   "article": "das",
+   "noun": "Armlehnenpolster",
+   "en": "armrest pad",
+   "tr": {
+    "en": "armrest pad",
+    "ar": "وسادة مسند الذراع",
+    "uk": "накладка підлокітника",
+    "tr": "kolçak pedi",
+    "fa": "پد دسته صندلی",
+    "ru": "накладка подлокотника",
+    "es": "almohadilla del reposabrazos",
+    "hi": "आर्मरेस्ट पैड"
+   }
+  },
+  {
+   "label": "Gasdruckfeder",
+   "display": "die Gasdruckfeder",
+   "article": "die",
+   "noun": "Gasdruckfeder",
+   "en": "gas lift",
+   "tr": {
+    "en": "gas lift",
+    "ar": "نابض الغاز",
+    "uk": "газліфт",
+    "tr": "amortisör",
+    "fa": "جک گازی",
+    "ru": "газлифт",
+    "es": "pistón de gas",
+    "hi": "गैस लिफ्ट"
+   }
+  },
+  {
+   "label": "Armlehnenstütze",
+   "display": "die Armlehnenstütze",
+   "article": "die",
+   "noun": "Armlehnenstütze",
+   "en": "armrest support",
+   "tr": {
+    "en": "armrest support",
+    "ar": "دعامة مسند الذراع",
+    "uk": "опора підлокітника",
+    "tr": "kolçak desteği",
+    "fa": "پایه دسته",
+    "ru": "опора подлокотника",
+    "es": "soporte del reposabrazos",
+    "hi": "आर्मरेस्ट सपोर्ट"
+   }
+  },
+  {
+   "label": "Sitzneigemechanismus",
+   "display": "der Sitzneigemechanismus",
+   "article": "der",
+   "noun": "Sitzneigemechanismus",
+   "en": "tilt mechanism",
+   "tr": {
+    "en": "tilt mechanism",
+    "ar": "آلية إمالة المقعد",
+    "uk": "механізм нахилу",
+    "tr": "eğim mekanizması",
+    "fa": "مکانیزم تغییر زاویه",
+    "ru": "механизм качания",
+    "es": "mecanismo de inclinación",
+    "hi": "झुकाव तंत्र"
+   }
+  },
+  {
+   "label": "Armlehnenrohr",
+   "display": "das Armlehnenrohr",
+   "article": "das",
+   "noun": "Armlehnenrohr",
+   "en": "armrest tube",
+   "tr": {
+    "en": "armrest tube",
+    "ar": "أنبوب مسند الذراع",
+    "uk": "трубка підлокітника",
+    "tr": "kolçak borusu",
+    "fa": "لوله دسته",
+    "ru": "трубка подлокотника",
+    "es": "tubo del reposabrazos",
+    "hi": "आर्मरेस्ट ट्यूब"
+   }
+  },
+  {
+   "label": "Stuhlrolle",
+   "display": "die Stuhlrolle",
+   "article": "die",
+   "noun": "Stuhlrolle",
+   "en": "chair caster",
+   "tr": {
+    "en": "chair caster",
+    "ar": "عجلة الكرسي",
+    "uk": "ролик крісла",
+    "tr": "sandalye tekerleği",
+    "fa": "چرخ صندلی",
+    "ru": "ролик кресла",
+    "es": "rueda de la silla",
+    "hi": "कुर्सी का पहिया"
+   }
+  },
+  {
+   "label": "Rollenstift",
+   "display": "der Rollenstift",
+   "article": "der",
+   "noun": "Rollenstift",
+   "en": "caster stem",
+   "tr": {
+    "en": "caster stem",
+    "ar": "محور العجلة",
+    "uk": "шток ролика",
+    "tr": "tekerlek pimi",
+    "fa": "پین چرخ",
+    "ru": "шток ролика",
+    "es": "vástago de la rueda",
+    "hi": "पहिया पिन"
+   }
+  },
+  {
+   "label": "Höhenverstellhebel",
+   "display": "der Höhenverstellhebel",
+   "article": "der",
+   "noun": "Höhenverstellhebel",
+   "en": "height adjustment lever",
+   "tr": {
+    "en": "height adjustment lever",
+    "ar": "ذراع تعديل الارتفاع",
+    "uk": "важіль регулювання висоти",
+    "tr": "yükseklik ayar kolu",
+    "fa": "اهرم تنظیم ارتفاع",
+    "ru": "рычаг регулировки высоты",
+    "es": "palanca de altura",
+    "hi": "ऊंचाई समायोजन लीवर"
+   }
+  },
+  {
+   "label": "Fußkreuznabe",
+   "display": "die Fußkreuznabe",
+   "article": "die",
+   "noun": "Fußkreuznabe",
+   "en": "base hub",
+   "tr": {
+    "en": "base hub",
+    "ar": "محور القاعدة",
+    "uk": "маточина хрестовини",
+    "tr": "ayak göbeği",
+    "fa": "مرکز پایه",
+    "ru": "ступица крестовины",
+    "es": "centro de la base",
+    "hi": "आधार केंद्र"
+   }
+  }
+ ]
+}

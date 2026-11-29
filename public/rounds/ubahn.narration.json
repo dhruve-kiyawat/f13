@@ -1,0 +1,62 @@
+{
+ "audio": "/rounds/ubahn.wav",
+ "segments": [
+  {
+   "index": 0,
+   "start": 0,
+   "end": 3.92
+  },
+  {
+   "index": 1,
+   "start": 3.92,
+   "end": 5.68
+  },
+  {
+   "index": 2,
+   "start": 5.68,
+   "end": 7.44
+  },
+  {
+   "index": 3,
+   "start": 7.44,
+   "end": 9.2
+  },
+  {
+   "index": 4,
+   "start": 9.2,
+   "end": 12.24
+  },
+  {
+   "index": 5,
+   "start": 12.24,
+   "end": 14.32
+  },
+  {
+   "index": 6,
+   "start": 14.32,
+   "end": 16.88
+  },
+  {
+   "index": 7,
+   "start": 16.88,
+   "end": 18.96
+  },
+  {
+   "index": 8,
+   "start": 18.96,
+   "end": 20.56
+  }
+ ],
+ "duration": 20.92,
+ "voice": "MxhgvuHuUER7qjmL",
+ "labels": [
+  "gelbes Seitenblech",
+  "Frontscheibe",
+  "schwarzes Fahrwerk",
+  "Fugenlinie der Frontverkleidung",
+  "Seitenfenster",
+  "Frontscheibenteilung",
+  "Zielanzeige",
+  "BVG-Logo"
+ ]
+}

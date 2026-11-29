@@ -1,0 +1,402 @@
+{
+ "object": {
+  "display": "die Schreibtischlampe",
+  "article": "die",
+  "noun": "Schreibtischlampe",
+  "en": "adjustable desk lamp"
+ },
+ "intro": "Das ist eine Schreibtischlampe. Schauen wir sie uns genau an!",
+ "items": [
+  {
+   "label": "Fußplatte",
+   "display": "die Fußplatte",
+   "article": "die",
+   "noun": "Fußplatte",
+   "en": "base plate",
+   "tr": {
+    "en": "base plate",
+    "ar": "لوحة القاعدة",
+    "uk": "опорна плита",
+    "tr": "taban plakası",
+    "fa": "صفحه پایه",
+    "ru": "опорная плита",
+    "es": "placa base",
+    "hi": "आधार प्लेट"
+   }
+  },
+  {
+   "label": "Lampenschirm",
+   "display": "der Lampenschirm",
+   "article": "der",
+   "noun": "Lampenschirm",
+   "en": "lampshade",
+   "tr": {
+    "en": "lampshade",
+    "ar": "غطاء المصباح",
+    "uk": "абажур",
+    "tr": "abajur",
+    "fa": "آباژور",
+    "ru": "абажур",
+    "es": "pantalla de lámpara",
+    "hi": "लैंपशेड"
+   }
+  },
+  {
+   "label": "oberer Arm",
+   "display": "der obere Arm",
+   "article": "der",
+   "noun": "obere Arm",
+   "en": "upper arm",
+   "tr": {
+    "en": "upper arm",
+    "ar": "الذراع العلوي",
+    "uk": "верхній важіль",
+    "tr": "üst kol",
+    "fa": "بازوی بالایی",
+    "ru": "верхний рычаг",
+    "es": "brazo superior",
+    "hi": "ऊपरी भुजा"
+   }
+  },
+  {
+   "label": "unterer Arm",
+   "display": "der untere Arm",
+   "article": "der",
+   "noun": "untere Arm",
+   "en": "lower arm",
+   "tr": {
+    "en": "lower arm",
+    "ar": "الذراع السفلي",
+    "uk": "нижній важіль",
+    "tr": "alt kol",
+    "fa": "بازوی پایینی",
+    "ru": "нижний рычаг",
+    "es": "brazo inferior",
+    "hi": "निचली भुजा"
+   }
+  },
+  {
+   "label": "Innenseite des Lampenschirms",
+   "display": "die Innenseite des Lampenschirms",
+   "article": "die",
+   "noun": "Innenseite des Lampenschirms",
+   "en": "inside of the lampshade",
+   "tr": {
+    "en": "inside of the lampshade",
+    "ar": "الجزء الداخلي لغطاء المصباح",
+    "uk": "внутрішня сторона абажура",
+    "tr": "abajurun iç kısmı",
+    "fa": "قسمت داخلی آباژور",
+    "ru": "внутренняя сторона абажура",
+    "es": "interior de la pantalla",
+    "hi": "लैंपशेड का अंदरूनी हिस्सा"
+   }
+  },
+  {
+   "label": "Lampenfassung",
+   "display": "die Lampenfassung",
+   "article": "die",
+   "noun": "Lampenfassung",
+   "en": "lamp socket",
+   "tr": {
+    "en": "lamp socket",
+    "ar": "مقبس المصباح",
+    "uk": "патрон лампи",
+    "tr": "duy",
+    "fa": "سرپیچ لامپ",
+    "ru": "патрон лампы",
+    "es": "casquillo de la lámpara",
+    "hi": "लैंप सॉकेट"
+   }
+  },
+  {
+   "label": "Scharnier des oberen Arms",
+   "display": "das Scharnier des oberen Arms",
+   "article": "das",
+   "noun": "Scharnier des oberen Arms",
+   "en": "hinge of the upper arm",
+   "tr": {
+    "en": "hinge of the upper arm",
+    "ar": "مفصل الذراع العلوي",
+    "uk": "шарнір верхнього важеля",
+    "tr": "üst kol menteşesi",
+    "fa": "لولای بازوی بالایی",
+    "ru": "шарнир верхнего рычага",
+    "es": "bisagra del brazo superior",
+    "hi": "ऊपरी भुजा का कब्ज़ा"
+   }
+  },
+  {
+   "label": "obere Zugfeder",
+   "display": "die obere Zugfeder",
+   "article": "die",
+   "noun": "obere Zugfeder",
+   "en": "upper tension spring",
+   "tr": {
+    "en": "upper tension spring",
+    "ar": "نابض الشد العلوي",
+    "uk": "верхня пружина розтягування",
+    "tr": "üst çekme yayı",
+    "fa": "فنر کششی بالایی",
+    "ru": "верхняя пружина растяжения",
+    "es": "resorte de tensión superior",
+    "hi": "ऊपरी तनाव स्प्रिंग"
+   }
+  },
+  {
+   "label": "untere Zugfeder",
+   "display": "die untere Zugfeder",
+   "article": "die",
+   "noun": "untere Zugfeder",
+   "en": "lower tension spring",
+   "tr": {
+    "en": "lower tension spring",
+    "ar": "نابض الشد السفلي",
+    "uk": "нижня пружина розтягування",
+    "tr": "alt çekme yayı",
+    "fa": "فنر کششی پایینی",
+    "ru": "нижняя пружина растяжения",
+    "es": "resorte de tensión inferior",
+    "hi": "निचला तनाव स्प्रिंग"
+   }
+  },
+  {
+   "label": "Scharnierplatte des oberen Arms",
+   "display": "die Scharnierplatte des oberen Arms",
+   "article": "die",
+   "noun": "Scharnierplatte des oberen Arms",
+   "en": "hinge plate of the upper arm",
+   "tr": {
+    "en": "hinge plate of the upper arm",
+    "ar": "لوحة مفصل الذراع العلوي",
+    "uk": "шарнірна пластина верхнього важеля",
+    "tr": "üst kol menteşe plakası",
+    "fa": "صفحه لولای بازوی بالایی",
+    "ru": "шарнирная пластина верхнего рычага",
+    "es": "placa de bisagra del brazo superior",
+    "hi": "ऊपरी भुजा की कब्ज़ा प्लेट"
+   }
+  },
+  {
+   "label": "Netzkabel",
+   "display": "das Netzkabel",
+   "article": "das",
+   "noun": "Netzkabel",
+   "en": "power cord",
+   "tr": {
+    "en": "power cord",
+    "ar": "سلك الطاقة",
+    "uk": "мережевий кабель",
+    "tr": "güç kablosu",
+    "fa": "سیم برق",
+    "ru": "сетевой кабель",
+    "es": "cable de alimentación",
+    "hi": "पावर कॉर्ड"
+   }
+  },
+  {
+   "label": "Sockelscharnier",
+   "display": "das Sockelscharnier",
+   "article": "das",
+   "noun": "Sockelscharnier",
+   "en": "base hinge",
+   "tr": {
+    "en": "base hinge",
+    "ar": "مفصل القاعدة",
+    "uk": "шарнір основи",
+    "tr": "taban menteşesi",
+    "fa": "لولای پایه",
+    "ru": "шарнир основания",
+    "es": "bisagra de la base",
+    "hi": "आधार कब्ज़ा"
+   }
+  },
+  {
+   "label": "Standfuß",
+   "display": "der Standfuß",
+   "article": "der",
+   "noun": "Standfuß",
+   "en": "stand base",
+   "tr": {
+    "en": "stand base",
+    "ar": "قاعدة الحامل",
+    "uk": "підставка",
+    "tr": "ayak",
+    "fa": "پایه",
+    "ru": "основание",
+    "es": "base de soporte",
+    "hi": "स्टैंड का आधार"
+   }
+  },
+  {
+   "label": "Knickschutz des Netzkabels",
+   "display": "der Knickschutz des Netzkabels",
+   "article": "der",
+   "noun": "Knickschutz des Netzkabels",
+   "en": "strain relief of the power cord",
+   "tr": {
+    "en": "strain relief of the power cord",
+    "ar": "واقي ثني سلك الطاقة",
+    "uk": "захист кабелю від перегину",
+    "tr": "güç kablosu bükülme koruyucusu",
+    "fa": "محافظ خم شدن سیم برق",
+    "ru": "защита кабеля от перегиба",
+    "es": "protector contra dobleces del cable",
+    "hi": "पावर कॉर्ड का स्ट्रेन रिलीफ"
+   }
+  },
+  {
+   "label": "obere Scharnierabdeckung",
+   "display": "die obere Scharnierabdeckung",
+   "article": "die",
+   "noun": "obere Scharnierabdeckung",
+   "en": "upper hinge cover",
+   "tr": {
+    "en": "upper hinge cover",
+    "ar": "غطاء المفصل العلوي",
+    "uk": "верхня кришка шарніра",
+    "tr": "üst menteşe kapağı",
+    "fa": "پوشش لولای بالایی",
+    "ru": "верхняя крышка шарнира",
+    "es": "cubierta de la bisagra superior",
+    "hi": "ऊपरी कब्ज़ा कवर"
+   }
+  },
+  {
+   "label": "Gelenk am Lampenkopf",
+   "display": "das Gelenk am Lampenkopf",
+   "article": "das",
+   "noun": "Gelenk am Lampenkopf",
+   "en": "joint at the lamp head",
+   "tr": {
+    "en": "joint at the lamp head",
+    "ar": "مفصل رأس المصباح",
+    "uk": "шарнір на голівці лампи",
+    "tr": "lamba başlığı eklemi",
+    "fa": "مفصل سر لامپ",
+    "ru": "шарнир головки лампы",
+    "es": "articulación del cabezal de la lámpara",
+    "hi": "लैंप हेड का जोड़"
+   }
+  },
+  {
+   "label": "Gestänge der unteren Feder",
+   "display": "das Gestänge der unteren Feder",
+   "article": "das",
+   "noun": "Gestänge der unteren Feder",
+   "en": "linkage of the lower spring",
+   "tr": {
+    "en": "linkage of the lower spring",
+    "ar": "وصلة النابض السفلي",
+    "uk": "тяга нижньої пружини",
+    "tr": "alt yay bağlantısı",
+    "fa": "میله رابط فنر پایینی",
+    "ru": "тяга нижней пружины",
+    "es": "varillaje del resorte inferior",
+    "hi": "निचले स्प्रिंग का लिंकेज"
+   }
+  },
+  {
+   "label": "Befestigungspunkt der oberen Zugfeder",
+   "display": "der Befestigungspunkt der oberen Zugfeder",
+   "article": "der",
+   "noun": "Befestigungspunkt der oberen Zugfeder",
+   "en": "attachment point of the upper tension spring",
+   "tr": {
+    "en": "attachment point of the upper tension spring",
+    "ar": "نقطة تثبيت نابض الشد العلوي",
+    "uk": "точка кріплення верхньої пружини",
+    "tr": "üst çekme yayı bağlantı noktası",
+    "fa": "نقطه اتصال فنر کششی بالایی",
+    "ru": "точка крепления верхней пружины",
+    "es": "punto de fijación del resorte superior",
+    "hi": "ऊपरी तनाव स्प्रिंग का लगाव बिंदु"
+   }
+  },
+  {
+   "label": "Drehbolzen des oberen Arms",
+   "display": "der Drehbolzen des oberen Arms",
+   "article": "der",
+   "noun": "Drehbolzen des oberen Arms",
+   "en": "pivot pin of the upper arm",
+   "tr": {
+    "en": "pivot pin of the upper arm",
+    "ar": "مسمار محور الذراع العلوي",
+    "uk": "поворотний палець верхнього важеля",
+    "tr": "üst kol pivot pimi",
+    "fa": "پین چرخشی بازوی بالایی",
+    "ru": "поворотный палец верхнего рычага",
+    "es": "pasador de pivote del brazo superior",
+    "hi": "ऊपरी भुजा का पिवट पिन"
+   }
+  },
+  {
+   "label": "Befestigungspunkt der unteren Zugfeder",
+   "display": "der Befestigungspunkt der unteren Zugfeder",
+   "article": "der",
+   "noun": "Befestigungspunkt der unteren Zugfeder",
+   "en": "attachment point of the lower tension spring",
+   "tr": {
+    "en": "attachment point of the lower tension spring",
+    "ar": "نقطة تثبيت نابض الشد السفلي",
+    "uk": "точка кріплення нижньої пружини",
+    "tr": "alt çekme yayı bağlantı noktası",
+    "fa": "نقطه اتصال فنر کششی پایینی",
+    "ru": "точка крепления нижней пружины",
+    "es": "punto de fijación del resorte inferior",
+    "hi": "निचले तनाव स्प्रिंग का लगाव बिंदु"
+   }
+  },
+  {
+   "label": "Scharnierbolzen des oberen Arms",
+   "display": "der Scharnierbolzen des oberen Arms",
+   "article": "der",
+   "noun": "Scharnierbolzen des oberen Arms",
+   "en": "hinge pin of the upper arm",
+   "tr": {
+    "en": "hinge pin of the upper arm",
+    "ar": "مسمار مفصل الذراع العلوي",
+    "uk": "шарнірний палець верхнього важеля",
+    "tr": "üst kol menteşe pimi",
+    "fa": "پین لولای بازوی بالایی",
+    "ru": "шарнирный палец верхнего рычага",
+    "es": "pasador de bisagra del brazo superior",
+    "hi": "ऊपरी भुजा का कब्ज़ा पिन"
+   }
+  },
+  {
+   "label": "Sockelscharnierstift",
+   "display": "der Sockelscharnierstift",
+   "article": "der",
+   "noun": "Sockelscharnierstift",
+   "en": "base hinge pin",
+   "tr": {
+    "en": "base hinge pin",
+    "ar": "دبوس مفصل القاعدة",
+    "uk": "штифт шарніра основи",
+    "tr": "taban menteşe pimi",
+    "fa": "پین لولای پایه",
+    "ru": "штифт шарнира основания",
+    "es": "pasador de la bisagra de la base",
+    "hi": "आधार कब्ज़ा पिन"
+   }
+  },
+  {
+   "label": "Sockelscharnierbolzen",
+   "display": "der Sockelscharnierbolzen",
+   "article": "der",
+   "noun": "Sockelscharnierbolzen",
+   "en": "base hinge bolt",
+   "tr": {
+    "en": "base hinge bolt",
+    "ar": "مسمار مفصل القاعدة",
+    "uk": "болт шарніра основи",
+    "tr": "taban menteşe cıvatası",
+    "fa": "پیچ لولای پایه",
+    "ru": "болт шарнира основания",
+    "es": "perno de la bisagra de la base",
+    "hi": "आधार कब्ज़ा बोल्ट"
+   }
+  }
+ ]
+}

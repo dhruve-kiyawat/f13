@@ -1,0 +1,62 @@
+{
+ "audio": "/rounds/office-chair.wav",
+ "segments": [
+  {
+   "index": 0,
+   "start": 0,
+   "end": 3.44
+  },
+  {
+   "index": 1,
+   "start": 3.44,
+   "end": 5.28
+  },
+  {
+   "index": 2,
+   "start": 5.28,
+   "end": 7.2
+  },
+  {
+   "index": 3,
+   "start": 7.2,
+   "end": 9.44
+  },
+  {
+   "index": 4,
+   "start": 9.44,
+   "end": 12.08
+  },
+  {
+   "index": 5,
+   "start": 12.08,
+   "end": 14.32
+  },
+  {
+   "index": 6,
+   "start": 14.32,
+   "end": 16.8
+  },
+  {
+   "index": 7,
+   "start": 16.8,
+   "end": 19.2
+  },
+  {
+   "index": 8,
+   "start": 19.2,
+   "end": 20.48
+  }
+ ],
+ "duration": 20.84,
+ "voice": "MxhgvuHuUER7qjmL",
+ "labels": [
+  "Rückenlehne",
+  "Sitzpolster",
+  "Fußkreuzstrebe",
+  "Armlehnenpolster",
+  "Gasdruckfeder",
+  "Armlehnenstütze",
+  "Sitzneigemechanismus",
+  "Armlehnenrohr"
+ ]
+}

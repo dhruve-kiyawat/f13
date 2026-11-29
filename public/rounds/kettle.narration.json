@@ -1,0 +1,56 @@
+{
+ "audio": "/rounds/kettle.wav",
+ "segments": [
+  {
+   "index": 0,
+   "start": 0,
+   "end": 3.6
+  },
+  {
+   "index": 1,
+   "start": 3.6,
+   "end": 5.52
+  },
+  {
+   "index": 2,
+   "start": 5.52,
+   "end": 6.88
+  },
+  {
+   "index": 3,
+   "start": 6.88,
+   "end": 8.56
+  },
+  {
+   "index": 4,
+   "start": 8.56,
+   "end": 10.32
+  },
+  {
+   "index": 5,
+   "start": 10.32,
+   "end": 12.4
+  },
+  {
+   "index": 6,
+   "start": 12.4,
+   "end": 14.88
+  },
+  {
+   "index": 7,
+   "start": 14.88,
+   "end": 16.4
+  }
+ ],
+ "duration": 16.76,
+ "voice": "MxhgvuHuUER7qjmL",
+ "labels": [
+  "Kesselkörper",
+  "Griff",
+  "Sockel",
+  "Deckel",
+  "Ausguss",
+  "Ausgussöffnung",
+  "Ein-/Ausschalter"
+ ]
+}

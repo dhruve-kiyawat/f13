@@ -1,0 +1,198 @@
+{
+ "object": {
+  "display": "die Waschmaschine",
+  "article": "die",
+  "noun": "Waschmaschine",
+  "en": "washing machine"
+ },
+ "intro": "Das ist eine Waschmaschine. Schauen wir sie uns genau an!",
+ "items": [
+  {
+   "label": "Waschinengehäuse",
+   "display": "das Waschinengehäuse",
+   "article": "das",
+   "noun": "Waschinengehäuse",
+   "en": "machine housing",
+   "tr": {
+    "en": "machine housing",
+    "ar": "هيكل الغسالة",
+    "uk": "корпус машини",
+    "tr": "makine gövdesi",
+    "fa": "بدنه ماشین",
+    "ru": "корпус машины",
+    "es": "carcasa de la máquina",
+    "hi": "मशीन का आवरण"
+   }
+  },
+  {
+   "label": "Türglas",
+   "display": "das Türglas",
+   "article": "das",
+   "noun": "Türglas",
+   "en": "door glass",
+   "tr": {
+    "en": "door glass",
+    "ar": "زجاج الباب",
+    "uk": "скло дверцят",
+    "tr": "kapak camı",
+    "fa": "شیشه در",
+    "ru": "стекло дверцы",
+    "es": "cristal de la puerta",
+    "hi": "दरवाजे का शीशा"
+   }
+  },
+  {
+   "label": "Türrahmen",
+   "display": "der Türrahmen",
+   "article": "der",
+   "noun": "Türrahmen",
+   "en": "door frame",
+   "tr": {
+    "en": "door frame",
+    "ar": "إطار الباب",
+    "uk": "рамка дверцят",
+    "tr": "kapak çerçevesi",
+    "fa": "قاب در",
+    "ru": "рамка дверцы",
+    "es": "marco de la puerta",
+    "hi": "दरवाजे का फ्रेम"
+   }
+  },
+  {
+   "label": "Bedienfeld",
+   "display": "das Bedienfeld",
+   "article": "das",
+   "noun": "Bedienfeld",
+   "en": "control panel",
+   "tr": {
+    "en": "control panel",
+    "ar": "لوحة التحكم",
+    "uk": "панель керування",
+    "tr": "kontrol paneli",
+    "fa": "صفحه کنترل",
+    "ru": "панель управления",
+    "es": "panel de control",
+    "hi": "नियंत्रण कक्ष"
+   }
+  },
+  {
+   "label": "Sockelblende",
+   "display": "die Sockelblende",
+   "article": "die",
+   "noun": "Sockelblende",
+   "en": "base cover",
+   "tr": {
+    "en": "base cover",
+    "ar": "غطاء القاعدة",
+    "uk": "нижня панель",
+    "tr": "alt kapak",
+    "fa": "پوشش پایه",
+    "ru": "нижняя панель",
+    "es": "tapa del zócalo",
+    "hi": "निचला कवर"
+   }
+  },
+  {
+   "label": "Deckplatte",
+   "display": "die Deckplatte",
+   "article": "die",
+   "noun": "Deckplatte",
+   "en": "top cover",
+   "tr": {
+    "en": "top cover",
+    "ar": "الغطاء العلوي",
+    "uk": "верхня кришка",
+    "tr": "üst kapak",
+    "fa": "صفحه بالایی",
+    "ru": "верхняя крышка",
+    "es": "tapa superior",
+    "hi": "ऊपरी कवर"
+   }
+  },
+  {
+   "label": "Waschmittelschublade",
+   "display": "die Waschmittelschublade",
+   "article": "die",
+   "noun": "Waschmittelschublade",
+   "en": "detergent drawer",
+   "tr": {
+    "en": "detergent drawer",
+    "ar": "درج المسحوق",
+    "uk": "відсік для порошку",
+    "tr": "deterjan çekmecesi",
+    "fa": "کشوی مواد شوینده",
+    "ru": "лоток для порошка",
+    "es": "cajón del detergente",
+    "hi": "डिटर्जेंट दराज"
+   }
+  },
+  {
+   "label": "Türgriff",
+   "display": "der Türgriff",
+   "article": "der",
+   "noun": "Türgriff",
+   "en": "door handle",
+   "tr": {
+    "en": "door handle",
+    "ar": "مقبض الباب",
+    "uk": "ручка дверцят",
+    "tr": "kapak kolu",
+    "fa": "دستگیره در",
+    "ru": "ручка дверцы",
+    "es": "manija de la puerta",
+    "hi": "दरवाजे का हैंडल"
+   }
+  },
+  {
+   "label": "Schubladengriff",
+   "display": "der Schubladengriff",
+   "article": "der",
+   "noun": "Schubladengriff",
+   "en": "drawer handle",
+   "tr": {
+    "en": "drawer handle",
+    "ar": "مقبض الدرج",
+    "uk": "ручка шухляди",
+    "tr": "çekmece kolu",
+    "fa": "دستگیره کشو",
+    "ru": "ручка лотка",
+    "es": "asa del cajón",
+    "hi": "दराज का हैंडल"
+   }
+  },
+  {
+   "label": "Programmwähler",
+   "display": "der Programmwähler",
+   "article": "der",
+   "noun": "Programmwähler",
+   "en": "program selector",
+   "tr": {
+    "en": "program selector",
+    "ar": "محدد البرامج",
+    "uk": "перемикач програм",
+    "tr": "program seçici",
+    "fa": "انتخابگر برنامه",
+    "ru": "переключатель программ",
+    "es": "selector de programas",
+    "hi": "प्रोग्राम चयनकर्ता"
+   }
+  },
+  {
+   "label": "Stellfuß",
+   "display": "der Stellfuß",
+   "article": "der",
+   "noun": "Stellfuß",
+   "en": "adjustable foot",
+   "tr": {
+    "en": "adjustable foot",
+    "ar": "قدم قابل للتعديل",
+    "uk": "регульована ніжка",
+    "tr": "ayarlanabilir ayak",
+    "fa": "پایه قابل تنظیم",
+    "ru": "регулируемая ножка",
+    "es": "pata ajustable",
+    "hi": "समायोज्य पैर"
+   }
+  }
+ ]
+}

@@ -1,0 +1,130 @@
+{
+ "object": {
+  "display": "der Wasserkocher",
+  "article": "der",
+  "noun": "Wasserkocher",
+  "en": "electric kettle"
+ },
+ "intro": "Das ist ein Wasserkocher. Schauen wir uns die Teile an!",
+ "items": [
+  {
+   "label": "Kesselkörper",
+   "display": "der Kesselkörper",
+   "article": "der",
+   "noun": "Kesselkörper",
+   "en": "kettle body",
+   "tr": {
+    "en": "kettle body",
+    "ar": "جسم الغلاية",
+    "uk": "корпус чайника",
+    "tr": "su ısıtıcı gövdesi",
+    "fa": "بدنه کتری",
+    "ru": "корпус чайника",
+    "es": "cuerpo del hervidor",
+    "hi": "केतली का मुख्य भाग"
+   }
+  },
+  {
+   "label": "Griff",
+   "display": "der Griff",
+   "article": "der",
+   "noun": "Griff",
+   "en": "handle",
+   "tr": {
+    "en": "handle",
+    "ar": "المقبض",
+    "uk": "ручка",
+    "tr": "kulp",
+    "fa": "دسته",
+    "ru": "ручка",
+    "es": "asa",
+    "hi": "हैंडल"
+   }
+  },
+  {
+   "label": "Sockel",
+   "display": "der Sockel",
+   "article": "der",
+   "noun": "Sockel",
+   "en": "base",
+   "tr": {
+    "en": "base",
+    "ar": "القاعدة",
+    "uk": "підставка",
+    "tr": "taban",
+    "fa": "پایه",
+    "ru": "подставка",
+    "es": "base",
+    "hi": "आधार"
+   }
+  },
+  {
+   "label": "Deckel",
+   "display": "der Deckel",
+   "article": "der",
+   "noun": "Deckel",
+   "en": "lid",
+   "tr": {
+    "en": "lid",
+    "ar": "الغطاء",
+    "uk": "кришка",
+    "tr": "kapak",
+    "fa": "درپوش",
+    "ru": "крышка",
+    "es": "tapa",
+    "hi": "ढक्कन"
+   }
+  },
+  {
+   "label": "Ausguss",
+   "display": "der Ausguss",
+   "article": "der",
+   "noun": "Ausguss",
+   "en": "spout",
+   "tr": {
+    "en": "spout",
+    "ar": "الفوهة",
+    "uk": "носик",
+    "tr": "ağızlık",
+    "fa": "لوله",
+    "ru": "носик",
+    "es": "pico",
+    "hi": "टोंटी"
+   }
+  },
+  {
+   "label": "Ausgussöffnung",
+   "display": "die Ausgussöffnung",
+   "article": "die",
+   "noun": "Ausgussöffnung",
+   "en": "spout opening",
+   "tr": {
+    "en": "spout opening",
+    "ar": "فتحة الفوهة",
+    "uk": "отвір носика",
+    "tr": "ağızlık açıklığı",
+    "fa": "دهانه لوله",
+    "ru": "отверстие носика",
+    "es": "abertura del pico",
+    "hi": "टोंटी का मुख"
+   }
+  },
+  {
+   "label": "Ein-/Ausschalter",
+   "display": "der Ein-/Ausschalter",
+   "article": "der",
+   "noun": "Ein-/Ausschalter",
+   "en": "on/off switch",
+   "tr": {
+    "en": "on/off switch",
+    "ar": "مفتاح التشغيل/الإيقاف",
+    "uk": "вимикач",
+    "tr": "açma/kapama düğmesi",
+    "fa": "کلید روشن/خاموش",
+    "ru": "выключатель",
+    "es": "interruptor de encendido/apagado",
+    "hi": "चालू/बंद स्विच"
+   }
+  }
+ ]
+}

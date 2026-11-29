@@ -4,7 +4,7 @@ import 'server-only';
  * Event sink. ClickHouse implementation is wired in lib/server/clickhouse.ts;
  * until then (or if the flag/key is missing) events are dropped so the core loop never breaks.
  */
-export type EventName = 'f13_call' | 'round_start' | 'answer' | 'round_end' | 'snap' | 'gemini_call' | 'tts_call';
+export type EventName = 'f13_call' | 'round_start' | 'answer' | 'answer_tap' | 'round_end' | 'help_language' | 'snap' | 'gemini_call' | 'tts_call';
 
 type Sink = (name: EventName, props: Record<string, string | number | boolean | null>) => Promise<void>;
 let sink: Sink | null = null;
