@@ -46,3 +46,14 @@ Thumbs.db
 brag-output/work/
 brag-output/*.mp4
 
+
+# private notes (pitch, stage scripts, form answers): local only
+notes/
+brag-output/
+.claude/
+DECISIONS.md
+SUBMISSION.md
+PITCH.md
+DEMO.md
+VIDEO.md
+TODO.md
