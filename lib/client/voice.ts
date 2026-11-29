@@ -25,21 +25,57 @@ export async function listen(opts: { onPartial?: (t: string) => void; onAutoEnd?
   try {
     return await listenGradium(opts);
   } catch (e) {
+    // Permission denied: the browser fallback would be blocked too, so surface it.
+    if ((e as Error).name === 'NotAllowedError' || (e as Error).name === 'NotFoundError') throw e;
     console.warn('[voice] Gradium STT unavailable, using browser recognition', e);
     return listenBrowser(opts);
   }
 }
 
+/** Ask for the mic once, up front (e.g. on the first mic tap), so the permission prompt never races a token. */
+export async function micStream(): Promise<MediaStream> {
+  return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+}
+
 async function listenGradium(opts: { onPartial?: (t: string) => void; onAutoEnd?: () => void; language?: string }): Promise<Listener> {
-  const [tokRes, stream] = await Promise.all([fetch('/api/voice/token', { method: 'POST' }), navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } })]);
-  if (!tokRes.ok) {
+  // 1) Mic first: the permission prompt can take seconds, and Gradium tokens live only ~4 s.
+  const stream = await micStream();
+  let ws: WebSocket;
+  try {
+    // 2) Then a fresh single-use token, 3) used immediately.
+    const tokRes = await fetch('/api/voice/token', { method: 'POST' });
+    if (!tokRes.ok) throw new Error(`token ${tokRes.status}`);
+    const { token } = (await tokRes.json()) as { token: string };
+    const url = new URL('wss://api.gradium.ai/api/speech/asr');
+    url.searchParams.set('token', token);
+    ws = new WebSocket(url);
+    // 4) Only count as started once Gradium says "ready" (auth + setup accepted).
+    await new Promise<void>((resolve, reject) => {
+      const t = setTimeout(() => reject(new Error('stt ready timeout')), 4000);
+      ws.onopen = () => ws.send(JSON.stringify({ type: 'setup', model_name: 'default', input_format: 'pcm', json_config: { language: opts.language ?? 'de' } }));
+      ws.onmessage = (ev) => {
+        const m = JSON.parse(String(ev.data)) as { type: string; message?: string };
+        if (m.type === 'ready') {
+          clearTimeout(t);
+          resolve();
+        } else if (m.type === 'error') {
+          clearTimeout(t);
+          reject(new Error(`stt ${m.message ?? 'error'}`));
+        }
+      };
+      ws.onerror = () => {
+        clearTimeout(t);
+        reject(new Error('ws error'));
+      };
+      ws.onclose = () => {
+        clearTimeout(t);
+        reject(new Error('ws closed'));
+      };
+    });
+  } catch (e) {
     stream.getTracks().forEach((t) => t.stop());
-    throw new Error(`token ${tokRes.status}`);
+    throw e;
   }
-  const { token } = (await tokRes.json()) as { token: string };
-  const url = new URL('wss://api.gradium.ai/api/speech/asr');
-  url.searchParams.set('token', token);
-  const ws = new WebSocket(url);
   const ctx = new AudioContext({ sampleRate: 24000 });
   const source = ctx.createMediaStreamSource(stream);
   const proc = ctx.createScriptProcessor(2048, 1, 1);
@@ -50,19 +86,8 @@ async function listenGradium(opts: { onPartial?: (t: string) => void; onAutoEnd?
   let quietSteps = 0;
   let flushed: (() => void) | null = null;
   let closed = false;
-
-  await new Promise<void>((resolve, reject) => {
-    const t = setTimeout(() => reject(new Error('ws timeout')), 5000);
-    ws.onopen = () => {
-      clearTimeout(t);
-      ws.send(JSON.stringify({ type: 'setup', model_name: 'default', input_format: 'pcm', json_config: { language: opts.language ?? 'de' } }));
-      resolve();
-    };
-    ws.onerror = () => {
-      clearTimeout(t);
-      reject(new Error('ws error'));
-    };
-  });
+  ws.onclose = () => flushed?.();
+  ws.onerror = () => flushed?.();
 
   ws.onmessage = (ev) => {
     const m = JSON.parse(String(ev.data)) as { type: string; text?: string; vad?: { inactivity_prob: number }[] };

@@ -19,6 +19,7 @@ type Identified = { display: string; article: Article; noun: string; en: string;
 type Source = { svg: string; photo: string | null; object: string; word: string | null; slug: string; live: boolean };
 type Phase = 'home' | 'say' | 'snap' | 'guess' | 'learn' | 'winback' | 'done';
 type Target = { part: kit.Part; item: VocabItem; tries: number; done: boolean; ok: boolean };
+type MicState = 'idle' | 'starting' | 'listening' | 'busy';
 
 const HELP = [
   { code: 'en', label: 'EN' },
@@ -60,7 +61,7 @@ export default function Game() {
   const [targets, setTargets] = useState<Target[]>([]);
   const [ti, setTi] = useState(0);
   const [selTile, setSelTile] = useState<string | null>(null);
-  const [listening, setListening] = useState(false);
+  const [mic, setMic] = useState<MicState>('idle');
   const [heard, setHeard] = useState('');
   const [feedback, setFeedback] = useState<{ text: string; good: boolean } | null>(null);
   const [busy, setBusy] = useState(false);
@@ -84,6 +85,21 @@ export default function Game() {
   const fileRef = useRef<HTMLInputElement>(null);
   const roundIdx = useRef(-1);
   const roundStart = useRef(0);
+  const micRef = useRef<MicState>('idle');
+  const setMicState = (m: MicState) => {
+    micRef.current = m;
+    setMic(m);
+  };
+  const downAt = useRef(0);
+  const micTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Latest values for callbacks that outlive a render (VAD auto-end, timers).
+  const phaseRef = useRef<Phase>('home');
+  const srcRef = useRef<Source | null>(null);
+  const choicesRef = useRef<{ text: string; state: '' | 'wrong' | 'right' }[]>([]);
+  phaseRef.current = phase;
+  srcRef.current = src;
+  choicesRef.current = choices;
+  const flow = useRef(0); // bumps on every new action; late async results from older actions are dropped
   const tgtRef = useRef<Target[]>([]);
   const tiRef = useRef(0);
   const resolving = useRef(false);
@@ -161,7 +177,8 @@ export default function Game() {
     drawCtl.current = null;
     listener.current?.cancel();
     listener.current = null;
-    setListening(false);
+    if (micTimer.current) clearTimeout(micTimer.current);
+    setMicState('idle');
   };
 
   const resetRoundState = () => {
@@ -183,6 +200,7 @@ export default function Game() {
   const playRound = useCallback(
     async (idx?: number, opts: { skipGuess?: boolean } = {}) => {
       if (!rounds.length) return;
+      flow.current++;
       sfx.unlock();
       stopAll();
       resetRoundState();
@@ -213,9 +231,9 @@ export default function Game() {
     const b = kit.mount(boardEl.current, src.svg);
     board.current = b;
     if (src.photo) kit.attachPhoto(b, src.photo);
-    kit.hideLabels(b);
+    kit.hideLabels(b, b.parts, true);
     const slow = phase === 'guess';
-    const ctl = kit.drawOn(b, { total: slow ? 11000 : 4500, onStep: (k, n) => setDrawPct(Math.round(((k + 1) / n) * 100)) });
+    const ctl = kit.drawOn(b, { total: slow ? 14000 : 4500, fillAtEnd: slow, onStep: (k, n) => setDrawPct(Math.round(((k + 1) / n) * 100)) });
     drawCtl.current = ctl;
     void ctl.done.then(() => {
       setDrawPct(100);
@@ -373,7 +391,13 @@ export default function Game() {
     // Quiz what was just taught first (the narrated parts), then top up from the rest.
     const taught = narr ? ts.filter((t) => narr.labels.some((l) => norm(l) === norm(t.part.name))) : [];
     const chosen = [...shuffle(taught), ...shuffle(ts.filter((t) => !taught.includes(t)))].slice(0, MAX_TARGETS);
-    if (chosen.length === 0) return flash('This picture has no parts to win back. Try a real object!');
+    if (chosen.length === 0) {
+      // Nothing quizzable (e.g. a diagram): never a dead end, go straight to the results screen.
+      flash('This picture has no parts to win back. Try a real object next!');
+      tgtRef.current = [];
+      setTargets([]);
+      return void finishRound([]);
+    }
     b.parts.forEach((p, i) => sfx.drop(i % 8));
     setCaption({ kicker: 'Beat 3 · Win them back', main: 'Oops.', sub: 'The labels fell off.' });
     await kit.dropLabels(b);
@@ -438,6 +462,24 @@ export default function Game() {
     }
   };
 
+  /** Never stuck on a word: reveal it, no points, move on. */
+  const skipTarget = async () => {
+    const t = tgtRef.current[tiRef.current];
+    const b = board.current;
+    if (!t || !b || t.done || resolving.current) return;
+    resolving.current = true;
+    try {
+      setFeedback({ text: `It’s “${t.item.display}”.`, good: false });
+      event('answer_tap', { round: src?.slug ?? '', target: t.item.label, expected: t.item.display, noun_ok: false, article_ok: false, picked_article: 'skip', player });
+      await kit.restoreLabel(b, t.part, t.item.display);
+      t.done = true;
+      await sleep(700);
+      nextTarget();
+    } finally {
+      resolving.current = false;
+    }
+  };
+
   const nextTarget = () => {
     const ts = tgtRef.current;
     setTargets([...ts]);
@@ -457,7 +499,13 @@ export default function Game() {
       kit.showLabels(b);
     }
     const right = ts.filter((t) => t.ok).length;
-    setCaption({ kicker: 'Round complete', main: `${right} / ${ts.length} words won back`, sub: right === ts.length ? 'Perfekt! Every article right.' : 'The ones you missed come back next time.' });
+    if (ts.length === 0) setCaption({ kicker: 'Round complete', main: vocab?.object.display ?? src?.word ?? 'Fertig!', sub: 'Snap a real object to play the full game.' });
+    else
+      setCaption({
+        kicker: 'Round complete',
+        main: `${right} / ${ts.length} words won back`,
+        sub: right === ts.length ? (ts.every((t) => t.tries === 1) ? 'Perfekt! Every article right first time.' : 'All won back!') : 'The ones you missed come back next time.',
+      });
     event('round_end', { round: src?.slug ?? '', player, right, total: ts.length, ms: Date.now() - roundStart.current, score: scoreRef.current });
     // ClickHouse leaderboard (after a beat, so this round's async insert is visible).
     setTimeout(() => {
@@ -501,37 +549,57 @@ export default function Game() {
     void resolveTarget(nounOk, artOk, `${a} ${selTile}`);
   };
 
-  const micDown = async () => {
-    if (listening || busy) return;
+  /*
+   * Mic: tap-to-talk OR hold-to-talk.
+   *  - press while idle → start (asks permission the first time; that can take seconds)
+   *  - release after a long hold → stop; a quick tap (or releasing while it's still starting) keeps listening
+   *  - press again, ~1 s of silence (Gradium semantic VAD), or 12 s → stop and judge
+   */
+  const micPress = async () => {
+    downAt.current = Date.now();
+    if (micRef.current === 'listening') return void micFinish();
+    if (micRef.current !== 'idle' || busy) return;
     sfx.unlock();
     setHeard('');
     setFeedback(null);
+    setMicState('starting');
     try {
-      setListening(true);
-      listener.current = await listen({ onPartial: setHeard, onAutoEnd: () => void micUp(), language: phase === 'say' ? 'any' : 'de' });
-    } catch {
-      setListening(false);
-      flash('Microphone not available. Tap the words instead.');
+      const l = await listen({ onPartial: setHeard, onAutoEnd: () => void micFinish(), language: phaseRef.current === 'say' ? 'any' : 'de' });
+      if ((micRef.current as MicState) !== 'starting') return l.cancel(); // round changed meanwhile
+      listener.current = l;
+      setMicState('listening');
+      micTimer.current = setTimeout(() => void micFinish(), 12_000);
+      // Held through the start-up and already released? Stay in tap mode: keep listening.
+    } catch (e) {
+      setMicState('idle');
+      const name = (e as Error).name;
+      flash(name === 'NotAllowedError' ? 'Microphone is blocked. Allow it in the address bar, or tap the words instead.' : 'Microphone not available. Tap the words instead.');
     }
   };
-  const micUp = async () => {
+  const micRelease = () => {
+    if (micRef.current === 'listening' && Date.now() - downAt.current > 600) void micFinish();
+  };
+  const micFinish = async () => {
     const l = listener.current;
-    if (!l) return;
+    if (!l || micRef.current !== 'listening') return;
     listener.current = null;
-    setListening(false);
+    if (micTimer.current) clearTimeout(micTimer.current);
+    setMicState('busy');
     const text = (await l.stop()).trim();
     setHeard(text);
-    if (!text) return flash('I didn’t catch that. Hold the button while you speak.');
-    if (phase === 'guess') return judgeGuess(text);
-    if (phase === 'say') return void onSay(text);
+    setMicState('idle');
+    if (!text) return flash('I didn’t catch that. Tap the mic, then speak.');
+    const ph = phaseRef.current;
+    if (ph === 'guess') return judgeGuess(text);
+    if (ph === 'say') return void onSay(text);
     const t = tgtRef.current[tiRef.current];
-    if (!t) return;
+    if (!t || t.done) return;
     setBusy(true);
     const r = await postJson<{ nounCorrect: boolean; articleCorrect: boolean; feedback: string }>('/api/judge', {
       heard: text,
       target: { label: t.item.label, display: t.item.display },
-      candidates: targets.map((x) => ({ label: x.item.label, display: x.item.display })),
-      round: src?.slug ?? '',
+      candidates: tgtRef.current.map((x) => ({ label: x.item.label, display: x.item.display })),
+      round: srcRef.current?.slug ?? '',
       player,
     });
     setBusy(false);
@@ -540,7 +608,7 @@ export default function Game() {
   };
   const judgeGuess = (text: string) => {
     const h = norm(text);
-    const hit = choices.find((c) => {
+    const hit = choicesRef.current.find((c) => {
       const noun = norm(c.text.replace(/^(der|die|das)\s+/i, ''));
       return h.includes(noun) || noun.includes(h);
     });
@@ -554,6 +622,7 @@ export default function Game() {
   /* ---------- snap your own ---------- */
   const onFile = async (f: File | undefined) => {
     if (!f) return;
+    const my = ++flow.current;
     sfx.unlock();
     stopAll();
     resetRoundState();
@@ -574,6 +643,7 @@ export default function Game() {
     event('round_start', { round: 'snap', mode: 'snap', player });
 
     const idP = postJson<Identified>('/api/identify', { image: photo }).then((r) => {
+      if (flow.current !== my) return null;
       if (r.ok && r.data.display) {
         setSnap((s) => ({ ...s, id: r.data }));
         setCaption({ kicker: 'While it draws…', main: r.data.tease || `Ist das ${r.data.display}?`, sub: `Quick: der, die or das ${r.data.noun}?` });
@@ -588,6 +658,7 @@ export default function Game() {
       priority: true,
     });
     const [id, d] = await Promise.all([idP, drawP]);
+    if (flow.current !== my) return; // user moved on while it drew
     if (!d.ok || !d.data.svg) {
       // F13 down or slow: if Gemini recognised something we've drawn before, play that instead of a dead end.
       const k = id ? matchRound(rounds, id) : -1;
@@ -614,9 +685,11 @@ export default function Game() {
   const onSay = async (spoken: string) => {
     const text = spoken.trim();
     if (!text) return;
+    const my = ++flow.current;
     setBusy(true);
     const s = await postJson<{ ok: boolean; request: string; labels: boolean; kind: string; say: string; display: string; article: Article; noun: string }>('/api/shape', { speech: text });
     setBusy(false);
+    if (flow.current !== my) return;
     if (!s.ok || !s.data.ok) {
       sfx.wrong();
       return flash('I couldn’t find something to draw in that. Try “Zeichne einen Toaster”.');
@@ -634,6 +707,7 @@ export default function Game() {
     roundStart.current = Date.now();
     event('round_start', { round: 'say', mode: 'say', player });
     const d = await postJson<{ svg?: string; error?: string }>('/api/draw', { text: s.data.request, labels: true, language: 'de', priority: true });
+    if (flow.current !== my) return;
     if (!d.ok || !d.data.svg) {
       const k = matchRound(rounds, id);
       if (k >= 0 && d.data.error !== 'unsupported_request') {
@@ -668,6 +742,7 @@ export default function Game() {
   }, [phase]);
 
   const goHome = () => {
+    flow.current++;
     stopAll();
     board.current = null;
     setPhase('home');
@@ -773,7 +848,15 @@ export default function Game() {
                   <p className="g-sub mono">
                     Drawing · {elapsed}s {elapsed > 20 ? '· detailed drawings take up to a minute' : ''}
                   </p>
-                ) : (
+                ) : null}
+                {!snap.err && elapsed > 30 && (
+                  <div className="g-row">
+                    <button className="btn" onClick={() => void playRound()}>
+                      Play a ready round meanwhile
+                    </button>
+                  </div>
+                )}
+                {snap.err && (
                   <div className="g-row">
                     <button className="btn btn-primary" onClick={() => void playRound()}>
                       Play a ready round
@@ -788,7 +871,7 @@ export default function Game() {
 
             {phase === 'say' && (
               <>
-                <MicRow listening={listening} heard={busy ? 'Gemini is working out what to draw…' : heard} onDown={micDown} onUp={micUp} label="hold & say it" />
+                <MicRow mic={mic} heard={busy ? 'Gemini is working out what to draw…' : heard} onDown={micPress} onUp={micRelease} />
                 <form
                   className="g-row"
                   onSubmit={(e) => {
@@ -817,7 +900,7 @@ export default function Game() {
                     </button>
                   ))}
                 </div>
-                <MicRow listening={listening} heard={heard} onDown={micDown} onUp={micUp} label="or say it" />
+                <MicRow mic={mic} heard={heard} onDown={micPress} onUp={micRelease} />
               </>
             )}
 
@@ -914,8 +997,13 @@ export default function Game() {
                     ))}
                   </div>
                 )}
-                <MicRow listening={listening} heard={busy ? 'Checking…' : heard} onDown={micDown} onUp={micUp} label="hold & say it" />
+                <MicRow mic={mic} heard={busy ? 'Checking…' : heard} onDown={micPress} onUp={micRelease} />
                 {feedback && <div className={`feedback ${feedback.good ? 'good' : 'bad'}`}>{feedback.text}</div>}
+                <div>
+                  <button className="btn btn-ghost" style={{ padding: '6px 0', fontSize: 14 }} onClick={() => void skipTarget()}>
+                    Skip this one · show me →
+                  </button>
+                </div>
               </>
             )}
 
@@ -987,14 +1075,15 @@ export default function Game() {
     document.body.appendChild(el);
     const dx = to.left + to.width / 2 - (from.left + from.width / 2);
     const dy = to.top + to.height / 2 - (from.top + from.height / 2);
-    await el.animate(
+    const fly = el.animate(
       [
         { transform: 'translate(0,0) scale(1)' },
         { transform: `translate(${dx * 0.5}px, ${dy * 0.5 - 60}px) scale(1.15)`, offset: 0.5 },
         { transform: `translate(${dx}px, ${dy}px) scale(.6)`, opacity: 0.2 },
       ],
       { duration: 650, easing: 'cubic-bezier(.3,.7,.3,1)' },
-    ).finished;
+    );
+    await Promise.race([fly.finished.catch(() => {}), sleep(1200)]);
     el.remove();
     sfx.pop();
   }
@@ -1034,38 +1123,110 @@ function articleNode(display: string, article: Article | string) {
   return display;
 }
 
-function MicRow({ listening, heard, onDown, onUp, label }: { listening: boolean; heard: string; onDown: () => void; onUp: () => void; label: string }) {
+const MIC_LABEL: Record<MicState, string> = { idle: 'tap to speak', starting: 'starting…', listening: 'tap when done', busy: 'checking…' };
+const MIC_HINT: Record<MicState, string> = {
+  idle: 'Tap the mic and say it (or hold it while you speak).',
+  starting: 'Starting the microphone… allow it if your browser asks.',
+  listening: 'Listening… say it now. It stops when you pause.',
+  busy: '',
+};
+
+function MicRow({ mic, heard, onDown, onUp }: { mic: MicState; heard: string; onDown: () => void; onUp: () => void }) {
   return (
-    <div className="g-row" style={{ gap: 16 }}>
+    <div className="g-row" style={{ gap: 16, flexWrap: 'nowrap' }}>
       <button
-        className={`mic ${listening ? 'on' : ''}`}
-        aria-pressed={listening}
-        aria-label="Hold to speak"
+        type="button"
+        className={`mic ${mic === 'listening' ? 'on' : ''} ${mic === 'starting' ? 'starting' : ''}`}
+        aria-pressed={mic === 'listening'}
+        aria-label={mic === 'listening' ? 'Stop listening' : 'Speak your answer'}
+        disabled={mic === 'busy'}
         onPointerDown={(e) => {
           e.preventDefault();
           onDown();
         }}
         onPointerUp={onUp}
-        onPointerLeave={() => listening && onUp()}
-        onKeyDown={(e) => (e.key === ' ' || e.key === 'Enter') && !e.repeat && onDown()}
-        onKeyUp={(e) => (e.key === ' ' || e.key === 'Enter') && onUp()}
+        onContextMenu={(e) => e.preventDefault()}
+        onKeyDown={(e) => {
+          if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) {
+            e.preventDefault();
+            onDown();
+          }
+        }}
       >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
           <rect x="9" y="3" width="6" height="12" rx="3" />
           <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
         </svg>
-        {listening ? 'listening' : label}
+        {MIC_LABEL[mic]}
       </button>
       <div className="heard" aria-live="polite">
-        {heard ? `“${heard}”` : ''}
+        {heard ? `“${heard}”` : <span className="mic-hint">{MIC_HINT[mic]}</span>}
       </div>
     </div>
   );
 }
 
-function Home({ rounds, onSnap, onPlay, onSay }: { rounds: Round[]; onSnap: () => void; onPlay: (i?: number) => void; onSay: () => void }) {
+/**
+ * Live hero: a real F13 drawing draws itself, gets its articles, names a few parts, then drops its labels. Looping.
+ * The 10-second "what is this?" answer for a first-time visitor.
+ */
+function Hero() {
+  const el = useRef<HTMLDivElement>(null);
+  const [cap, setCap] = useState('');
+  useEffect(() => {
+    let alive = true;
+    const slugs = ['espresso-machine', 'headphones', 'bicycle', 'kettle'];
+    (async () => {
+      for (let k = 0; alive; k++) {
+        const slug = slugs[k % slugs.length]!;
+        const [svg, vocab] = await Promise.all([
+          fetch(`/rounds/${slug}.svg`).then((r) => r.text()),
+          fetch(`/rounds/${slug}.vocab.json`).then((r) => (r.ok ? (r.json() as Promise<Vocab>) : null)).catch(() => null),
+        ]);
+        if (!alive || !el.current) return;
+        const b = kit.mount(el.current, svg);
+        kit.hideLabels(b, b.parts, true);
+        setCap('');
+        await kit.drawOn(b, { total: 3200 }).done;
+        if (!alive) return;
+        const itemOf = (p: kit.Part, i: number) => vocab?.items.find((x) => norm(x.label) === norm(p.name)) ?? vocab?.items[i];
+        b.parts.forEach((p, i) => {
+          const it = itemOf(p, i);
+          if (it?.article) kit.setLabelText(p, it.display);
+        });
+        kit.showLabels(b, b.parts, 25);
+        setCap(vocab?.object.display ?? '');
+        await sleep(1200);
+        for (const p of shuffle(b.parts.filter((x) => x.components.length)).slice(0, 3)) {
+          if (!alive) return;
+          kit.highlight(b, p);
+          setCap(itemOf(p, b.parts.indexOf(p))?.display ?? p.name);
+          await sleep(1300);
+        }
+        if (!alive) return;
+        kit.highlight(b, null);
+        setCap('… and then the labels fall off.');
+        await kit.dropLabels(b);
+        await sleep(1600);
+      }
+    })().catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+  return (
+    <div className="hero" aria-hidden>
+      <div ref={el} className="sk-board hero-board" />
+      {cap && <div className="hero-cap">{cap}</div>}
+    </div>
+  );
+}
+
+function Home({ rounds, onSnap, onPlay, onSay }:{ rounds: Round[]; onSnap: () => void; onPlay: (i?: number) => void; onSay: () => void }) {
   return (
     <main className="home">
+      <div className="home-top">
+      <div className="home-copy">
       <div>
         <p className="g-kicker">For everyone who can point at it but can’t name it</p>
         <h1>
@@ -1088,6 +1249,9 @@ function Home({ rounds, onSnap, onPlay, onSay }: { rounds: Round[]; onSnap: () =
           🎙 Say what to draw
         </button>
       </div>
+      </div>
+      <Hero />
+      </div>
       <div className="how">
         <div>
           <b>1 · Guess</b>It draws itself line by line. Name it early for more points.
@@ -1108,8 +1272,11 @@ function Home({ rounds, onSnap, onPlay, onSay }: { rounds: Round[]; onSnap: () =
             <button key={r.slug} onClick={() => onPlay(i)}>
               {/* Seeded F13 SVGs rendered as <img>: scripts can't run in image context. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={r.svg} alt="" loading="lazy" style={{ filter: 'blur(9px) grayscale(1)', opacity: 0.7 }} />
-              <span>Runde {i + 1} · ?</span>
+              <img src={r.svg} alt="" loading="lazy" className="mystery" />
+              <i className="q" aria-hidden>
+                ?
+              </i>
+              <span>Runde {i + 1}</span>
             </button>
           ))}
         </div>

@@ -33,3 +33,16 @@ Newest last. Each entry: time (CET), decision, why.
 - **08:15 Snap fallback:** if F13 fails, the game plays the closest curated round that Gemini recognised, rather than showing an error.
 - **08:18 F13 behaviour:** "hello, how are you today?" returned a drawing (200), not a 422. Our 422 path stays for when F13 does refuse.
 - **08:20 Build:** filesystem tracing scoped to seeded JSON/SVG; Node-only instrumentation split out. The build is clean with zero warnings.
+- **08:45 Mic bug, found in production logs and fixed:**
+  - Gradium STT tokens expire about 4 s after minting. We used to mint them in parallel with the browser's mic permission prompt, so on first use the token died while the prompt was open.
+  - Now the order is: mic first, then the token, then the socket, and we wait for Gradium's `ready` before counting it as started.
+  - The mic button is now tap-or-hold, and releasing during start-up no longer strands it. There's a 12 s safety stop, plus the browser speech-recognition fallback.
+  - Verified end to end with a Gradium-spoken clip fed through a fake `getUserMedia`: "die Seitenwand" → Richtig, and "der Abtropfgitter" → wrong article.
+- **08:50 No dead ends:**
+  - every animation wait has a timeout, so the flow continues even if frames stop
+  - a Skip button on every word
+  - a round with nothing to quiz goes straight to the results screen
+  - "Play a ready round meanwhile" appears after a 30 s live draw
+  - a flow token drops late async results from abandoned actions
+- **08:50 Guess beat:** outlines only, fills flood in at the end (harder to guess, more F13-like). Labels now hide instantly on mount, so there's no spoiler flash.
+- **08:50 Home:** a live hero (a real F13 drawing draws itself, names parts, drops labels, on a loop) and readable mystery cards. The heading is sized for the two-column layout.

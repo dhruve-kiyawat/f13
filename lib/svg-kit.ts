@@ -223,6 +223,12 @@ export function partEls(p: Part): SVGElement[] {
 
 /* ------------------------------------------------------------------ animation */
 
+/**
+ * Wait for animations, but never forever: if frames stop (background tab, hidden view, browser quirk)
+ * the game flow still continues on a timer. Callers then cancel/settle the final state themselves.
+ */
+const settle = (ps: Promise<unknown>[], ms: number) => Promise.race([Promise.allSettled(ps), new Promise((r) => setTimeout(r, ms))]);
+
 const reduceMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export type DrawController = { done: Promise<void>; finishNow(): void; cancel(): void; progress(): number };
@@ -231,7 +237,7 @@ export type DrawController = { done: Promise<void>; finishNow(): void; cancel():
  * Draw-on: each component's outline is traced as a hairline, then its fill fades in.
  * `total` ms across all components (painter's order). Labels stay hidden; call showLabels after.
  */
-export function drawOn(board: Board, opts: { total?: number; onStep?: (i: number, n: number) => void } = {}): DrawController {
+export function drawOn(board: Board, opts: { total?: number; onStep?: (i: number, n: number) => void; fillAtEnd?: boolean } = {}): DrawController {
   const items = board.kind === 'drawing' ? board.components.map((c) => c.geoms) : [genericShapes(board)];
   const n = items.length;
   const total = reduceMotion() ? 300 : (opts.total ?? Math.min(9000, 900 + n * 160));
@@ -259,10 +265,9 @@ export function drawOn(board: Board, opts: { total?: number; onStep?: (i: number
       s.fillOpacity = '0';
       const delay = i * per;
       const trace = Math.max(per * 2.5, 450);
-      anims.push(
-        g.animate([{ strokeDashoffset: `${len}` }, { strokeDashoffset: '0' }], { duration: trace, delay, easing: 'cubic-bezier(.6,.1,.3,1)', fill: 'forwards' }),
-        g.animate([{ fillOpacity: 0 }, { fillOpacity: 1 }], { duration: 500, delay: delay + trace * 0.75, easing: 'ease-out', fill: 'forwards' }),
-      );
+      anims.push(g.animate([{ strokeDashoffset: `${len}` }, { strokeDashoffset: '0' }], { duration: trace, delay, easing: 'cubic-bezier(.6,.1,.3,1)', fill: 'forwards' }));
+      // Default: each part fills right after its outline. fillAtEnd: a pure line drawing first (harder to guess).
+      if (!opts.fillAtEnd) anims.push(g.animate([{ fillOpacity: 0 }, { fillOpacity: 1 }], { duration: 500, delay: delay + trace * 0.75, easing: 'ease-out', fill: 'forwards' }));
     });
   });
 
@@ -293,7 +298,13 @@ export function drawOn(board: Board, opts: { total?: number; onStep?: (i: number
       if (finished < anims.length) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
-    await Promise.all(anims.map((a) => a.finished.then(() => finished++).catch(() => finished++)));
+    await settle(anims.map((a) => a.finished.then(() => finished++).catch(() => finished++)), total + 3000);
+    if (opts.fillAtEnd && !cancelled) {
+      // The whole drawing floods with its fills at once, and the hairlines fade out.
+      const flood = items.flat().map((g) => g.animate([{ fillOpacity: 0, strokeOpacity: 1 }, { fillOpacity: 1, strokeOpacity: 0 }], { duration: 650, easing: 'ease-out', fill: 'forwards' }));
+      await settle(flood.map((a) => a.finished), 1500);
+      flood.forEach((a) => a.cancel());
+    }
     cleanup();
   })();
 
@@ -319,9 +330,15 @@ function genericShapes(board: Board): SVGGeometryElement[] {
 
 /* ------------------------------------------------------------------ labels */
 
-export function hideLabels(board: Board, which: Part[] = board.parts) {
+/** instant: skip the fade (use right after mount, so labels never flash and spoil a guess). */
+export function hideLabels(board: Board, which: Part[] = board.parts, instant = false) {
+  if (instant) board.svg.classList.add('sk-instant');
   for (const p of which) partEls(p).forEach((e) => e.classList.add('sk-hidden'));
   if (which === board.parts) board.chrome.forEach((e) => e.classList.add('sk-hidden'));
+  if (instant) {
+    void board.svg.getBoundingClientRect(); // commit the hidden state before transitions come back
+    requestAnimationFrame(() => board.svg.classList.remove('sk-instant'));
+  }
 }
 export function showLabels(board: Board, which: Part[] = board.parts, stagger = 60) {
   which.forEach((p, i) => {
@@ -356,7 +373,7 @@ export async function dropLabels(board: Board, which: Part[] = board.parts): Pro
     });
     [...p.leaders, ...p.dots].forEach((e) => anims.push(e.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, delay: i * 70 }).finished));
   });
-  await Promise.allSettled(anims);
+  await settle(anims, 1200 + which.length * 70 + 1500);
   hideLabels(board, which);
 }
 
@@ -374,7 +391,7 @@ export async function restoreLabel(board: Board, part: Part, text?: string): Pro
   part.textEls.forEach((t) =>
     anims.push(t.animate([{ transform: 'scale(.6)', opacity: 0 }, { transform: 'scale(1.12)', opacity: 1, offset: 0.7 }, { transform: 'scale(1)', opacity: 1 }], { duration: 420, easing: 'ease-out' }).finished),
   );
-  await Promise.allSettled(anims);
+  await settle(anims, 1500);
 }
 
 /** Swap a label's words in place (e.g. to the learner's own language), keeping position; RTL aware. */
