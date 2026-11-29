@@ -5,6 +5,7 @@ import * as kit from '@/lib/svg-kit';
 import { listen, playNarration, playSegment, type Listener, type NarrationHandle, type Segment } from '@/lib/client/voice';
 import { sfx } from '@/lib/client/sfx';
 import { prepareImage } from '@/lib/client/image';
+import { fetchAsset } from '@/lib/client/assets';
 import './game.css';
 
 /* ------------------------------------------------------------------ types */
@@ -158,11 +159,11 @@ export default function Game() {
     if (!p) {
       p = (async () => {
         const [svg, vocab, narr] = await Promise.all([
-          fetch(r.svg).then((x) => x.text()),
-          fetch(`/rounds/${r.slug}.vocab.json`).then((x) => (x.ok ? (x.json() as Promise<Vocab>) : null)).catch(() => null),
-          fetch(`/rounds/${r.slug}.narration.json`).then((x) => (x.ok ? (x.json() as Promise<Narr>) : null)).catch(() => null),
+          fetchAsset(r.svg).then((x) => x.text()),
+          fetchAsset(`/rounds/${r.slug}.vocab.json`).then((x) => (x.ok ? (x.json() as Promise<Vocab>) : null)).catch(() => null),
+          fetchAsset(`/rounds/${r.slug}.narration.json`).then((x) => (x.ok ? (x.json() as Promise<Narr>) : null)).catch(() => null),
         ]);
-        if (narr?.audio) void fetch(narr.audio); // warm audio cache
+        if (narr?.audio) void fetchAsset(narr.audio).catch(() => {}); // warm audio cache
         return { svg, vocab, narr };
       })();
       prefetched.current.set(r.slug, p);
@@ -204,8 +205,24 @@ export default function Game() {
       sfx.unlock();
       stopAll();
       resetRoundState();
-      const i = idx ?? (roundIdx.current + 1) % rounds.length;
+      // Continue where this browser left off; a first visit starts at a random round (not always the backpack).
+      if (roundIdx.current < 0) {
+        let last = Math.floor(Math.random() * rounds.length) - 1;
+        try {
+          const s = Number(localStorage.getItem('sw-last-round'));
+          if (localStorage.getItem('sw-last-round') !== null && Number.isInteger(s)) last = s;
+        } catch {
+          /* private mode */
+        }
+        roundIdx.current = last;
+      }
+      const i = idx ?? (roundIdx.current + 1 + rounds.length) % rounds.length;
       roundIdx.current = i;
+      try {
+        localStorage.setItem('sw-last-round', String(i));
+      } catch {
+        /* private mode */
+      }
       const r = rounds[i]!;
       const assets = await loadRoundAssets(r);
       setSrc({ svg: assets.svg, photo: r.photo, object: r.text, word: r.word, slug: r.slug, live: false });
@@ -1187,8 +1204,8 @@ function Hero() {
       for (let k = 0; alive; k++) {
         const slug = slugs[k % slugs.length]!;
         const [svg, vocab] = await Promise.all([
-          fetch(`/rounds/${slug}.svg`).then((r) => r.text()),
-          fetch(`/rounds/${slug}.vocab.json`).then((r) => (r.ok ? (r.json() as Promise<Vocab>) : null)).catch(() => null),
+          fetchAsset(`/rounds/${slug}.svg`).then((r) => r.text()),
+          fetchAsset(`/rounds/${slug}.vocab.json`).then((r) => (r.ok ? (r.json() as Promise<Vocab>) : null)).catch(() => null),
         ]);
         if (!alive || !el.current) return;
         const b = kit.mount(el.current, svg);

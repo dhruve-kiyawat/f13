@@ -1,6 +1,5 @@
 {
   "slug": "votes",
-  "requestHash": "fbb971f5e4ebddca5f6085d3baf64c53",
   "request": {
     "text": "bar chart of votes: Yes 412, No 288, Abstain 37",
     "labels": false,

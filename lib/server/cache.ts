@@ -59,8 +59,9 @@ function seedIndex(): Promise<Map<string, string>> {
           .filter((f) => f.endsWith('.json'))
           .map(async (f) => {
             try {
-              const meta = JSON.parse(await readFile(path.join(dir, f), 'utf8')) as { requestHash?: string };
-              if (meta.requestHash) idx.set(meta.requestHash, path.join(dir, f.replace(/\.json$/, '')));
+              // The cache key is recomputed from the stored request (no hash stored in the repo: scanners read hex as secrets).
+              const meta = JSON.parse(await readFile(path.join(dir, f), 'utf8')) as { request?: CacheKeyInput };
+              if (meta.request) idx.set(cacheKey(meta.request), path.join(dir, f.replace(/\.json$/, '')));
             } catch {
               /* ignore broken meta */
             }

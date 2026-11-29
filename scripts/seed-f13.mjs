@@ -88,7 +88,7 @@ await Promise.all(list.map(async (e) => {
   const b64 = r.json.generated_image?.image?.b64_json;
   if (b64) { await writeFile(path.join(dir, `${e.slug}.png`), Buffer.from(b64, 'base64')); hasPhoto = true; }
   const textCount = (svg.match(/<text\b/g) || []).length;
-  const meta = { slug: e.slug, requestHash: cacheKey(e), request: { text: e.text, labels: !!e.labels, language: e.language || 'en', photo: !!e.photo }, kind: e.kind || 'drawing', word: e.word, hasPhoto, latencyMs: r.ms, bytes: svg.length, textCount, createdAt: new Date().toISOString() };
+  const meta = { slug: e.slug, request: { text: e.text, labels: !!e.labels, language: e.language || 'en', photo: !!e.photo }, kind: e.kind || 'drawing', word: e.word, hasPhoto, latencyMs: r.ms, bytes: svg.length, textCount, createdAt: new Date().toISOString() };
   await writeFile(metaPath, JSON.stringify(meta, null, 2));
   console.log(`ok   ${e.slug} ${r.ms}ms ${Math.round(svg.length / 1024)}KB texts=${textCount} photo=${hasPhoto}`);
   results.push({ slug: e.slug, ok: true, ms: r.ms });

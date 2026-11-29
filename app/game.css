@@ -158,3 +158,13 @@
 .strip img.mystery { filter: blur(4px) grayscale(1) contrast(1.2); opacity: 1; }
 .strip .q { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border-radius: 50%; background: var(--yellow); border: var(--hair); display: grid; place-items: center; font-style: normal; font-weight: 700; }
 @media (min-width: 960px) { .home-top h1 { font-size: clamp(56px, 6vw, 96px); } }
+
+/* Layout fixes: grids pack to the top instead of stretching to the viewport height */
+.home { align-content: start; }
+.tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--ink); border: var(--hair); }
+.tile-stat { background: var(--paper); border-right: 0; }
+@media (max-width: 640px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.drawn-caption { margin: 14px 0 4px; font-size: 14px; color: var(--ink-2); }
+.drawn-caption b { color: var(--ink); }
+.login-card { display: grid; gap: 12px; }
+.login-card input.g-choice { font-size: 18px; }

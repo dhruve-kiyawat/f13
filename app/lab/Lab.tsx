@@ -6,6 +6,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import * as kit from '@/lib/svg-kit';
+import { fetchAsset } from '@/lib/client/assets';
 
 type Item = { slug: string; kind: string; word: string | null; text: string; language: string; svg: string; photo: string | null; latencyMs: number };
 type Stats = { comps: number; parts: number; bound: number; withAnchor: number; names: string[]; error?: string };
@@ -49,7 +50,7 @@ function Card({ item, onStats }: { item: Item; onStats: (slug: string, s: Stats)
 
   useEffect(() => {
     let alive = true;
-    fetch(item.svg)
+    fetchAsset(item.svg)
       .then((r) => r.text())
       .then((raw) => {
         if (!alive || !ref.current) return;

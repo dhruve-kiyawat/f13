@@ -33,4 +33,3 @@ Newcomers in Germany can point at things but can't name them, and never know if 
 
   F13 can then draw that chart from the live numbers.
 - **Vonage (Lock It Down with 2FA):** the teacher view needs a password, then a Vonage Verify v2 code (SMS with automatic voice-call fallback; no rented number). It has a server-side-only check, an attempt limit, a resend cooldown, expiry, generic errors, and fails closed in production.
-- **Tavily:** grounds the facts. Each object gets a cited "Wusstest du?" summarised strictly from Tavily results, with the source link shown.

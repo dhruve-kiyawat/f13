@@ -1,6 +1,5 @@
 {
   "slug": "mau",
-  "requestHash": "00943dd8c7403b4d5e04f80a266a126e",
   "request": {
     "text": "line chart of monthly active users: Jan 1200, Feb 1850, Mar 2400, Apr 3900, May 5200, Jun 7100",
     "labels": false,

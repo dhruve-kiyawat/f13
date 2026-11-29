@@ -92,7 +92,7 @@ This is the heart of the project. It treats each F13 SVG as a live, structured o
 | **Gemini** (live core path) | `lib/server/gemini.ts`, `app/api/{identify,vocab,judge,shape}` | Photo naming during the draw; articles on every label; lenient judging |
 | **ClickHouse** | `lib/server/clickhouse.ts`, `lib/server/insights.ts`, `app/api/{event,leaderboard,insights}`, `app/host/Dashboard.tsx` | Live leaderboard; teacher insights refreshing every 5 s |
 | **Vonage** (2FA) | `lib/server/vonage.ts`, `lib/server/session.ts`, `app/api/auth/*`, `app/host/HostLogin.tsx` | Password → SMS code (→ voice call fallback) → teacher view |
-| **Tavily** | `lib/server/tavily.ts`, `app/api/facts` | Cited "Wusstest du?" card during Learn |
+| ~~Tavily~~ (not submitted: no API key at the event) | `lib/server/tavily.ts`, `app/api/facts`, off via `FEATURE_TAVILY` | When a key is present: a cited "Wusstest du?" card during Learn |
 
 Every side integration sits behind a `FEATURE_*` flag **and** needs its key (`lib/server/env.ts`), so a missing key or an outage never breaks the core loop.
 

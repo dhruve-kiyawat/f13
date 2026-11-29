@@ -1,6 +1,5 @@
 {
   "slug": "ubahn",
-  "requestHash": "02a0a10f9e36e4e0a896694be9986abc",
   "request": {
     "text": "a yellow Berlin U-Bahn train",
     "labels": true,

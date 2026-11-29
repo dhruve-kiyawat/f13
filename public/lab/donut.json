@@ -1,6 +1,5 @@
 {
   "slug": "donut",
-  "requestHash": "7e3c06f07ae52492a1f939daac88a3b6",
   "request": {
     "text": "donut chart of browser share: Chrome 64%, Safari 19%, Firefox 6%, other 11%",
     "labels": false,

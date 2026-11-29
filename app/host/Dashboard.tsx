@@ -52,8 +52,12 @@ export default function Dashboard({ clickhouse }: { clickhouse: boolean }) {
     const r = await fetch('/api/draw', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) });
     const j = (await r.json()) as { svg?: string };
     if (!r.ok || !j.svg || !chartRef.current) return setChart('error');
-    const b = kit.mount(chartRef.current, j.svg);
     setChart('done');
+    // Wait one frame so the container is visible (getBBox needs layout), then draw it on and bring it into view.
+    await new Promise((r) => requestAnimationFrame(() => r(null)));
+    if (!chartRef.current) return;
+    const b = kit.mount(chartRef.current, j.svg);
+    chartRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
     void kit.drawOn(b, { total: 2500 }).done;
   };
 
@@ -122,11 +126,19 @@ export default function Dashboard({ clickhouse }: { clickhouse: boolean }) {
           )}
           <div className="g-row" style={{ marginTop: 12 }}>
             <button className="btn btn-yellow" onClick={drawWithEspresso} disabled={chart === 'drawing' || !(d.missed ?? []).length}>
-              {chart === 'drawing' ? 'Espresso is drawing…' : 'Draw this chart with Espresso'}
+              {chart === 'drawing' ? 'F13 is drawing it… (~15 s)' : 'Let F13 draw this chart'}
             </button>
           </div>
-          <div ref={chartRef} className="sk-board" style={{ marginTop: 12, display: chart === 'idle' ? 'none' : 'block', aspectRatio: '1.6' }} />
-          {chart === 'error' && <p className="feedback bad">Espresso couldn’t draw it right now.</p>}
+          <p className="g-sub" style={{ fontSize: 13, marginTop: 6 }}>
+            Sends these live numbers to F13’s Espresso model, which draws a printable vector chart for your class.
+          </p>
+          {chart === 'done' && (
+            <p className="drawn-caption">
+              <b>Drawn just now by F13 Espresso</b> from the ClickHouse numbers above.
+            </p>
+          )}
+          <div ref={chartRef} className="sk-board" style={{ marginTop: 4, display: chart === 'done' ? 'block' : 'none', aspectRatio: '1.6', border: 'var(--hair)', background: 'var(--paper)' }} />
+          {chart === 'error' && <p className="feedback bad">F13 couldn’t draw it right now. Try again in a moment.</p>}
         </div>
 
         <div className="card">
