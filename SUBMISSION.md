@@ -1,6 +1,6 @@
 # Strichwort: submission
 
-- **Live:** _deployed URL goes here at the freeze_
+- **Live:** https://strichwort.vercel.app
 - **Code:** https://github.com/dhruve-kiyawat/f13
 
 ## Pitch (100 words)

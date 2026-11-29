@@ -7,6 +7,7 @@
 | **2 h-before-freeze check-in** | 10:30 CET |
 | **F13 key expiry** | unknown: set `F13_KEY_CREATED_AT` in `.env` (key verified OK at 07:30 via GET /models) |
 | **Demo slot** | unknown |
+| **Live** | https://strichwort.vercel.app (deploy: `npx vercel deploy --prod --yes`; new keys: `node scripts/push-env.mjs KEY ...` then redeploy) |
 
 ## Status (08:20)
 - [x] Phase 0: Strichwort / Snap & Say
@@ -26,7 +27,7 @@
 - [ ] Vonage: EUR account + coupon → `VONAGE_API_KEY` + `VONAGE_API_SECRET`; choose `HOST_PASSWORD`
 - [ ] Tavily: `TAVILY_API_KEY`
 - [ ] Aikido: connect repo, tell me the workspace name
-- [ ] Vercel: `npx vercel login`
+- [x] Vercel: logged in, deployed, smoke test 20/20 in production
 - [ ] `F13_KEY_CREATED_AT`
 
 ## Next (me)
