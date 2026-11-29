@@ -107,7 +107,6 @@ export default function Game() {
   const prefetched = useRef(new Map<string, Promise<{ svg: string; vocab: Vocab | null; narr: Narr | null }>>());
 
   const scoreRef = useRef(0);
-  const [fact, setFact] = useState<{ de: string; en: string; source: { title: string; url: string } | null } | null>(null);
   const [leaders, setLeaders] = useState<{ player: string; best: number; words: number }[] | null>(null);
   const [demo, setDemo] = useState(false);
   const addScore = useCallback((n: number) => {
@@ -193,7 +192,6 @@ export default function Game() {
     setFeedback(null);
     setChoices([]);
     setDrawPct(0);
-    setFact(null);
     setLeaders(null);
   };
 
@@ -332,10 +330,6 @@ export default function Game() {
     setNarrDone(false);
     const v = await ensureVocab(b, src.object);
     const objectWord = v?.object.display ?? src.word ?? src.object;
-    // Tavily-grounded "Wusstest du?" (cited), fetched in the background; absent if the flag/key is off.
-    void postJson<{ enabled?: boolean; de?: string; en?: string; source?: { title: string; url: string } | null }>('/api/facts', { object: (v?.object.en || src.object).slice(0, 80) }).then((r) => {
-      if (r.ok && r.data.enabled && r.data.de && board.current === b) setFact({ de: r.data.de, en: r.data.en ?? '', source: r.data.source ?? null });
-    });
     setCaption({ kicker: 'Beat 2 · Learn', main: objectWord, sub: v?.object.en });
     if (v) {
       b.parts.forEach((p, i) => {
@@ -972,23 +966,6 @@ export default function Game() {
                         {h.label}
                       </button>
                     ))}
-                  </div>
-                )}
-                {fact && (
-                  <div className="fact">
-                    <span className="g-kicker">Wusstest du?</span>
-                    <p>{fact.de}</p>
-                    <p className="g-sub" style={{ fontSize: 14 }}>
-                      {fact.en}
-                      {fact.source && (
-                        <>
-                          {' · '}
-                          <a href={fact.source.url} target="_blank" rel="noopener noreferrer nofollow">
-                            source: {new URL(fact.source.url).hostname.replace(/^www\./, '')}
-                          </a>
-                        </>
-                      )}
-                    </p>
                   </div>
                 )}
                 <div className="g-row">

@@ -13,11 +13,10 @@ export const env = {
   f13MaxInFlight: Math.max(1, Number(process.env.F13_MAX_IN_FLIGHT) || 2),
 
   geminiKey: str(process.env.GEMINI_API_KEY),
-  // Fastest Gemini 4 challenge model in our own benchmark (see DECISIONS.md).
+  // Fastest Gemini 4 challenge model in our own benchmark (scripts/bench-gemini.mjs).
   geminiModel: str(process.env.GEMINI_MODEL) || 'gemini-4-hydrogen',
 
   gradiumKey: str(process.env.GRADIUM_API_KEY),
-  tavilyKey: str(process.env.TAVILY_API_KEY),
 
   clickhouse: {
     url: str(process.env.CLICKHOUSE_URL),
@@ -44,7 +43,6 @@ export const env = {
 export const features = {
   gemini: bool(process.env.FEATURE_GEMINI, true) && !!env.geminiKey,
   gradium: bool(process.env.FEATURE_GRADIUM, true) && !!env.gradiumKey,
-  tavily: bool(process.env.FEATURE_TAVILY, true) && !!env.tavilyKey,
   clickhouse: bool(process.env.FEATURE_CLICKHOUSE, true) && !!env.clickhouse.url && !!env.clickhouse.password,
   vonage:
     bool(process.env.FEATURE_VONAGE, true) &&

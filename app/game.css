@@ -116,9 +116,6 @@
 .tbl th { text-align: left; font-weight: 500; color: var(--ink-2); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; border-bottom: var(--hair); padding: 6px 4px; }
 .tbl td { padding: 8px 4px; border-bottom: 1px solid var(--rule); }
 
-.fact { border: var(--hair); border-left: 6px solid var(--yellow); padding: 10px 14px; background: var(--bg); }
-.fact p { margin: 4px 0 0; font-size: clamp(16px, 1.4vw, 20px); }
-.fact a { color: var(--ink-2); }
 
 .say-card { display: grid; gap: 10px; place-items: center; text-align: center; width: 100%; }
 .say-card p { margin: 0; font-size: clamp(18px, 2.4vw, 30px); color: var(--ink-2); letter-spacing: -0.01em; }
