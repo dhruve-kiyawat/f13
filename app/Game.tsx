@@ -468,6 +468,29 @@ export default function Game() {
     }, 1200);
   };
 
+  /** Vector-only: blank every label in place, print drawing + word bank as a worksheet, then restore. */
+  const printWorksheet = () => {
+    const b = board.current;
+    if (!b) return;
+    kit.highlight(b, null);
+    const restore: (() => void)[] = [];
+    b.parts.forEach((p, i) => {
+      const it = itemFor(p, i);
+      kit.setLabelText(p, `_____ ${'_'.repeat(Math.min(16, Math.max(8, (it?.noun ?? p.name).length)))}`);
+      restore.push(() => (it?.article ? kit.setLabelText(p, it.display) : kit.resetLabelText(p)));
+    });
+    kit.showLabels(b, b.parts, 0);
+    document.body.classList.add('printing');
+    const done = () => {
+      document.body.classList.remove('printing');
+      restore.forEach((f) => f());
+      window.removeEventListener('afterprint', done);
+    };
+    window.addEventListener('afterprint', done);
+    event('round_start', { round: src?.slug ?? '', mode: 'worksheet', player });
+    setTimeout(() => window.print(), 50);
+  };
+
   const tapTile = (noun: string) => setSelTile(noun);
   const tapArticle = (a: Article) => {
     const t = tgtRef.current[tiRef.current];
@@ -929,6 +952,14 @@ export default function Game() {
                   <button className="btn btn-yellow" onClick={() => fileRef.current?.click()}>
                     Snap your own
                   </button>
+                  <button className="btn btn-ghost" onClick={printWorksheet}>
+                    🖨 Print worksheet
+                  </button>
+                </div>
+                <div className="print-only worksheet-bank">
+                  <h3>{vocab?.object.display ?? src?.word ?? ''}: write the word with der, die or das</h3>
+                  <p>{shuffle((vocab?.items ?? []).map((i) => i.noun)).join(' · ')}</p>
+                  <p className="worksheet-foot">Strichwort · drawn by F13 Espresso</p>
                 </div>
               </>
             )}

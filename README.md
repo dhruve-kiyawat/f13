@@ -22,6 +22,8 @@ Every newcomer in Germany knows this feeling. Flashcards teach words without the
 | | One tap re-labels the drawing *in place* in Arabic, Ukrainian, Turkish, Persian or English (right-to-left where needed). | The `<text>` nodes are rewritten in place; the geometry never changes. |
 | | A slider cross-fades to the pixel-aligned photo (`photo: true`). | The photo is laid exactly under the vector parts. |
 | **3 · Win back** | **The labels fall off like leaves.** For each glowing part, hold the mic and say it with its article ("das Abtropfgitter"), or tap the word and then der/die/das. A correct answer flies the tile home and re-draws the leader line. | Labels are animated as real SVG text (falling, spinning, restoring), and leader lines re-draw from label to anchor. |
+| **Say it** | Hold the mic: "äh, zeichne mir so einen alten Toaster". Gemini turns messy speech in any language into a precise F13 request, and F13 draws it live. | The live SVG becomes the same playable board. |
+| **Worksheet** | One click prints the drawing with every label blanked to "_____ ________", plus a word bank, for the classroom. | Labels are rewritten in place for print, then restored; the vector prints crisp at any size. |
 | **Snap** | Photograph a real object. While F13 draws it, Gemini has already recognised it ("Ooh … ist das ein Wasserkocher?"), so you play a quick der/die/das guess during the wait. | F13 turns your photo into a labelled vector drawing (reference image). |
 
 **Teacher view** (`/host`, behind password plus Vonage 2FA) shows, live from ClickHouse:

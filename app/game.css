@@ -125,3 +125,18 @@
 .say-card p:first-of-type { color: var(--ink); }
 .say-card .sketch { stroke-dasharray: 260; animation: sketch 2.4s ease-in-out infinite alternate; }
 @keyframes sketch { from { stroke-dashoffset: 260; } to { stroke-dashoffset: 0; } }
+
+/* Printable worksheet (vector drawing, blanked labels, word bank) */
+.print-only { display: none; }
+@media print {
+  @page { size: A4 landscape; margin: 12mm; }
+  body.printing .g-top, body.printing .g-panel > *:not(.worksheet-bank), body.printing .toast { display: none !important; }
+  body.printing .g-main { display: block; }
+  body.printing .g-panel { border: 0; padding: 0; background: none; }
+  body.printing .g-board { height: 150mm !important; }
+  body.printing .sk-board .sk-comp { opacity: 1 !important; }
+  body.printing .print-only { display: block; }
+  .worksheet-bank h3 { font-size: 16pt; margin: 6mm 0 2mm; font-weight: 600; }
+  .worksheet-bank p { font-size: 13pt; line-height: 1.6; margin: 0; }
+  .worksheet-foot { color: #595959; font-size: 9pt !important; margin-top: 4mm !important; }
+}
