@@ -9,7 +9,9 @@
 Every newcomer in Germany knows this feeling. Flashcards teach words without the thing; photos show the thing without the words. Strichwort uses the object in front of you as the lesson, and the article as the game.
 
 - **Live:** https://strichwort.vercel.app (teacher view: /host, svg-kit bench: /lab, straight into a demo round: /?demo=1)
-- **Video (2 min):** _see SUBMISSION.md_ · **Pitch:** [PITCH.md](PITCH.md) · **Recording script:** [VIDEO.md](VIDEO.md)
+- **Video (1:54):** [docs/strichwort-demo.mp4](docs/strichwort-demo.mp4) (also linked in SUBMISSION.md) · **Pitch:** [PITCH.md](PITCH.md)
+
+[![Strichwort demo video](docs/poster.jpg)](docs/strichwort-demo.mp4)
 
 **Quick start**
 ```bash

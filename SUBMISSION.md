@@ -2,7 +2,7 @@
 
 - **Live:** https://strichwort.vercel.app
 - **Code:** https://github.com/dhruve-kiyawat/f13
-- **Video (2 min):** _Loom link goes here_
+- **Video (1:54):** _upload link goes here_ · backup copy in the repo: docs/strichwort-demo.mp4
 - **Partner tech used (6):** F13 Espresso, Google Gemini 4, Gradium, ClickHouse, Vonage, Aikido
 
 ## Pitch (100 words)
